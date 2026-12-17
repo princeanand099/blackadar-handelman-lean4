@@ -105,7 +105,7 @@ lemma cutDown_cuntz_le_of_le_add_smul {A : Type*} [CStarAlgebra A] [PartialOrder
     by_cases ht : t ≤ ε
     · have : max (t - ε) 0 = 0 := max_eq_right (by linarith)
       simp [this]
-    · push_neg at ht
+    · push Not at ht
       have hpos : 0 ≤ t - ε := by linarith
       rw [max_eq_left hpos]
       calc Real.sqrt (t - ε) * (t - ε) * Real.sqrt (t - ε)

@@ -159,7 +159,7 @@ private lemma buffer_inequality (r : ℕ+ → ℕ+) (h_obs : GrassmannianObstruc
     exact_mod_cast (by linarith : (m₁ : ℝ) ≤ (m₂ : ℝ))
   by_cases hc : c₁ ≤ c₂
   · omega
-  push_neg at hc
+  push Not at hc
   let dc : ℕ := c₁ - c₂
   let dm : ℕ := m₂ - m₁
   have hdc_pos : 0 < dc := by omega
