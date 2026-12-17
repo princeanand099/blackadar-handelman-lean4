@@ -1,0 +1,184 @@
+name: Lean Action CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      full_verify:
+        description: "Run statement lock, static hygiene, AuditAxioms, and lake comparator (Lean + NanoDa)"
+        required: false
+        type: boolean
+        default: true
+      paranoid:
+        description: "Run all bundled v4.35.0 kernels (lean, leanchecker-paranoid, nanoda, lean4lean, con-leche, con-ron)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      LOG_BRANCH: ${{ github.event_name == 'pull_request' && format('ci-logs-pr-{0}', github.event.pull_request.number) || 'ci-logs' }}
+      GIT_AUTHOR_NAME: "github-actions[bot]"
+      GIT_AUTHOR_EMAIL: "41898282+github-actions[bot]@users.noreply.github.com"
+      GIT_COMMITTER_NAME: "github-actions[bot]"
+      GIT_COMMITTER_EMAIL: "41898282+github-actions[bot]@users.noreply.github.com"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Republish previous ci-logs without cache spam
+        if: ${{ github.event_name != 'pull_request' }}
+        continue-on-error: true
+        run: |
+          git fetch origin ci-logs || true
+          git show origin/ci-logs:last_build.log | grep -v -E "(Decompressing|Downloaded| unpacking |\[[0-9]+/[0-9]+\] Downloading)" > /tmp/prev_clean.log || true
+          if [ -s /tmp/prev_clean.log ]; then
+            git checkout --orphan ci-logs-temp
+            git rm -rf . >/dev/null 2>&1 || true
+            cp /tmp/prev_clean.log last_build.log
+            split -l 150 -d --additional-suffix=.log /tmp/prev_clean.log part_
+            git add -f last_build.log part_*.log
+            {
+              echo "Filtered CI log for previous run"
+              echo ""
+              tail -n 400 /tmp/prev_clean.log
+            } > /tmp/commit_msg.txt
+            git commit -F /tmp/commit_msg.txt
+            git push -f origin HEAD:refs/heads/ci-logs
+            git checkout -f ${{ github.sha }}
+          fi
+
+      - name: Cache .lake build and packages
+        uses: actions/cache@v4
+        with:
+          path: .lake
+          key: ${{ runner.os }}-lake-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-lake-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-
+            ${{ runner.os }}-lake-
+
+      - name: Install elan and bubblewrap
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          if [ "${{ (github.event_name == 'workflow_dispatch' && inputs.full_verify) || startsWith(github.ref, 'refs/tags/v') }}" = "true" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap >/dev/null 2>&1 || true
+          fi
+
+      - name: Cache, build, and optional final verification
+        id: build
+        env:
+          FULL_VERIFY: ${{ (github.event_name == 'workflow_dispatch' && inputs.full_verify) || startsWith(github.ref, 'refs/tags/v') }}
+          PARANOID: ${{ github.event_name == 'workflow_dispatch' && inputs.paranoid }}
+        run: |
+          lake exe cache get >/dev/null 2>&1 || true
+          set +e
+          {
+            echo "COMMIT=${{ github.sha }}"
+            echo "TIMESTAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+            echo "=== 0. STATEMENT LOCK ==="
+            sha256sum -c statement_lock.sha256 2>&1
+            lock_rc=$?
+
+            echo "=== 1. LAKE BUILD ==="
+            if [ "$FULL_VERIFY" = "true" ]; then
+              lake build ChallengeDefs Challenge BlackadarHandelman Solution 2>&1
+            else
+              lake build BlackadarHandelman Solution 2>&1
+            fi
+            build_rc=$?
+            echo "LAKE_BUILD_EXIT=$build_rc"
+
+            hygiene_rc=0
+            audit_rc=0
+            comp_rc=0
+            if [ "$FULL_VERIFY" = "true" ]; then
+              echo "=== 2. STATIC HYGIENE CHECK ==="
+              python3 - << 'PYEOF'
+          import glob, re, sys
+          pat = re.compile(r'\b(sorry|sorryAx|admit|axiom|native_decide|unsafe|unsafeCast|partial|skipKernelTC)\b|@\[(implemented_by|extern)\]|^\s*local\s+instance\b')
+          files = sorted(glob.glob("BlackadarHandelman/**/*.lean", recursive=True)) + ["BlackadarHandelman.lean", "comparator/ChallengeDefs.lean", "comparator/Solution.lean"]
+          hits = []
+          for f in files:
+              if f.endswith("AuditAxioms.lean"):
+                  continue
+              text = open(f).read()
+              text = re.sub(r'/-[\s\S]*?-/', lambda m: '\n' * m.group(0).count('\n'), text)
+              for lineno, line in enumerate(text.splitlines(), 1):
+                  code = line.split('--', 1)[0]
+                  if pat.search(code):
+                      hits.append(f"{f}:{lineno}: {line.strip()}")
+          if hits:
+              print("HYGIENE_CHECK_FAILED:")
+              print("\n".join(hits))
+              sys.exit(1)
+          print("HYGIENE_CHECK_PASSED (0 forbidden constructs)")
+          PYEOF
+              hygiene_rc=$?
+
+              echo "=== 3. AXIOM AUDIT ==="
+              if [ "$build_rc" -eq 0 ] && [ -f BlackadarHandelman/AuditAxioms.lean ]; then
+                lake env lean BlackadarHandelman/AuditAxioms.lean 2>&1
+                audit_rc=$?
+              else
+                audit_rc=$build_rc
+              fi
+
+              echo "=== 4. LAKE COMPARATOR (DEFAULT LEAN + NANODA) ==="
+              if [ "$build_rc" -eq 0 ] && [ "$audit_rc" -eq 0 ]; then
+                export PATH="$(lean --print-prefix)/bin:$PATH"
+                if [ "$PARANOID" = "true" ]; then
+                  echo "Running lake comparator --paranoid (all bundled v4.35.0 kernels)"
+                  COMP_ARGS="--paranoid"
+                else
+                  python3 -c 'import json; cfg = json.load(open("comparator.json")); cfg["enable_nanoda"] = True; json.dump(cfg, open("/tmp/comparator_nanoda.json", "w"), indent=2)'
+                  echo "Running lake comparator with default Lean kernel + NanoDa ($(which nanoda_bin))"
+                  COMP_ARGS="--config /tmp/comparator_nanoda.json"
+                fi
+                timeout 3600 lake comparator $COMP_ARGS 2>&1
+                comp_rc=$?
+                if [ "$comp_rc" -ne 0 ] && [ "$comp_rc" -ne 124 ] && ! bwrap --ro-bind / / true >/dev/null 2>&1; then
+                  echo "NOTE: bwrap user namespaces restricted on runner; retrying with --inadvisably-no-sandbox"
+                  timeout 3600 lake comparator $COMP_ARGS --inadvisably-no-sandbox 2>&1
+                  comp_rc=$?
+                fi
+              else
+                comp_rc=1
+              fi
+              echo "LAKE_COMPARATOR_EXIT=$comp_rc"
+            fi
+
+            if [ "$lock_rc" -ne 0 ] || [ "$build_rc" -ne 0 ] || [ "$hygiene_rc" -ne 0 ] || [ "$audit_rc" -ne 0 ] || [ "$comp_rc" -ne 0 ]; then
+              exit 1
+            fi
+          } | tee /tmp/last_build.log
+          build_status=${PIPESTATUS[0]}
+          set -e
+          exit "$build_status"
+
+      - name: Publish full build log to ci-logs branch
+        if: always()
+        continue-on-error: true
+        run: |
+          git checkout --orphan ci-logs-out
+          git rm -rf . >/dev/null 2>&1 || true
+          cp /tmp/last_build.log last_build.log
+          split -l 150 -d --additional-suffix=.log /tmp/last_build.log part_
+          git add -f last_build.log part_*.log
+          {
+            echo "CI log for ${{ github.sha }} (build ${{ steps.build.outcome }})"
+            echo ""
+            tail -n 400 /tmp/last_build.log
+          } > /tmp/commit_msg.txt
+          git commit -F /tmp/commit_msg.txt
+          git push -f origin HEAD:refs/heads/${{ env.LOG_BRANCH }}
