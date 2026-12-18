@@ -1,4 +1,5 @@
 import ChallengeDefs
+import BlackadarHandelman.Structure.GrassmannianCW
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
 import Mathlib.Analysis.CStarAlgebra.Hom
 import Mathlib.Analysis.CStarAlgebra.Spectrum
@@ -611,6 +612,16 @@ instance instCompactSpaceAhSpaceAux (r : ℕ+ → ℕ+) (j : ℕ) :
   | true => instCompactSpaceGr (j + 1) (blockDim r (succPNat j))
   | false => inferInstanceAs (CompactSpace PUnit.{1})
 
+noncomputable instance instCWComplexAhSpaceAux (r : ℕ+ → ℕ+) (j : ℕ) :
+    ∀ b : Bool, Topology.CWComplex (Set.univ : Set (ahSpaceAux r j b))
+  | true => cwComplexGr (j + 1) (blockDim r (succPNat j))
+  | false => cwComplexPUnit
+
+instance instFiniteCWComplexAhSpaceAux (r : ℕ+ → ℕ+) (j : ℕ) :
+    ∀ b : Bool, Topology.RelCWComplex.Finite (Set.univ : Set (ahSpaceAux r j b))
+  | true => finiteCWComplexGr (j + 1) (blockDim r (succPNat j))
+  | false => finiteCWComplexPUnit
+
 /-- Compact metrizable base space `X_j` for the `j`-th summand of `ahSubalg r m`. -/
 abbrev ahSpace (r : ℕ+ → ℕ+) (m : ℕ) (j : Fin (m + 1)) : Type :=
   ahSpaceAux r j.1 (decide (j.1 < m))
@@ -812,6 +823,7 @@ theorem isAH_algebraA (r : ℕ+ → ℕ+) : IsAH (AlgebraA r) := by
   refine ⟨ahSubalg r, isClosed_ahSubalg r, monotone_ahSubalg r, dense_iUnion_ahSubalg r, ?_⟩
   intro m
   exact ⟨m + 1, ahSpace r m, fun j => inferInstance, fun j => inferInstance,
+    fun j => inferInstance, fun j => inferInstance,
     fun j => inferInstance, fun j => inferInstance, ahDim r m, ⟨ahEquiv r m⟩⟩
 
 
