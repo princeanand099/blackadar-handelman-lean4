@@ -16,6 +16,7 @@ import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Data.PNat.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.Topology.CWComplex.Classical.Finite
 import Mathlib.Topology.Metrizable.Basic
 
 open scoped ComplexOrder NNReal ENNReal Topology CStarAlgebra
@@ -573,7 +574,8 @@ def IsStablyFinite (A : Type*) [CStarAlgebra A] [PartialOrder A] [StarOrderedRin
 
 /-- A unital C*-algebra `A` is approximately homogeneous (AH): it is the closure of an
 increasing sequence of unital C*-subalgebras, each *-isomorphic to a finite direct sum of
-homogeneous C*-algebras `C(X_j, M_{d_j}(ℂ))` over compact metrizable spaces `X_j`. -/
+homogeneous C*-algebras `C(X_j, M_{d_j}(ℂ))` over finite CW complexes `X_j` (compact,
+Hausdorff, metrizable). -/
 def IsAH (A : Type) [CStarAlgebra A] : Prop :=
   ∃ A_seq : ℕ → StarSubalgebra ℂ A,
     (∀ m, IsClosed (A_seq m : Set A)) ∧
@@ -584,6 +586,8 @@ def IsAH (A : Type) [CStarAlgebra A] : Prop :=
       (_ : ∀ j, CompactSpace (X j))
       (_ : ∀ j, T2Space (X j))
       (_ : ∀ j, TopologicalSpace.MetrizableSpace (X j))
+      (_ : ∀ j, Topology.CWComplex (Set.univ : Set (X j)))
+      (_ : ∀ j, Topology.RelCWComplex.Finite (Set.univ : Set (X j)))
       (d : Fin L → ℕ+),
       Nonempty ((A_seq m) ≃⋆ₐ[ℂ] (∀ j : Fin L, C(X j, CStarMatrix (Fin (d j)) (Fin (d j)) ℂ)))
 

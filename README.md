@@ -11,7 +11,7 @@ Every external literature theorem used in the proof (including CPAP nuclearity, 
 ## Verification Status
 
 - **Toolchain**: `leanprover/lean4:v4.35.0` / Mathlib `v4.35.0`
-- **Scale**: 23,397 LOC across 29 Lean files
+- **Scale**: 26,355 LOC across 32 Lean files
 - **Locked Challenge**: `comparator/Challenge.lean` contains strictly the single main theorem `BlackadarHandelman.theorem_1_1`
 - **Kernel Axioms**: `'BlackadarHandelman.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]`
 - **Comparator**: `lake comparator` accepts `Solution` against `Challenge` (`definition_names: []`, `permitted_axioms: ["propext", "Quot.sound", "Classical.choice"]`)
@@ -24,7 +24,7 @@ Every external literature theorem used in the proof (including CPAP nuclearity, 
 | `comparator/Challenge.lean` | Locked single-theorem statement (`BlackadarHandelman.theorem_1_1`) |
 | `comparator/Solution.lean` | Complete proof of `BlackadarHandelman.theorem_1_1` |
 | `BlackadarHandelman/CuntzBasics.lean` | Foundational Cuntz subequivalence (`PosMat`, `posCfc`, `DimFunc`, cut-downs) |
-| `BlackadarHandelman/Structure/` | Ground-up proof of Theorem 1.1(i): separability, CPAP nuclearity, CCR, RFD, stable finiteness, AH |
+| `BlackadarHandelman/Structure/` | Ground-up proof of Theorem 1.1(i): separability, CPAP nuclearity, CCR, RFD, stable finiteness, and AH over finite CW complexes (via explicit Schubert cell decomposition of `Gr(k, n)` using `Topology.CWComplex` + `RelCWComplex.Finite`) |
 | `BlackadarHandelman/Quasitraces/` | Ground-up proof of Theorem 1.1(ii): intrinsic 1-quasitrace monotonicity & continuity, traciality on `AlgebraA r`, `HasSum` & `sSup` bounds |
 | `BlackadarHandelman/Grassmannian/` | Ground-up proof of Proposition 3.4: smooth Grassmannian atlas & projection lift (`Part01`), differential forms & Chern–Weil theory (`Part02a–d`, `Part02`), pointwise strict positivity of $c_m(Q)^k$ (`Part03a`), Stokes' theorem (`Part03b`), and obstruction assembly (`Part04`) |
 | `BlackadarHandelman/LdfQuasitrace.lean` | Ground-up layer-cake LDF-to-quasitrace construction and uniform $1/2$ bound on `LDF (AlgebraA r)` |
