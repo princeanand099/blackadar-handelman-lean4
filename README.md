@@ -20,8 +20,6 @@ while there exists a singular normalized dimension function $`d \in \mathrm{DF}(
 
 The Lean 4 development (pinned to `v4.35.0` in `lean-toolchain`, with Mathlib4 and `leanprover/comparator` pinned in `lakefile.toml`) formalizes Theorem 1.1 with no hypotheses and no external axioms, including ground-up proofs of Schubert finite CW-complex structure on complex Grassmannians, CPAP nuclearity, intrinsic 1-quasitrace-to-trace on $`A`$ without Haagerup's theorem, differential-geometric Chern–Weil theory and Stokes' theorem on $`\mathrm{Gr}(k, k+m)`$, and the Blackadar–Handelman layer-cake correspondence.
 
-*Preprint status:* A human-readable preprint is currently in preparation and will be released as soon as possible.
-
 | Result | Lean Declaration | Module |
 | :--- | :--- | :--- |
 | Theorem 1.1 (Refutation of First BH Conjecture) | `BlackadarHandelman.theorem_1_1` | `BlackadarHandelman/MainTheorem.lean`, `comparator/Challenge.lean` |
