@@ -2,6 +2,7 @@ name = "BlackadarHandelman"
 version = "0.1.0"
 keywords = ["math"]
 defaultTargets = ["BlackadarHandelman"]
+allowNonModules = true
 
 [leanOptions]
 pp.unicode.fun = true
