@@ -1,7 +1,7 @@
 # Proof Architecture
 
 1. **Cuntz Subequivalence and Dimension Functions (Section 2)**
-   - `CuntzBasics` develops continuous functional calculus on positive matrices (`posCfc`), Cuntz subequivalence on $`M_\infty(A)_+`$, normalized dimension functions `DimFunc`, and lower-semicontinuous regularizations (`DimFunc.reg`), verifying Lemma 2.1 including `inAlgDirectSum_cutDown_aElemPos` ($`(a_N - \varepsilon)_+ \in \bigoplus_{k \ge 1} M_\infty(B_k)_+`$).
+   - Building on the locked definitions in `comparator/ChallengeDefs.lean` (`PosMat`, `posCfc`, `CuntzSubequiv`, `DimFunc`, `DimFunc.reg`), `CuntzBasics` proves the foundational properties of continuous functional calculus on positive matrices, Cuntz subequivalence on $`M_\infty(A)_+`$, normalized dimension functions, and lower-semicontinuous regularizations, verifying Lemma 2.1 including `inAlgDirectSum_cutDown_aElemPos` ($`(a_N - \varepsilon)_+ \in \bigoplus_{k \ge 1} M_\infty(B_k)_+`$).
 
 2. **Structural Regularity of $`A = \widetilde{I}`$ (Section 3)**
    - `Structure.GrassmannianCW` (with `Helpers` and `Schubert`) constructs an explicit finite CW-complex structure on $`\mathrm{Gr}(k, n)`$ via Schubert cells (`finiteCWComplexGr`, Proposition 3.1).

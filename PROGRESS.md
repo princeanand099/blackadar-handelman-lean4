@@ -4,7 +4,7 @@
 
 | Module | Contents |
 | :--- | :--- |
-| `BlackadarHandelman.CuntzBasics` | Continuous functional calculus `posCfc`, `PosMat`, Cuntz subequivalence, `DimFunc`, lower-semicontinuous regularization, `inAlgDirectSum_cutDown_aElemPos` (Lemma 2.1) |
+| `BlackadarHandelman.CuntzBasics` | Foundational lemmas for `ChallengeDefs` (`posCfc`, `PosMat`, `CuntzSubequiv`, `DimFunc`, `DimFunc.reg`) and `inAlgDirectSum_cutDown_aElemPos` (Lemma 2.1) |
 | `BlackadarHandelman.Structure.GrassmannianCW.Helpers` | Matrix and flag-projection helpers for Schubert cells on complex Grassmannians |
 | `BlackadarHandelman.Structure.GrassmannianCW.Schubert` | Explicit Schubert cell decomposition and characteristic maps for $`\mathrm{Gr}(k, n)`$ |
 | `BlackadarHandelman.Structure.GrassmannianCW` | `finiteCWComplexGr`, `finiteCWComplexPUnit` using Mathlib `Topology.CWComplex` + `RelCWComplex.Finite` (Proposition 3.1) |

@@ -16,14 +16,16 @@ $$
 
 while there exists a singular normalized dimension function $`d \in \mathrm{DF}(A)`$ with $`d(a_N) = 1`$ for all $`N \ge 1`$, $`d = 0`$ on the algebraic direct sum $`\bigoplus_{k \ge 1} M_\infty(B_k)_+`$, and lower-semicontinuous regularization $`\bar{d} = d_{\chi_\infty}`$. In particular, $`\mathrm{LDF}(A)`$ is not dense in $`\mathrm{DF}(A)`$ in the topology of pointwise convergence, refuting the First Blackadar–Handelman Conjecture even within the class of nuclear Type I AH algebras.
 
+*Manuscript:* [PDF](Blackadar%20Handelman%20Manuscript%20.pdf) · [LaTeX source](blackadar_handelman_manuscript%20.tex)
+
 ## Lean formalization
 
 The Lean 4 development (pinned to `v4.35.0` in `lean-toolchain`, with Mathlib4 and `leanprover/comparator` pinned in `lakefile.toml`) formalizes Theorem 1.1 with no hypotheses and no external axioms, including ground-up proofs of Schubert finite CW-complex structure on complex Grassmannians, CPAP nuclearity, intrinsic 1-quasitrace-to-trace on $`A`$ without Haagerup's theorem, differential-geometric Chern–Weil theory and Stokes' theorem on $`\mathrm{Gr}(k, k+m)`$, and the Blackadar–Handelman layer-cake correspondence.
 
 | Result | Lean Declaration | Module |
 | :--- | :--- | :--- |
-| Theorem 1.1 (Refutation of First BH Conjecture) | `BlackadarHandelman.theorem_1_1` | `BlackadarHandelman/MainTheorem.lean`, `comparator/Challenge.lean` |
-| Section 2 (Cuntz subequivalence, dimension functions, cut-downs: Lemma 2.1) | `PosMat`, `posCfc`, `CuntzSubequiv`, `DimFunc`, `inAlgDirectSum_cutDown_aElemPos` | `BlackadarHandelman/CuntzBasics.lean` |
+| Theorem 1.1 (Refutation of First BH Conjecture) | `BlackadarHandelman.theorem_1_1` (`theorem_1_1_proved`) | `BlackadarHandelman/MainTheorem.lean`, `comparator/Challenge.lean`, `comparator/Solution.lean` |
+| Section 2 (Cuntz subequivalence, dimension functions, cut-downs: Lemma 2.1) | `PosMat`, `posCfc`, `CuntzSubequiv`, `DimFunc`, `inAlgDirectSum_cutDown_aElemPos` | `comparator/ChallengeDefs.lean`, `BlackadarHandelman/CuntzBasics.lean` |
 | Section 3 (CW structure, basic properties, CCR, nuclearity: Props. 3.1–3.4) | `finiteCWComplexGr`, `isAH_algebraA`, `isCCR_algebraA`, `isNuclear_algebraA`, `theorem_1_1_i` | `BlackadarHandelman/Structure.lean`, `BlackadarHandelman/Structure/` |
 | Section 4 (1-quasitrace regularity, traciality, series bound: Lemma 4.1, Props. 4.2–4.3) | `qt1_tautProjA`, `qt1_hasSum_dimOfQuasitrace`, `qt1_dimOfQuasitrace_le_sSup`, `theorem_1_1_ii` | `BlackadarHandelman/Quasitraces.lean`, `BlackadarHandelman/Quasitraces/` |
 | Section 5 (Grassmannian atlas, Chern–Weil theory, positivity, Stokes, obstruction: Props. 5.1–5.4) | `grassmannianObstruction_km`, `grassmannianObstruction_holds` | `BlackadarHandelman/Grassmannian/Part01_AtlasAndSmoothLift.lean`–`Part04_Obstruction.lean` |
