@@ -576,7 +576,7 @@ lemma sign_blockSwapPerm (p q : ℕ) :
     have hpar : (p + q - 1) * q = p * q + 2 * (q * (q - 1) / 2) := by
       have heven : 2 ∣ q * (q - 1) := by
         rcases Nat.even_or_odd q with ⟨k, rfl⟩ | ⟨k, rfl⟩
-        · exact ⟨k * (2 * k - 1), by ring⟩
+        · exact ⟨k * (2 * k - 1), by rw [← two_mul]; ring⟩
         · refine ⟨(2 * k + 1) * k, ?_⟩
           have : 2 * k + 1 - 1 = 2 * k := by omega
           rw [this]; ring
