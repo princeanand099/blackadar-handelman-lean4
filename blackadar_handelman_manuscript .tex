@@ -1,0 +1,1359 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\pagestyle{plain}
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Refutation of the First Blackadar--Handelman Conjecture for Nuclear CCR Approximately Homogeneous $C^*$-Algebras\par}
+\vspace{1em}
+{\large Prince Anand\par}
+\vspace{0.4em}
+{\normalsize December 2026\par}
+\end{center}
+
+\vspace{0.5em}
+\begin{quote}
+\small\noindent\textbf{Abstract.}
+For every sequence of positive integers $r = (r_k)_{k \ge 1}$, we consider the minimal unitization $A = \widetilde{I}$ of the $c_0$-direct sum $I = c_0\text{-}\bigoplus_{k \ge 1} C(\mathrm{Gr}(k, (r_k+1)k), M_{(r_k+1)k}(\mathbb{C}))$. We show that $A$ is a separable, unital, nuclear, CCR (Type~I), residually finite-dimensional, stably finite, approximately homogeneous $C^*$-algebra over finite CW complexes, that every normalized $2$-quasitrace on $A$ is a tracial state, and that the space $\mathrm{LDF}(A)$ of lower-semicontinuous normalized dimension functions is not dense in the space $\mathrm{DF}(A)$ of all normalized dimension functions in the topology of pointwise convergence. The separation is witnessed by a singular dimension function $d \in \mathrm{DF}(A)$ vanishing on the algebraic direct sum while assigning value $1$ to damped tautological elements $a_N$, whereas every $d' \in \mathrm{LDF}(A)$ satisfies $d'(a_N) \le 1/2$. This refutes the First Blackadar--Handelman Conjecture even within the class of nuclear Type~I AH algebras.
+\end{quote}
+\vspace{0.5em}
+
+\section{Introduction and main results}\label{sec:intro}
+
+Dimension functions on $C^*$-algebras were introduced by Cuntz~\cite{Cuntz1978} to measure the size of positive elements in matrix algebras up to Cuntz subequivalence and were systematically analyzed alongside quasitraces by Blackadar and Handelman~\cite{BlackadarHandelman1982}; for a modern survey of Cuntz semigroups and the Blackadar--Handelman conjectures, see Gardella and Perera~\cite[Section~12]{GardellaPerera2026}. For a unital $C^*$-algebra $A$, the space $\mathrm{DF}(A)$ of normalized dimension functions carries the compact Hausdorff topology of pointwise convergence on $M_\infty(A)_+$, and contains the distinguished subset $\mathrm{LDF}(A)$ of lower-semicontinuous normalized dimension functions. Every normalized $2$-quasitrace $\tau \in \mathrm{QT}_1(A)$ induces an element $d_\tau \in \mathrm{LDF}(A)$ via $d_\tau(a) = \lim_{n \to \infty} \tau(a^{1/n})$, and conversely Blackadar and Handelman established an affine bijection between $\mathrm{LDF}(A)$ and $\mathrm{QT}_1(A)$~\cite{BlackadarHandelman1982}.
+
+In~\cite{BlackadarHandelman1982}, Blackadar and Handelman formulated two conjectures concerning the structure of $\mathrm{DF}(A)$ for stably finite unital $C^*$-algebras: first, that $\mathrm{LDF}(A)$ is dense in $\mathrm{DF}(A)$ in the topology of pointwise convergence; second, that $\mathrm{DF}(A)$ is a Choquet simplex. They verified the first conjecture for commutative $C^*$-algebras, and subsequent work of Brown, Perera, and Toms~\cite{BrownPereraToms2008} and of Antoine, Perera, Robert, and Thiel~\cite[Section~8, 8.4--8.6]{AntoinePereraRobertThiel2024} established further partial confirmations, including for simple, unital, exact, stably finite $C^*$-algebras that are either $\mathcal{Z}$-stable or approximately homogeneous (AH) with slow dimension growth. More generally, De Silva~\cite{DeSilva2016} proved that $\mathrm{LDF}(A)$ is dense in $\mathrm{DF}(A)$ if and only if the natural map $\iota : W(A) \to \mathrm{LAff}_b(\mathrm{QT}(A))_+$ from the Cuntz semigroup to bounded lower-semicontinuous affine functions on quasitraces is a stable order embedding, and confirmed the First Blackadar--Handelman Conjecture whenever $A$ has finite radius of comparison or almost unperforated $W(A)$. Consequently, any counterexample must have infinite radius of comparison, echoing the role of high-dimensional building blocks without slow dimension growth in producing perforated $K_0$-groups and Cuntz-semigroup obstructions in simple AH algebras~\cite{Villadsen1998,Toms2008}.
+
+The purpose of this paper is to refute the First Blackadar--Handelman Conjecture across a broad family of regular non-simple $C^*$-algebras in which infinite radius of comparison is realized via unbounded Grassmannian dimensions. Specifically, given any sequence of positive integers $r = (r_k)_{k \ge 1}$, we form the complex Grassmannians $\mathrm{Gr}(k, n_k)$ with $n_k = (r_k+1)k$ (whose real dimension $2 r_k k^2$ tends to $\infty$ with $k$) and take the minimal unitization $A = \widetilde{I}$ of the $c_0$-direct sum of homogeneous $C^*$-algebras $B_k = C(\mathrm{Gr}(k, n_k), M_{n_k}(\mathbb{C}))$. Every such algebra $A$ lies in the intersection of standard structural classes in $C^*$-algebra theory---separable, unital, nuclear, CCR (liminal, hence Type~I), residually finite-dimensional, stably finite, and AH over finite CW complexes---yet $\overline{\mathrm{LDF}(A)} \neq \mathrm{DF}(A)$.
+
+\begin{theorem}[Refutation of the First Blackadar--Handelman Conjecture]\label{thm:main}
+Let $r = (r_k)_{k \ge 1}$ be any sequence of positive integers. For each $k \ge 1$, set $n_k = (r_k + 1)k$, let $\mathrm{Gr}(k, n_k)$ denote the complex Grassmannian of $k$-dimensional subspaces of $\mathbb{C}^{n_k}$ realized as rank-$k$ orthogonal projections in $M_{n_k}(\mathbb{C})$, and let $B_k = C(\mathrm{Gr}(k, n_k), M_{n_k}(\mathbb{C}))$ with unit projection $e_k$ and tautological projection $q_k \in B_k$ sending $V \in \mathrm{Gr}(k, n_k)$ to $P_V$. Let $I = c_0\text{-}\bigoplus_{k \ge 1} B_k$, let $A = \widetilde{I}$ be the minimal unitization of $I$ with character at infinity $\chi_\infty \colon A \to A/I \cong \mathbb{C}$, and for each integer $N \ge 1$ let
+\[
+  a_N = \Bigl(0, \dots, 0, \frac{1}{N}\,q_N, \frac{1}{N+1}\,q_{N+1}, \dots\Bigr) \in I_+ \subset A_+
+\]
+be the damped positive contraction supported in coordinates $k \ge N$. Then:
+\begin{enumerate}
+  \item[\textnormal{(i)}] $A$ is a separable, unital, nuclear, CCR \textnormal{(}liminal, hence Type~\textnormal{I)}, residually finite-dimensional, stably finite, approximately homogeneous \textnormal{(}AH\textnormal{)} $C^*$-algebra over finite CW complexes.
+  \item[\textnormal{(ii)}] Every normalized $2$-quasitrace $\tau \in \mathrm{QT}_1(A)$ is a tracial state on $A$, and for every integer $N \ge 1$,
+  \[
+    d_\tau(a_N) = \sum_{k=N}^{\infty} \frac{\tau(e_k)}{r_k + 1} \le \sup_{k \ge N} \frac{1}{r_k + 1},
+  \]
+  where the series converges to $d_\tau(a_N)$ and $\tau(e_k) \ge 0$ for all $k \ge 1$.
+  \item[\textnormal{(iii)}] There exists a normalized dimension function $d \in \mathrm{DF}(A)$ such that:
+  \begin{enumerate}
+    \item[\textnormal{(a)}] $d(a_N) = 1$ for every $N \ge 1$;
+    \item[\textnormal{(b)}] $d(a) = 0$ for every $a$ in the algebraic direct sum $\bigoplus_{k \ge 1} M_\infty(B_k)_+ \subset M_\infty(A)_+$;
+    \item[\textnormal{(c)}] the lower-semicontinuous regularization $\bar{d}(a) = \sup_{\varepsilon > 0} d((a - \varepsilon)_+)$ satisfies $\bar{d}(a) = d_{\chi_\infty}(a)$ for all $a \in M_\infty(A)_+$.
+  \end{enumerate}
+  \item[\textnormal{(iv)}] The subset $\mathrm{LDF}(A)$ of lower-semicontinuous normalized dimension functions is not dense in $\mathrm{DF}(A)$ in the topology of pointwise convergence on $M_\infty(A)_+$.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Strategy of the proof and organization}
+
+The proof of Theorem~\ref{thm:main} separates into four components, combining standard $C^*$-algebraic structure theory with direct arguments for quasitraces, the Grassmannian Chern--Weil obstruction, and the singular dimension function.
+
+In Section~\ref{sec:cuntz}, we record the algebraic and order-theoretic properties of Cuntz subequivalence $\precsim$, cut-downs $(a - \varepsilon)_+$, dimension functions $\mathrm{DF}(A)$, and lower-semicontinuous regularizations $\bar{d}$, verifying in particular that every positive cut-down $(a_N - \varepsilon)_+$ lies in the algebraic direct sum $\bigoplus_{k \ge 1} M_\infty(B_k)_+$.
+
+In Section~\ref{sec:structure}, we establish all structural properties of $A = \widetilde{I}$ in Theorem~\ref{thm:main}\textup{(i)}. The finite CW-complex structure of $\mathrm{Gr}(k, n_k)$ yields separability, residual finite-dimensionality, stable finiteness, and the AH presentation of $A$. Analyzing irreducible representations via point evaluations and $\chi_\infty$ shows that $A$ is CCR (cf.~\cite{Dixmier1977}), while nuclearity follows from the completely positive approximation property via partitions of unity on $\mathrm{Gr}(k, n_k)$ (cf.~\cite{ChoiEffros1978,Kirchberg1977,BrownOzawa2008,Blackadar2006}).
+
+In Section~\ref{sec:quasitraces}, we analyze quasitraces on $A$ directly without invoking Haagerup's theorem~\cite{Haagerup2014}. From monotonicity, unitary invariance, and Lipschitz continuity of $1$-quasitraces, we prove that every normalized $1$-quasitrace on $A$ is a tracial state, so every $\tau \in \mathrm{QT}_1(A)$ is a tracial state. Evaluating $d_\tau(a_N)$ through the continuous functional calculus and unitary symmetry of the tautological projection $q_k$ then yields the series formula and supremum bound of Theorem~\ref{thm:main}\textup{(ii)}.
+
+In Section~\ref{sec:grassmannian}, we prove the geometric obstruction driving the counterexample via a differential-geometric Chern--Weil argument on $\mathrm{Gr}(k, k+m)$ (cf.~\cite{MilnorStasheff1974}). An approximate partial isometry embedding $q_k^{\oplus k}$ into $1_{B_k}^{\oplus D}$ lifts to a smooth partial isometry and produces a smooth complementary projection of rank $D(k+m) - k^2$. Computing curvature and Chern forms shows that the top-degree form $c_m(Q)^{\wedge k}$ is exact whenever $D < k$, whereas direct evaluation in standard charts and unitary invariance show that $c_m(Q)^{\wedge k}$ is pointwise strictly positive, contradicting Stokes' theorem. Thus $q_k^{\oplus k}$ cannot be compressed within norm $1/4$ into $1_{B_k}^{\oplus D}$ whenever $D < k$.
+
+Finally, in Section~\ref{sec:singular}, we bridge the analytic and geometric halves to complete the refutation. Using the layer-cake integral of Blackadar and Handelman~\cite{BlackadarHandelman1982}, we associate to each $d \in \mathrm{LDF}(A)$ a normalized $1$-quasitrace $\tau_d$ agreeing with $d$ on projections and deduce the uniform upper bound $d(a_N) \le 1/2$ for all $d \in \mathrm{LDF}(A)$ and $N \ge 1$. Conversely, combining the Grassmannian obstruction with a sublinear buffer functional and a state extension argument (cf.~\cite{GoodearlHandelman1976,BlackadarRordam1992}), we construct a singular dimension function $d \in \mathrm{DF}(A)$ satisfying $d(a_N) = 1$, $d = 0$ on $\bigoplus_{k \ge 1} M_\infty(B_k)_+$, and $\bar{d} = d_{\chi_\infty}$. The open neighborhood $\{d' \in \mathrm{DF}(A) : d'(a_1) > 3/4\}$ therefore contains $d$ and is disjoint from $\mathrm{LDF}(A)$, completing the proof of Theorem~\ref{thm:main}.
+
+\section{Cuntz subequivalence and dimension functions}\label{sec:cuntz}
+
+For a unital $C^*$-algebra $A$, let $M_\infty(A)_+ = \bigsqcup_{p \ge 1} M_p(A)_+$ denote the collection of positive finite square matrices over $A$, where we write $0$ and $1_A$ for the zero and identity elements of $M_1(A)_+$, and identify each positive element $a \in A_+$ with the corresponding $1 \times 1$ matrix in $M_1(A)_+ \subseteq M_\infty(A)_+$. For $a \in M_p(A)_+$ and $b \in M_q(A)_+$, their block-diagonal direct sum is $a \oplus b = \mathrm{diag}(a,b) \in M_{p+q}(A)_+$; inductively, $a^{\oplus 0} = 0$ and $a^{\oplus (n+1)} = a \oplus a^{\oplus n}$ for $n \in \mathbb{N}$. For a scalar $c \ge 0$, $ca \in M_p(A)_+$ is the nonnegative scalar multiple, and for any unital $*$-homomorphism $\pi : A \to B$, $\pi(a) \in M_p(B)_+$ denotes the entrywise image of $a$.
+
+We write $a \precsim b$ for \emph{Cuntz subequivalence} on $M_\infty(A)_+$ (cf.~\cite{Cuntz1978,Rordam1992}): given $a \in M_p(A)_+$ and $b \in M_q(A)_+$, we have $a \precsim b$ if for every $\varepsilon > 0$ there exists a rectangular matrix $x \in M_{q,p}(A)$ such that $\|x^* b x - a\| < \varepsilon$. For $a \in M_p(A)_+$ and $\varepsilon \in \mathbb{R}$, the \emph{cut-down} $(a - \varepsilon)_+ \in M_p(A)_+$ is defined via continuous functional calculus as $f_\varepsilon(a)$, where $f_\varepsilon(t) = \max(t - \varepsilon, 0)$. The space $\mathrm{DF}(A)$ of \emph{normalized dimension functions} on $A$ consists of all maps $d : M_\infty(A)_+ \to [0,\infty)$ such that $d(0) = 0$, $d(1_A) = 1$, $d(a \oplus b) = d(a) + d(b)$, and $a \precsim b$ implies $d(a) \le d(b)$; we equip $\mathrm{DF}(A)$ with the topology of pointwise convergence on $M_\infty(A)_+$. Associated to any $d \in \mathrm{DF}(A)$ is its \emph{lower-semicontinuous regularization}
+\[
+\bar{d}(a) := \sup_{\varepsilon > 0} d\bigl((a - \varepsilon)_+\bigr),
+\]
+and the subset of lower-semicontinuous normalized dimension functions is
+\[
+\mathrm{LDF}(A) := \bigl\{ d \in \mathrm{DF}(A) : d(a) = \bar{d}(a) \text{ for all } a \in M_\infty(A)_+ \bigr\}.
+\]
+For the unitized $c_0$-direct sum $A = \widetilde{I}$ with $I = c_0\text{-}\bigoplus_{k \ge 1} B_k$, where $B_k = C(\mathrm{Gr}(k, n_k), M_{n_k}(\mathbb{C}))$, $n_k = (r_k + 1)k$, $q_k \in B_k$ is the tautological rank-$k$ projection, $\chi_\infty : A \to A/I \cong \mathbb{C}$ is the character at infinity, and $a_N \in I_+ \subset A_+$ is the positive contraction with $k$-th component $\frac{1}{k} q_k$ for $k \ge N$ and $0$ for $k < N$, we denote by $\bigoplus_{k \ge 1} M_\infty(B_k)_+ \subseteq M_\infty(A)_+$ the algebraic direct sum consisting of all matrices $a = (a_{ij}) \in M_p(A)_+$ for which there exists $M \ge 1$ such that $\chi_\infty(a_{ij}) = 0$ and the $k$-th component of $a_{ij}$ in $B_k$ vanishes for all $k > M$ and all $1 \le i, j \le p$.
+
+\begin{lemma}\label{lem:cuntz_basics}
+Let $A$ and $B$ be unital $C^*$-algebras.
+\begin{enumerate}
+\item[\textnormal{(i)}] The relation $\precsim$ on $M_\infty(A)_+$ is reflexive and transitive, with $0 \precsim a$ for every $a \in M_\infty(A)_+$. If $a, b \in M_p(A)_+$ satisfy $a \le b$, then $a \precsim b$.
+\item[\textnormal{(ii)}] For all $a, a_1, a_2, b, b_1, b_2, c \in M_\infty(A)_+$, if $a_1 \precsim b_1$ and $a_2 \precsim b_2$, then $a_1 \oplus a_2 \precsim b_1 \oplus b_2$, and hence $a_1^{\oplus n} \precsim b_1^{\oplus n}$ for every $n \in \mathbb{N}$. Moreover,
+\[
+a \oplus b \precsim b \oplus a, \qquad
+(a \oplus b) \oplus c \precsim a \oplus (b \oplus c) \precsim (a \oplus b) \oplus c, \qquad
+a \oplus 0 \precsim a \precsim a \oplus 0.
+\]
+If $a, b \in M_p(A)_+$, then $a + b \precsim a \oplus b$. For every $c \ge 0$, one has $ca \precsim a$, with $a \precsim ca$ whenever $c > 0$.
+\item[\textnormal{(iii)}] For every rectangular matrix $z \in M_{p,q}(A)$, both $z^* z \in M_q(A)_+$ and $z z^* \in M_p(A)_+$ are positive and satisfy $z^* z \precsim z z^*$.
+\item[\textnormal{(iv)}] Every unital $*$-homomorphism $\pi : A \to B$ preserves Cuntz subequivalence: if $a \precsim b$ in $M_\infty(A)_+$, then $\pi(a) \precsim \pi(b)$ in $M_\infty(B)_+$. Consequently, for every $d \in \mathrm{DF}(B)$, the pullback $(\pi^* d)(a) := d(\pi(a))$ defines an element of $\mathrm{DF}(A)$.
+\item[\textnormal{(v)}] For every $a \in M_\infty(A)_+$, one has $(a - \varepsilon)_+ \precsim a$ whenever $\varepsilon \ge 0$, and $(a - \varepsilon_2)_+ \precsim (a - \varepsilon_1)_+$ whenever $\varepsilon_1 \le \varepsilon_2$.
+\item[\textnormal{(vi)}] For every $d \in \mathrm{DF}(A)$ and $a, b \in M_\infty(A)_+$, if $a \precsim b$ and $b \precsim a$ then $d(a) = d(b)$, and $d(a^{\oplus n}) = n \, d(a)$ for all $n \in \mathbb{N}$. Furthermore, the set $\{d((a - \varepsilon)_+) : \varepsilon > 0\}$ is nonempty and bounded above by $d(a)$, so $\bar{d}(a)$ is well-defined and satisfies $0 \le \bar{d}(a) \le d(a)$.
+\item[\textnormal{(vii)}] In the unitized $c_0$-direct sum $A = \widetilde{I}$, for every $N \ge 1$ and every $\varepsilon > 0$, one has $(a_N - \varepsilon)_+ \in \bigoplus_{k \ge 1} M_\infty(B_k)_+$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Recall that every unital $*$-homomorphism between unital $C^*$-algebras is contractive and therefore commutes with the continuous functional calculus on positive elements.
+
+\smallskip\noindent
+\textup{(i)} Reflexivity and $0 \precsim a$ follow from taking $x = 1_p$ and $x = 0$, respectively. For transitivity, suppose $a \precsim b$ and $b \precsim c$, and fix $\varepsilon > 0$. Choose $x$ with $\|x^* b x - a\| < \varepsilon/2$ and then $y$ with $\|y^* c y - b\| < \varepsilon/(2(\|x\|^2 + 1))$; writing $(yx)^* c (yx) - a = x^*(y^* c y - b)x + (x^* b x - a)$ gives $\|(yx)^* c (yx) - a\| < \varepsilon$.
+
+If $0 \le a \le b$ in $M_p(A)$ and $\varepsilon > 0$, set $\delta = \varepsilon/2$, $r = (b + \delta 1_p)^{-1/2}$, $s = a^{1/2}$, and $x = rs$. Then $r(b + \delta 1_p)r = 1_p$ and $s^2 = a$, so $x^*(b + \delta 1_p)x = a$ and $x^* b x - a = -\delta x^* x$. Conjugating $0 \le a \le b + \delta 1_p$ by $r$ yields $0 \le rar \le 1_p$, whence $\|x^* x\| = \|x x^*\| = \|r a r\| \le 1$ and $\|x^* b x - a\| = \delta \|x^* x\| \le \varepsilon/2 < \varepsilon$.
+
+\smallskip\noindent
+\textup{(ii)} If $a_i \precsim b_i$ ($i = 1, 2$) and $\varepsilon > 0$, choosing $x_i$ with $\|x_i^* b_i x_i - a_i\| < \varepsilon$ and setting $x = \mathrm{diag}(x_1, x_2)$ gives
+\[
+\|x^*(b_1 \oplus b_2)x - (a_1 \oplus a_2)\| = \max_{i=1,2} \|x_i^* b_i x_i - a_i\| < \varepsilon,
+\]
+since the block-diagonal embedding $M_{p_1}(A) \times M_{p_2}(A) \to M_{p_1+p_2}(A)$ is isometric. Thus $a_1 \oplus a_2 \precsim b_1 \oplus b_2$, and induction on $n$ gives $a_1^{\oplus n} \precsim b_1^{\oplus n}$. Commutativity and associativity of $\oplus$ follow from conjugating by block permutation matrices, while $a \oplus 0 \precsim a \precsim a \oplus 0$ follows from $x = \begin{pmatrix} 1_p & 0 \end{pmatrix}$ and $x^*$. For $a, b \in M_p(A)_+$, the column matrix $x = \begin{pmatrix} 1_p \\ 1_p \end{pmatrix}$ satisfies $x^*(a \oplus b)x = a + b$, so $a + b \precsim a \oplus b$. Finally, $x = \sqrt{c}\, 1_p$ yields $ca \precsim a$ for $c \ge 0$, and $x = c^{-1/2} 1_p$ yields $a \precsim ca$ for $c > 0$.
+
+\smallskip\noindent
+\textup{(iii)} For $z \in M_{p,q}(A)$, the block matrix $Z = \begin{pmatrix} 0 & z \\ 0 & 0 \end{pmatrix} \in M_{p+q}(A)$ satisfies $Z^* Z = \mathrm{diag}(0, z^* z) \ge 0$, so $z^* z \ge 0$ in $M_q(A)$ because the block-diagonal embedding is an order embedding; applying the same argument to $z^*$ gives $z z^* \ge 0$. Set $a = z^* z$, fix $\varepsilon > 0$, put $\delta = \varepsilon/2$, and define $h = (a + \delta 1_q)^{-1/2}$ and $x = z h \in M_{p,q}(A)$. Then $x^*(z z^*)x - a = h a^2 h - a = g(a)$, where $g(t) = -t\delta/(t + \delta)$ satisfies $|g(t)| \le \delta$ on $[0, \|a\|] \supseteq \sigma(a)$. Hence $\|x^*(z z^*)x - a\| = \|g(a)\| \le \varepsilon/2 < \varepsilon$, proving $z^* z \precsim z z^*$.
+
+\smallskip\noindent
+\textup{(iv)} For a unital $*$-homomorphism $\pi : A \to B$, the entrywise amplification $\pi^{(p)} : M_p(A) \to M_p(B)$ is a contractive unital $*$-homomorphism. If $\|x^* b x - a\| < \varepsilon$, then
+\[
+\|\pi(x)^* \pi(b) \pi(x) - \pi(a)\| = \|\pi^{(p)}(x^* b x - a)\| \le \|x^* b x - a\| < \varepsilon,
+\]
+so $\pi$ preserves $\precsim$. Since $\pi$ also preserves $0$, $1_A$, and $\oplus$, the pullback $\pi^* d$ belongs to $\mathrm{DF}(A)$ for every $d \in \mathrm{DF}(B)$.
+
+\smallskip\noindent
+\textup{(v)} For $a \in M_p(A)_+$, the pointwise inequalities $\max(t - \varepsilon, 0) \le t$ ($\varepsilon \ge 0$) and $\max(t - \varepsilon_2, 0) \le \max(t - \varepsilon_1, 0)$ ($\varepsilon_1 \le \varepsilon_2$) on $[0, \|a\|]$ imply $(a - \varepsilon)_+ \le a$ and $(a - \varepsilon_2)_+ \le (a - \varepsilon_1)_+$ by continuous functional calculus, and hence the corresponding Cuntz subequivalences by~\textup{(i)}.
+
+\smallskip\noindent
+\textup{(vi)} Monotonicity of $d \in \mathrm{DF}(A)$ gives $d(a) = d(b)$ whenever $a \precsim b \precsim a$, and additivity with $d(0) = 0$ yields $d(a^{\oplus n}) = n\, d(a)$ by induction. For every $a \in M_\infty(A)_+$, the set $S = \{d((a - \varepsilon)_+) : \varepsilon > 0\}$ contains $d((a - 1)_+) \ge 0$ and is bounded above by $d(a)$ by~\textup{(v)}, so $\bar{d}(a) = \sup S$ exists in $[0, d(a)]$.
+
+\smallskip\noindent
+\textup{(vii)} Fix $N \ge 1$ and $\varepsilon > 0$, and put $M = \lfloor 1/\varepsilon \rfloor + 1 \ge 1$. Under $M_1(A) \cong A$, the entry of $(a_N - \varepsilon)_+$ is $f_\varepsilon(a_N)$. Since $\chi_\infty : A \to \mathbb{C}$ is a unital $*$-homomorphism and $a_N \in I$, we have $\chi_\infty(f_\varepsilon(a_N)) = f_\varepsilon(\chi_\infty(a_N)) = f_\varepsilon(0) = 0$. For any $k > M$ and $V \in \mathrm{Gr}(k, n_k)$, the point evaluation $\mathrm{ev}_{k,V} : A \to M_{n_k}(\mathbb{C})$, $(\lambda, x) \mapsto \lambda 1_{n_k} + x_k(V)$, is a unital $*$-homomorphism, so the $k$-th component of $f_\varepsilon(a_N)$ at $V$ equals $f_\varepsilon(\mathrm{ev}_{k,V}(a_N))$. Here $\mathrm{ev}_{k,V}(a_N)$ equals $\frac{1}{k} P_V$ if $k \ge N$ and $0$ if $k < N$; in either case it is positive with norm at most $1/k \le \varepsilon$, so $\sigma(\mathrm{ev}_{k,V}(a_N)) \subseteq [0, \varepsilon]$ and $f_\varepsilon(\mathrm{ev}_{k,V}(a_N)) = 0$. As $V$ was arbitrary, the $k$-th component of $f_\varepsilon(a_N)$ vanishes for all $k > M$, proving $(a_N - \varepsilon)_+ \in \bigoplus_{k \ge 1} M_\infty(B_k)_+$.
+\end{proof}
+
+\section{Structural properties of the counterexample algebra}\label{sec:structure}
+
+To analyze the inductive-limit structure and projection spaces of $A = \widetilde{I}$, we first record the finite CW-complex structure of the complex Grassmannians. For integers $k, n \in \mathbb{N}$, we realize the complex Grassmannian $\mathrm{Gr}(k, n)$ as the space of $n \times n$ complex orthogonal projection matrices of trace $k$,
+\[
+  \mathrm{Gr}(k, n) = \{P \in M_n(\mathbb{C}) : P^2 = P,\; P^* = P,\; \operatorname{tr}(P) = k\},
+\]
+endowed with the subspace topology inherited from $M_n(\mathbb{C})$.
+
+\begin{proposition}[Finite CW-complex structure on complex Grassmannians]\label{prop:schubert_cw}
+For all $k, n \in \mathbb{N}$, the complex Grassmannian $\mathrm{Gr}(k, n)$ admits a finite CW-complex structure whose open cells are the Schubert cells indexed by strictly increasing tuples $\sigma : \{0, \dots, k-1\} \to \{0, \dots, n-1\}$, where the cell corresponding to $\sigma$ has real dimension $2\sum_{j=0}^{k-1}(\sigma(j) - j)$. Likewise, a one-point space admits a finite CW-complex structure consisting of a single $0$-cell.
+\end{proposition}
+
+\begin{proof}
+A one-point space $\{\mathrm{pt}\}$ admits a finite CW-complex structure consisting of a single $0$-cell and no cells of positive dimension.
+
+For $k, n \in \mathbb{N}$, if $n < k$, then both $\mathrm{Gr}(k, n)$ and the set of strictly increasing tuples $\sigma : \{0, \dots, k-1\} \to \{0, \dots, n-1\}$ are empty, so the assertion holds vacuously. Assume now that $0 \le k \le n$. Sending each $P \in \mathrm{Gr}(k, n)$ to its $k$-dimensional range $V_P = \operatorname{ran}(P) \subset \mathbb{C}^n$ identifies $\mathrm{Gr}(k, n)$ homeomorphically with the compact Hausdorff manifold of $k$-dimensional subspaces of $\mathbb{C}^n$. Relative to the standard coordinate flag $0 = F_0 \subset F_1 \subset \dots \subset F_n = \mathbb{C}^n$ with $F_m = \mathbb{C}^m \times \{0\}^{n-m}$, each $k$-plane $V$ determines a unique Schubert symbol $\sigma_V : \{0, \dots, k-1\} \to \{0, \dots, n-1\}$, namely the strictly increasing enumeration of the jump indices $c \in \{0, \dots, n-1\}$ at which $\dim_{\mathbb{C}}(V \cap F_{c+1}) > \dim_{\mathbb{C}}(V \cap F_c)$. By the Schubert cell decomposition of complex Grassmannians (see Milnor and Stasheff~\cite[Ch.~6 and Ch.~14]{MilnorStasheff1974}), the loci $e(\sigma) = \{P \in \mathrm{Gr}(k, n) : \sigma_{V_P} = \sigma\}$ partition $\mathrm{Gr}(k, n)$ into $\binom{n}{k}$ pairwise disjoint open cells, equipped with continuous characteristic maps from closed Euclidean disks of real dimension $2\sum_{j=0}^{k-1}(\sigma(j) - j)$ that send each open interior homeomorphically onto $e(\sigma)$ and each boundary sphere into the union of cells of strictly smaller dimension. Since there are finitely many cells and $\mathrm{Gr}(k, n)$ is compact Hausdorff, this cell decomposition defines a finite CW-complex structure on $\mathrm{Gr}(k, n)$.
+\end{proof}
+
+With the finite CW-complex structure of each complex Grassmannian $\mathrm{Gr}(k, n_k)$ recorded, we next establish four basic structural properties of $A = \widetilde{I}$ for an arbitrary sequence $r = (r_k)_{k \ge 1}$ of positive integers.
+
+\begin{proposition}\label{prop:structure_basic_ah}
+For every sequence $r = (r_k)_{k \ge 1}$ of positive integers, the unital $C^*$-algebra $A = \widetilde{I}$ is:
+\begin{enumerate}
+  \item[\textnormal{(i)}] separable;
+  \item[\textnormal{(ii)}] residually finite-dimensional;
+  \item[\textnormal{(iii)}] stably finite;
+  \item[\textnormal{(iv)}] approximately homogeneous \textnormal{(}AH\textnormal{)} over finite CW complexes.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Recall that $I = c_0\text{-}\bigoplus_{k=1}^{\infty} B_k$, where $B_k = C(\mathrm{Gr}(k, n_k), M_{n_k}(\mathbb{C}))$ and $n_k = (r_k + 1)k$, and that $A = \widetilde{I} = \mathbb{C} \cdot 1_A + I$ with character at infinity $\chi_\infty \colon A \to \mathbb{C}$, $\chi_\infty(\lambda 1_A + x) = \lambda$. Let $\iota_k \colon B_k \hookrightarrow I$ be the canonical isometric $*$-embedding of the $k$-th summand, and for $m \ge 0$ let $T_m(x) = \sum_{k=1}^{m} \iota_k(x_k)$ be the truncation of $x = (x_k)_{k \ge 1} \in I$ to its first $m$ coordinates (with $T_0(x) = 0$). Since $\|x_k\| \to 0$ as $k \to \infty$, we have $\|x - T_m(x)\| = \sup_{j > m} \|x_j\| \to 0$ as $m \to \infty$.
+
+\smallskip\noindent
+\textup{(i)} Each $\mathrm{Gr}(k, n_k)$ is a compact metric space and $M_{n_k}(\mathbb{C})$ is finite-dimensional, so $B_k = C(\mathrm{Gr}(k, n_k), M_{n_k}(\mathbb{C}))$ is separable. Choosing a countable dense subset $D_k \subseteq B_k$ for each $k \ge 1$, the countable set
+\[
+  D_I = \Bigl\{ \sum_{k=1}^{m} \iota_k(y_k) : m \ge 0,\; y_k \in D_k \text{ for } 1 \le k \le m \Bigr\}
+\]
+is dense in $I$: given $x \in I$ and $\varepsilon > 0$, choose $m \ge 0$ with $\|T_m(x) - x\| < \varepsilon/2$, and if $m \ge 1$ choose $y_k \in D_k$ with $\|y_k - x_k\| < \varepsilon/(2m)$ for $1 \le k \le m$; then $y = \sum_{k=1}^{m} \iota_k(y_k) \in D_I$ satisfies $\|y - x\| \le \sum_{k=1}^{m} \|y_k - x_k\| + \|T_m(x) - x\| < \varepsilon$. Thus $I$ is separable, and since $(\lambda, x) \mapsto \lambda 1_A + x$ maps $\mathbb{C} \times I$ continuously onto $A$, it follows that $A$ is separable.
+
+\smallskip\noindent
+\textup{(ii)} For each $k \ge 1$ and $V \in \mathrm{Gr}(k, n_k)$, the point evaluation $\mathrm{ev}_{k, V} \colon A \to M_{n_k}(\mathbb{C})$ defined by $\mathrm{ev}_{k, V}(\lambda 1_A + x) = \lambda I_{n_k} + x_k(V)$ is a unital $*$-homomorphism, as is $\chi_\infty \colon A \to \mathbb{C} \cong M_1(\mathbb{C})$. For any nonzero $a = \lambda 1_A + x \in A$, either $\lambda \neq 0$, in which case $\chi_\infty(a) = \lambda \neq 0$, or $\lambda = 0$ and $x_k(V) \neq 0$ for some $k \ge 1$ and $V \in \mathrm{Gr}(k, n_k)$, in which case $\mathrm{ev}_{k, V}(a) = x_k(V) \neq 0$. Thus finite-dimensional unital $*$-representations separate points of $A$, so $A$ is residually finite-dimensional.
+
+\smallskip\noindent
+\textup{(iii)} Let $p \ge 1$ and let $v \in M_p(A)$ satisfy $v^* v = 1_{M_p(A)}$. For every finite-dimensional unital $*$-homomorphism $\pi \colon A \to M_d(\mathbb{C})$, its amplification $\pi^{(p)}(v) \in M_{pd}(\mathbb{C})$ satisfies $\pi^{(p)}(v)^* \pi^{(p)}(v) = I_{pd}$; since $M_{pd}(\mathbb{C})$ is finite-dimensional, it follows that $\pi^{(p)}(v)\pi^{(p)}(v)^* = I_{pd}$, and hence $\pi^{(p)}(v v^* - 1_{M_p(A)}) = 0$. Because finite-dimensional unital $*$-representations separate points of $A$ by~\textup{(ii)}, every entry of $v v^* - 1_{M_p(A)}$ vanishes, so $v v^* = 1_{M_p(A)}$. Hence $A$ is stably finite.
+
+\smallskip\noindent
+\textup{(iv)} For each integer $m \ge 0$, define
+\[
+  A_m = \{ a = \lambda 1_A + x \in A : x_k = 0 \text{ for all } k > m \}.
+\]
+Each $A_m$ is a unital $*$-subalgebra of $A$. Since $\chi_\infty$ is contractive and $\|1_A\| \le 1$, every $a = \lambda 1_A + x \in A$ satisfies $\|x_k\| \le \|x\| = \|a - \chi_\infty(a) 1_A\| \le 2\|a\|$ for all $k \ge 1$; hence each coordinate map $a \mapsto x_k$ is continuous, so $A_m$ is norm-closed. The subalgebras $(A_m)_{m \ge 0}$ form an increasing sequence whose union is dense in $A$, because $\lambda 1_A + T_m(x) \in A_m$ converges in norm to $\lambda 1_A + x$.
+
+Fix $m \ge 0$ and set
+\[
+  C_m = \Bigl( \bigoplus_{k=1}^{m} B_k \Bigr) \oplus C\bigl(\{\mathrm{pt}\}, M_1(\mathbb{C})\bigr),
+\]
+identifying $C(\{\mathrm{pt}\}, M_1(\mathbb{C}))$ with $\mathbb{C}$. The map $\Psi_m \colon A_m \to C_m$ given by
+\[
+  \Psi_m(\lambda 1_A + x) = \bigl(\lambda 1_{B_1} + x_1,\, \dots,\, \lambda 1_{B_m} + x_m,\, \lambda\bigr)
+\]
+is a unital $*$-homomorphism (its components are given pointwise by $\mathrm{ev}_{k, V}$ and $\chi_\infty$). Conversely, the map $\Theta_m \colon C_m \to A_m$ given by
+\[
+  \Theta_m(f_1, \dots, f_m, \lambda) = \lambda 1_A + \sum_{k=1}^{m} \iota_k(f_k - \lambda 1_{B_k})
+\]
+satisfies $\Theta_m \circ \Psi_m = \mathrm{id}_{A_m}$ and $\Psi_m \circ \Theta_m = \mathrm{id}_{C_m}$, so $\Psi_m \colon A_m \xrightarrow{\sim} C_m$ is a $*$-isomorphism. By Proposition~\ref{prop:schubert_cw}, each $\mathrm{Gr}(k, n_k)$ and $\{\mathrm{pt}\}$ is a finite CW complex. Therefore $A = \overline{\bigcup_{m=0}^{\infty} A_m}$ is approximately homogeneous over finite CW complexes.
+\end{proof}
+
+We next determine the irreducible representations of $A = \widetilde{I}$ and verify that $A$ is CCR.
+
+\begin{proposition}\label{prop:structure_ccr}
+Let $r : \mathbb{N}_+ \to \mathbb{N}_+$ be any sequence of positive integers, let $n_k = (r_k + 1)k$ and $B_k = C(\mathrm{Gr}(k, n_k), M_{n_k}(\mathbb{C}))$ for each $k \in \mathbb{N}_+$, and let $A = \widetilde{I}$ be the minimal unitization of the $c_0$-direct sum $I = c_0\text{-}\bigoplus_{k \ge 1} B_k$. Then $A$ is a CCR \textnormal{(}liminal, hence Type~\textnormal{I)} $C^*$-algebra: for every complex Hilbert space $H$ and every irreducible unital $*$-representation $\pi : A \to \mathcal{B}(H)$, the Hilbert space $H$ is finite-dimensional, and consequently $\pi(a)$ is a compact operator on $H$ for every $a \in A$.
+\end{proposition}
+
+\begin{proof}
+Let $\pi : A \to \mathcal{B}(H)$ be an irreducible unital $*$-representation on a nonzero complex Hilbert space $H$. Since every bounded linear operator on a finite-dimensional Hilbert space is compact, it suffices to show that $\dim_{\mathbb{C}} H < \infty$.
+
+For each $k \in \mathbb{N}_+$, let $\iota_k : B_k \hookrightarrow I \subset A$ be the canonical $*$-embedding and let $e_k = \iota_k(1_{B_k}) \in I \subset A$ be the unit of $B_k$. The elements $(e_k)_{k \ge 1}$ are pairwise orthogonal central projections in $A$. By Schur's lemma (see Blackadar~\cite[II.6]{Blackadar2006} or Dixmier~\cite[Ch.~2]{Dixmier1977}), each projection $\pi(e_k)$ lies in the commutant $\pi(A)' = \mathbb{C} I_H$, so $\pi(e_k) \in \{0, I_H\}$. Because $e_j e_k = 0$ for $j \neq k$, at most one index $k$ satisfies $\pi(e_k) = I_H$.
+
+Suppose first that $\pi(e_k) = 0$ for every $k \in \mathbb{N}_+$. For any $x = (x_k)_{k \ge 1} \in I$, its finite truncations $T_m(x) = \sum_{k=1}^{m} \iota_k(x_k)$ satisfy $\pi(T_m(x)) = \sum_{k=1}^{m} \pi(e_k)\,\pi(\iota_k(x_k)) = 0$. Since $T_m(x) \to x$ in norm and $\pi$ is contractive, we obtain $\pi(x) = 0$ for all $x \in I$. Hence $\pi$ factors through the quotient $A/I \cong \mathbb{C}$ via $\chi_\infty$, giving $\pi(a) = \chi_\infty(a) I_H$ for all $a \in A$. Every one-dimensional subspace of $H$ is therefore $\pi(A)$-invariant, so irreducibility of $\pi$ forces $\dim_{\mathbb{C}} H = 1$.
+
+Suppose next that $\pi(e_k) = I_H$ for a unique $k \in \mathbb{N}_+$, and write $X = \mathrm{Gr}(k, n_k)$. Define the unital $*$-representation $\rho : B_k \to \mathcal{B}(H)$ by $\rho(g) = \pi(\iota_k(g))$. For every $a = \lambda 1_A + x \in A$, we have $e_k a = \iota_k(\lambda 1_{B_k} + x_k)$, and therefore
+\[
+  \pi(a) = \pi(e_k)\pi(a) = \pi(e_k a) = \rho(\lambda 1_{B_k} + x_k).
+\]
+Consequently $\rho(B_k) = \pi(A)$, so $\rho$ is an irreducible unital $*$-representation of the $n_k$-homogeneous $C^*$-algebra $B_k = C(X, M_{n_k}(\mathbb{C}))$. By Schur's lemma and the Gelfand identification of characters of $C(X, \mathbb{C})$ with point evaluations---equivalently, by the representation theory of homogeneous $C^*$-algebras (Blackadar~\cite[IV.1]{Blackadar2006}; Dixmier~\cite[Ch.~4]{Dixmier1977})---the restriction of $\rho$ to the center $Z(B_k) \cong C(X, \mathbb{C})$ acts by scalar multiples of $I_H$ determined by evaluation at a point $V_0 \in X$. Hence $\rho$ vanishes on the ideal $\{g \in B_k : g(V_0) = 0\}$ and factors through an irreducible unital $*$-representation of the quotient $B_k / \{g \in B_k : g(V_0) = 0\} \cong M_{n_k}(\mathbb{C})$. Since every irreducible representation of $M_{n_k}(\mathbb{C})$ has dimension $n_k$, we conclude that $\dim_{\mathbb{C}} H = n_k < \infty$.
+\end{proof}
+
+Having established the basic structural properties and the CCR property of $A = \widetilde{I}$ in Propositions~\ref{prop:structure_basic_ah} and~\ref{prop:structure_ccr}, we turn to nuclearity. By the Choi--Effros and Kirchberg characterization~\cite{ChoiEffros1978,Kirchberg1977} (see also Brown and Ozawa~\cite[Ch.~2]{BrownOzawa2008} and Blackadar~\cite[IV.3]{Blackadar2006}), a $C^*$-algebra $A$ is nuclear if and only if it satisfies the completely positive approximation property (CPAP): for every finite subset $F \subset A$ and every $\varepsilon > 0$, there exist a positive integer $N$ and contractive completely positive linear maps $\varphi \colon A \to M_N(\mathbb{C})$ and $\psi \colon M_N(\mathbb{C}) \to A$ such that $\|\psi(\varphi(a)) - a\| < \varepsilon$ for all $a \in F$.
+
+\begin{proposition}\label{prop:structure_nuclear}
+For every sequence $r = (r_k)_{k \ge 1}$ of positive integers, the unital $C^*$-algebra $A = \widetilde{I}$ is nuclear.
+\end{proposition}
+
+\begin{proof}
+Let $F \subset A$ be a finite subset and let $\varepsilon > 0$. Write each $a \in F$ as $a = \lambda_a 1_A + x^{(a)}$ with $\lambda_a = \chi_\infty(a) \in \mathbb{C}$ and $x^{(a)} = (x_k^{(a)})_{k \ge 1} \in I$. Since $\|x_k^{(a)}\| \to 0$ as $k \to \infty$ for each $a \in F$ and $F$ is finite, there exists an integer $M \ge 0$ such that the truncations $x^{(a)}_{\le M} = \sum_{k=1}^{M} \iota_k(x_k^{(a)})$ satisfy
+\[
+  \|x^{(a)}_{\le M} - x^{(a)}\| = \sup_{k > M} \|x_k^{(a)}\| < \frac{\varepsilon}{3}
+  \qquad \text{for all } a \in F.
+\]
+
+For each $1 \le k \le M$, set $X_k = \mathrm{Gr}(k, n_k)$ with its compact metric $d(V, W) = \|P_V - P_W\|$. By continuity of the functions $x_k^{(a)} \colon X_k \to M_{n_k}(\mathbb{C})$ ($a \in F$) and compactness of $X_k$, there exist finitely many points $V_{k,1}, \dots, V_{k,m_k} \in X_k$ and radii $\delta_{k,1}, \dots, \delta_{k,m_k} > 0$ such that $X_k = \bigcup_{j=1}^{m_k} B(V_{k,j}, \delta_{k,j})$ and
+\[
+  \|x_k^{(a)}(W) - x_k^{(a)}(V_{k,j})\| < \frac{\varepsilon}{3}
+  \qquad \text{whenever } W \in B(V_{k,j}, \delta_{k,j}) \text{ and } a \in F.
+\]
+Setting $g_{k,j}(W) = \max(\delta_{k,j} - d(W, V_{k,j}), 0)$ and $h_{k,j}(W) = g_{k,j}(W) / \sum_{\ell=1}^{m_k} g_{k,\ell}(W)$ produces a continuous partition of unity $h_{k,1}, \dots, h_{k,m_k} \in C(X_k, [0, 1])$ satisfying $\sum_{j=1}^{m_k} h_{k,j}(W) = 1$ for all $W \in X_k$, such that $h_{k,j}(W) > 0$ implies $\|x_k^{(a)}(W) - x_k^{(a)}(V_{k,j})\| < \varepsilon/3$ for all $a \in F$.
+
+Introduce the finite index set
+\[
+  \Lambda = \{\infty\} \sqcup \bigsqcup_{k=1}^{M} \bigl(\{1, \dots, m_k\} \times \{1, \dots, n_k\}\bigr)
+\]
+of cardinality $N = 1 + \sum_{k=1}^{M} m_k n_k$. Define $\varphi_0 \colon A \to M_\Lambda(\mathbb{C})$ as the block-diagonal unital $*$-homomorphism
+\[
+  \varphi_0(a) = \chi_\infty(a) \oplus \bigoplus_{k=1}^{M} \bigoplus_{j=1}^{m_k} \mathrm{ev}_{k, V_{k,j}}(a),
+\]
+which is completely positive and contractive. Let $E_\infty \colon M_\Lambda(\mathbb{C}) \to \mathbb{C}$ and $E_{k,j} \colon M_\Lambda(\mathbb{C}) \to M_{n_k}(\mathbb{C})$ denote the principal block compressions onto the $\{\infty\}$ and $\{k\} \times \{j\} \times \{1, \dots, n_k\}$ blocks, respectively; each is completely positive and contractive. With $e_k = \iota_k(1_{B_k})$ and the projection $p_\infty = 1_A - \sum_{k=1}^{M} e_k \in A$, define $\psi_0 \colon M_\Lambda(\mathbb{C}) \to A$ by
+\[
+  \psi_0(Y) = E_\infty(Y)\, p_\infty + \sum_{k=1}^{M} \iota_k\bigl(\Psi_k(Y)\bigr),
+  \qquad
+  \Psi_k(Y)(W) = \sum_{j=1}^{m_k} h_{k,j}(W)\, E_{k,j}(Y) \quad (W \in X_k).
+\]
+Since $c \mapsto c\, p_\infty$ is a $*$-homomorphism and each map $Z \mapsto \iota_k(W \mapsto h_{k,j}(W) Z)$ is completely positive (as $h_{k,j} \ge 0$), $\psi_0$ is completely positive.
+
+For every $Y \in M_\Lambda(\mathbb{C})$, the element $\psi_0(Y)$ lies in the truncating subalgebra $A_M$, with $\chi_\infty(\psi_0(Y)) = E_\infty(Y)$ and $k$-th component
+\[
+  \chi_\infty(\psi_0(Y))\, 1_{B_k} + (\psi_0(Y))_k
+  = E_\infty(Y)\, 1_{B_k} - E_\infty(Y)\, 1_{B_k} + \Psi_k(Y)
+  = \Psi_k(Y)
+\]
+for $1 \le k \le M$. By the isometric $*$-isomorphism $A_M \cong (\bigoplus_{k=1}^{M} B_k) \oplus \mathbb{C}$ from Proposition~\ref{prop:structure_basic_ah}, together with $|E_\infty(Y)| \le \|Y\|$ and
+\[
+  \|\Psi_k(Y)(W)\|
+  \le \sum_{j=1}^{m_k} h_{k,j}(W)\, \|E_{k,j}(Y)\|
+  \le \sum_{j=1}^{m_k} h_{k,j}(W)\, \|Y\|
+  = \|Y\| \qquad (W \in X_k),
+\]
+we obtain $\|\psi_0(Y)\| = \max\bigl(|E_\infty(Y)|,\, \max_{1 \le k \le M} \|\Psi_k(Y)\|\bigr) \le \|Y\|$, so $\psi_0$ is contractive.
+
+Now fix $a = \lambda_a 1_A + x^{(a)} \in F$ and set $a_M = \lambda_a 1_A + x^{(a)}_{\le M} \in A_M$, so that $\|a_M - a\| < \varepsilon/3$. Then $\psi_0(\varphi_0(a)) - a_M \in A_M$ has $\chi_\infty(\psi_0(\varphi_0(a)) - a_M) = \chi_\infty(a) - \lambda_a = 0$. For each $1 \le k \le M$ and $W \in X_k$, since $E_{k,j}(\varphi_0(a)) = \lambda_a I_{n_k} + x_k^{(a)}(V_{k,j})$ and $\sum_{j=1}^{m_k} h_{k,j}(W) = 1$, we have
+\[
+  \Psi_k(\varphi_0(a))(W) - \bigl(\lambda_a I_{n_k} + x_k^{(a)}(W)\bigr)
+  = \sum_{j=1}^{m_k} h_{k,j}(W)\, \bigl(x_k^{(a)}(V_{k,j}) - x_k^{(a)}(W)\bigr).
+\]
+Every term with $h_{k,j}(W) > 0$ satisfies $\|x_k^{(a)}(V_{k,j}) - x_k^{(a)}(W)\| < \varepsilon/3$, so
+\[
+  \bigl\|\Psi_k(\varphi_0(a))(W) - \bigl(\lambda_a I_{n_k} + x_k^{(a)}(W)\bigr)\bigr\|
+  \le \sum_{j=1}^{m_k} h_{k,j}(W)\, \frac{\varepsilon}{3}
+  = \frac{\varepsilon}{3}.
+\]
+Taking the supremum over $W \in X_k$ and applying the isometric isomorphism $A_M \cong (\bigoplus_{k=1}^{M} B_k) \oplus \mathbb{C}$ gives $\|\psi_0(\varphi_0(a)) - a_M\| \le \varepsilon/3$, and therefore
+\[
+  \|\psi_0(\varphi_0(a)) - a\|
+  \le \|\psi_0(\varphi_0(a)) - a_M\| + \|a_M - a\|
+  < \frac{\varepsilon}{3} + \frac{\varepsilon}{3}
+  < \varepsilon.
+\]
+Identifying $M_\Lambda(\mathbb{C}) \cong M_N(\mathbb{C})$ via any bijection $\Lambda \simeq \{1, \dots, N\}$ yields contractive completely positive maps $\varphi \colon A \to M_N(\mathbb{C})$ and $\psi \colon M_N(\mathbb{C}) \to A$ satisfying $\|\psi(\varphi(a)) - a\| < \varepsilon$ for all $a \in F$. Hence $A$ is nuclear.
+\end{proof}
+
+\section{Quasitraces on the unitized \texorpdfstring{$c_0$}{c0}-direct sum}\label{sec:quasitraces}
+
+We now recall the basic order-theoretic and metric regularity of $1$-quasitraces from Blackadar and Handelman~\cite[Sections~II.1--II.2]{BlackadarHandelman1982}, and then prove directly---without invoking Haagerup's theorem---that every $1$-quasitrace on $A = \widetilde{I}$ is linear and tracial, yielding a series formula for $d_\tau(a_N)$.
+
+\begin{lemma}[Monotonicity, unitary invariance, and Lipschitz continuity of $1$-quasitraces]\label{lem:qt_mono_cont}
+Let $A$ be a unital $C^*$-algebra and let $\tau \colon A \to \mathbb{C}$ be a $1$-quasitrace. Then $\tau(a) \in [0, \infty)$ for every $a \in A_+$ and $\tau(a) \in \mathbb{R}$ for every self-adjoint $a \in A$; in particular, $\tau(1) \in [0, \infty)$. Moreover:
+\begin{enumerate}
+\item[\textup{(i)}] \textup{(Unitary-conjugation invariance)} For every $u \in A$ with $u u^* = 1$ (in particular, for every unitary $u \in A$) and every $p \in A_+$, one has $\tau(u^* p u) = \tau(p)$; more generally, $\tau(u^* a u) = \tau(a)$ for every self-adjoint $a \in A$.
+\item[\textup{(ii)}] \textup{(Monotonicity)} If $a, b \in A_+$ satisfy $a \le b$, then $\tau(a) \le \tau(b)$. More generally, if $a, b \in A$ are self-adjoint and $a \le b$, then $\tau(a) \le \tau(b)$.
+\item[\textup{(iii)}] \textup{(Lipschitz continuity and continuity)} For all self-adjoint $a, b \in A$,
+\[
+|\tau(a) - \tau(b)| \le \tau(1)\,\|a - b\|,
+\]
+and for all $x, y \in A$,
+\[
+|\tau(x) - \tau(y)| \le 2\tau(1)\,\|x - y\|.
+\]
+In particular, $\tau \colon A \to \mathbb{C}$ is norm-continuous.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Writing $a = (a^{1/2})^* a^{1/2}$ for $a \in A_+$ gives $\tau(a) \in [0, \infty)$, and decomposing any self-adjoint $a \in A$ into its commuting positive and negative parts $a = a_+ - a_-$ yields $\tau(a) = \tau(a_+) - \tau(a_-) \in \mathbb{R}$. For \textup{(i)}, if $u \in A$ satisfies $u u^* = 1$ and $p \in A_+$, then setting $s = p^{1/2}$ gives $\tau(u^* p u) = \tau((s u)^*(s u)) = \tau((s u)(s u)^*) = \tau(s u u^* s^*) = \tau(p)$; for general $a = a_+ - a_- \in A_{\mathrm{sa}}$, the elements $u^* a_+ u$ and $u^* a_- u$ commute because $u u^* = 1$, so additivity on commuting self-adjoint elements yields $\tau(u^* a u) = \tau(a)$. Monotonicity \textup{(ii)} on $A_+$ is established in Blackadar and Handelman~\cite[Sections~II.1--II.2]{BlackadarHandelman1982}: approximating $0 \le a \le b$ by Riemann sums of piecewise-linear spectral ramps and comparing corresponding ramp terms via an approximate polar factorization $x^* x = \rho(a)$, $\rho'(b) x = x$ reduces $\tau(a) \le \tau(b)$ to the tracial identity and commuting order; shifting general self-adjoint elements $a \le b$ by $\max(\|a\|, \|b\|)\cdot 1$ into $A_+$ then gives \textup{(ii)} in full. For \textup{(iii)}, any self-adjoint $a, b \in A$ satisfy $a \le b + \|a - b\|\cdot 1$ and $b \le a + \|a - b\|\cdot 1$, so \textup{(ii)} and commuting linearity yield $|\tau(a) - \tau(b)| \le \tau(1)\,\|a - b\|$ (see also~\cite[Corollary~II.2.5]{BlackadarHandelman1982}). For general $x, y \in A$, decomposing $x = x_1 + i x_2$ and $y = y_1 + i y_2$ into self-adjoint parts $x_1 = \frac{1}{2}(x + x^*)$, $x_2 = -\frac{i}{2}(x - x^*)$ (and similarly for $y$) gives $\|x_j - y_j\| \le \|x - y\|$ ($j = 1, 2$), whence
+\[
+|\tau(x) - \tau(y)| \le |\tau(x_1) - \tau(y_1)| + |\tau(x_2) - \tau(y_2)| \le 2\tau(1)\,\|x - y\|,
+\]
+and in particular $\tau$ is norm-continuous.
+\end{proof}
+
+With the monotonicity, unitary invariance, and norm-continuity of $1$-quasitraces in hand, we now show directly---without invoking Haagerup's theorem---that every $1$-quasitrace on $A = \widetilde{I}$ is linear and tracial. The argument exploits the block-homogeneous structure of the ideal $I = c_0\text{-}\bigoplus_{k \ge 1} B_k$, first identifying the restriction of a $1$-quasitrace to each homogeneous summand $B_k = C(\mathrm{Gr}(k, n_k), M_{n_k}(\mathbb{C}))$ through the central matrix trace via continuous partitions of unity, and then passing to all of $A$ by finite-summand truncations.
+
+\begin{proposition}\label{prop:qt_tracial}
+Let $r : \mathbb{N}_+ \to \mathbb{N}_+$ be any sequence of positive integers, and let $A = \widetilde{I}$ be the associated unital $C^*$-algebra. Every $1$-quasitrace $\tau : A \to \mathbb{C}$ is $\mathbb{C}$-linear and tracial, i.e.,
+\[
+\tau(x + y) = \tau(x) + \tau(y), \qquad \tau(cx) = c\,\tau(x), \qquad \text{and} \qquad \tau(xy) = \tau(yx)
+\]
+for all $x, y \in A$ and $c \in \mathbb{C}$. In particular, every $\tau \in \mathrm{QT}_1(A)$ is a tracial state on $A$.
+\end{proposition}
+
+\begin{proof}
+Fix a $1$-quasitrace $\tau : A \to \mathbb{C}$. By Lemma~\ref{lem:qt_mono_cont}, $\tau$ is real-valued on self-adjoint elements, nonnegative on positive elements, monotone on self-adjoint elements, invariant under unitary conjugation on self-adjoint elements, norm-continuous on $A$, and satisfies $\tau(0) = 0$, $\tau(ca) = c\,\tau(a)$ for $c \in \mathbb{C}$ and $a \in A_{\mathrm{sa}}$, and $\tau\bigl(\sum_{j=1}^m a_j\bigr) = \sum_{j=1}^m \tau(a_j)$ whenever $a_1, \dots, a_m \in A_{\mathrm{sa}}$ pairwise commute.
+
+For each $k \ge 1$, put $n_k = (r_k + 1)k > 0$, write $X_k = \mathrm{Gr}(k, n_k)$ for the compact metric space of rank-$k$ orthogonal projections in $M_{n_k}(\mathbb{C})$ equipped with the operator-norm metric, and let $\iota_k : B_k \hookrightarrow I \subset A$ denote the canonical $*$-embedding of the $k$-th summand $B_k = C(X_k, M_{n_k}(\mathbb{C}))$, with unit projection $e_k = \iota_k(1_{B_k})$. Then $\iota_k(x)\iota_j(y) = 0$ for $k \neq j$, and $\iota_k(x)e_k = e_k\iota_k(x) = \iota_k(x)$ for all $x \in B_k$. Moreover, if $x \in B_k$ satisfies $x(V) \ge 0$ in $M_{n_k}(\mathbb{C})$ for every $V \in X_k$, then $\iota_k(x) \ge 0$ in $A$: by continuity of the continuous functional calculus applied to $z \mapsto \sqrt{\max(\operatorname{Re} z, 0)}$ on $\{z \in \mathbb{C} : |z| \le \|x\|\}$, the map $s(V) = x(V)^{1/2}$ lies in $B_k$ and satisfies $s^* s = x$, whence $\iota_k(x) = \iota_k(s)^* \iota_k(s) \ge 0$. Consequently, pointwise inequality $x(V) \le y(V)$ for all $V \in X_k$ implies $\iota_k(x) \le \iota_k(y)$ in $A$.
+
+We first evaluate $\tau$ on elementary tensor elements $h \otimes M \in B_k$ defined by $(h \otimes M)(V) = h(V)M$, where $k \ge 1$, $n = n_k$, $h \in C(X_k, \mathbb{R})$, and $M \in M_n(\mathbb{C})$ is self-adjoint. For any unitary matrix $U \in M_n(\mathbb{C})$ with $U U^* = I_n$, set
+\[
+u_k(U) := (1_A - e_k) + \iota_k(1_{X_k} \otimes U) \in A.
+\]
+Because $1_A - e_k$ is a self-adjoint projection orthogonal to $\iota_k(B_k)$, we have $u_k(U) u_k(U)^* = 1_A$ and
+\[
+u_k(U)^* \iota_k(x) u_k(U) = \iota_k(U^* x U)
+\]
+for every $x \in B_k$, where $(U^* x U)(V) = U^* x(V) U$. Let $E_{11}, \dots, E_{nn} \in M_n(\mathbb{C})$ be the standard diagonal matrix units. For any $i, j \in \{1, \dots, n\}$, letting $P \in M_n(\mathbb{C})$ be the permutation matrix interchanging indices $i$ and $j$, we have $u_k(P)^* \iota_k(h \otimes E_{jj}) u_k(P) = \iota_k(h \otimes E_{ii})$. Since $\iota_k(h \otimes E_{jj})$ is self-adjoint, unitary invariance from Lemma~\ref{lem:qt_mono_cont}\textup{(i)} yields
+\[
+\tau(\iota_k(h \otimes E_{ii})) = \tau(\iota_k(h \otimes E_{jj})).
+\]
+Because $\iota_k(h \otimes I_n) = \sum_{j=1}^n \iota_k(h \otimes E_{jj})$ is a sum of pairwise commuting self-adjoint elements, additivity gives $\tau(\iota_k(h \otimes I_n)) = n\,\tau(\iota_k(h \otimes E_{ii}))$, and therefore
+\[
+\tau(\iota_k(h \otimes E_{ii})) = \frac{1}{n}\,\tau(\iota_k(h \otimes I_n)) \qquad (1 \le i \le n).
+\]
+Now let $M \in M_n(\mathbb{C})$ be any self-adjoint matrix. By the spectral theorem, $M = U^* D U$ for a unitary $U \in M_n(\mathbb{C})$ and $D = \sum_{i=1}^n \lambda_i E_{ii}$ with $\lambda_1, \dots, \lambda_n \in \mathbb{R}$. Conjugating $\iota_k(h \otimes D)$ by $u_k(U)$ yields $\iota_k(h \otimes M)$, so unitary invariance, commutativity of the self-adjoint summands $\lambda_i \iota_k(h \otimes E_{ii})$, and scalar homogeneity on self-adjoint elements give
+\[
+\tau(\iota_k(h \otimes M))
+= \tau(\iota_k(h \otimes D))
+= \sum_{i=1}^n \lambda_i\,\tau(\iota_k(h \otimes E_{ii}))
+= \frac{\operatorname{Tr}(M)}{n}\,\tau(\iota_k(h \otimes I_n)),
+\]
+where $\operatorname{Tr}(M) = \sum_{i=1}^n \lambda_i$ is the unnormalized matrix trace.
+
+Next, for each $k \ge 1$ and $a \in B_k$, define the central trace map $\operatorname{tr}_k(a) \in B_k$ by $(\operatorname{tr}_k(a))(V) := \operatorname{Tr}(a(V)) I_n$. If $a \in B_k$ is self-adjoint, then $\operatorname{tr}_k(a)$ is self-adjoint. We claim that for every self-adjoint $a \in B_k$,
+\[
+\tau(\iota_k(a)) = \frac{1}{n}\,\tau(\iota_k(\operatorname{tr}_k(a))).
+\]
+Both sides are real by Lemma~\ref{lem:qt_mono_cont}, and since $\tau(e_k) \ge 0$, it suffices to show that for every $\varepsilon > 0$,
+\[
+\left| \tau(\iota_k(a)) - \frac{1}{n}\,\tau(\iota_k(\operatorname{tr}_k(a))) \right| \le 2\varepsilon\,\tau(e_k).
+\]
+Fix $\varepsilon > 0$. By uniform continuity of $a$ on the compact metric space $X_k$, there exists $\delta > 0$ such that $\|a(V) - a(W)\| < \varepsilon$ whenever $\operatorname{dist}(V, W) < \delta$. Cover $X_k$ by finitely many open balls $B(V_1, \delta/2), \dots, B(V_m, \delta/2)$ and set $\varphi_j(V) = \max(0, \delta - \operatorname{dist}(V, V_j))$. Every $V \in X_k$ lies in some $B(V_{j_0}, \delta/2)$, where $\varphi_{j_0}(V) > \delta/2 > 0$, so $\sum_{i=1}^m \varphi_i(V) > 0$ everywhere on $X_k$. The functions
+\[
+h_j(V) := \frac{\varphi_j(V)}{\sum_{i=1}^m \varphi_i(V)} \in C(X_k, \mathbb{R}) \qquad (1 \le j \le m)
+\]
+form a continuous partition of unity on $X_k$ satisfying $h_j \ge 0$, $\sum_{j=1}^m h_j = 1$, and $\operatorname{dist}(V, V_j) < \delta$ whenever $h_j(V) \neq 0$.
+
+For each $j \in \{1, \dots, m\}$, define self-adjoint elements of $B_k$ by $a_j(V) = h_j(V)a(V)$, $c_j = h_j \otimes a(V_j)$, $u_j = h_j \otimes I_n$, and $t_j(V) = h_j(V)\operatorname{Tr}(a(V))I_n$. Whenever $h_j(V) \neq 0$, we have $\|a(V) - a(V_j)\| \le \varepsilon$, so $-\varepsilon I_n \le a(V) - a(V_j) \le \varepsilon I_n$. Scaling by $h_j(V) \ge 0$ gives
+\[
+a_j(V) \le c_j(V) + \varepsilon u_j(V) \qquad \text{and} \qquad c_j(V) \le a_j(V) + \varepsilon u_j(V)
+\]
+for all $V \in X_k$. Passing to $A$ via $\iota_k$ and using that $\iota_k(u_j)$ commutes with both $\iota_k(a_j)$ and $\iota_k(c_j)$, monotonicity, commuting additivity, and real homogeneity from Lemma~\ref{lem:qt_mono_cont} yield
+\[
+|\tau(\iota_k(a_j)) - \tau(\iota_k(c_j))| \le \varepsilon\,\tau(\iota_k(u_j)).
+\]
+Furthermore, for any $V \in X_k$ with $h_j(V) \neq 0$, each diagonal entry of $a(V) - a(V_j)$ has absolute value at most $\|a(V) - a(V_j)\| \le \varepsilon$, whence $|\operatorname{Tr}(a(V)) - \operatorname{Tr}(a(V_j))| \le n\varepsilon$. Setting $\alpha_j := \frac{1}{n}\operatorname{Tr}(a(V_j)) \in \mathbb{R}$, the elementary tensor formula proved above gives $\tau(\iota_k(c_j)) = \alpha_j\,\tau(\iota_k(u_j))$. Multiplying $|\frac{1}{n}\operatorname{Tr}(a(V)) - \alpha_j| \le \varepsilon$ by $h_j(V) \ge 0$ yields the pointwise inequalities
+\[
+\frac{1}{n} t_j(V) \le \alpha_j u_j(V) + \varepsilon u_j(V)
+\qquad \text{and} \qquad
+\alpha_j u_j(V) \le \frac{1}{n} t_j(V) + \varepsilon u_j(V)
+\]
+for every $V \in X_k$. Because $\iota_k(t_j)$ and $\iota_k(u_j)$ are commuting self-adjoint elements of $A$, Lemma~\ref{lem:qt_mono_cont} again implies
+\[
+\left| \frac{1}{n}\tau(\iota_k(t_j)) - \tau(\iota_k(c_j)) \right|
+= \left| \frac{1}{n}\tau(\iota_k(t_j)) - \alpha_j\,\tau(\iota_k(u_j)) \right|
+\le \varepsilon\,\tau(\iota_k(u_j)).
+\]
+Combining the two bounds by the triangle inequality gives
+\[
+\left| \tau(\iota_k(a_j)) - \frac{1}{n}\tau(\iota_k(t_j)) \right| \le 2\varepsilon\,\tau(\iota_k(u_j)) \qquad (1 \le j \le m).
+\]
+For any self-adjoint $f \in B_k$, the elements $\iota_k(h_j f)$ ($1 \le j \le m$) are pairwise commuting self-adjoint elements summing to $\iota_k(f)$, so $\tau(\iota_k(f)) = \sum_{j=1}^m \tau(\iota_k(h_j f))$. Applying this identity to $f = a$, $f = \operatorname{tr}_k(a)$, and $f = 1_{B_k}$, we obtain
+\[
+\left| \tau(\iota_k(a)) - \frac{1}{n}\tau(\iota_k(\operatorname{tr}_k(a))) \right|
+= \left| \sum_{j=1}^m \left( \tau(\iota_k(a_j)) - \frac{1}{n}\tau(\iota_k(t_j)) \right) \right|
+\le \sum_{j=1}^m 2\varepsilon\,\tau(\iota_k(u_j))
+= 2\varepsilon\,\tau(e_k).
+\]
+Since $\varepsilon > 0$ was arbitrary, this proves $\tau(\iota_k(a)) = \frac{1}{n}\tau(\iota_k(\operatorname{tr}_k(a)))$.
+
+From this formula, blockwise additivity on self-adjoint elements follows at once: for any self-adjoint $a, b \in B_k$, the elements $\iota_k(\operatorname{tr}_k(a))$ and $\iota_k(\operatorname{tr}_k(b))$ are commuting and self-adjoint with $\operatorname{tr}_k(a + b) = \operatorname{tr}_k(a) + \operatorname{tr}_k(b)$, so
+\[
+\tau(\iota_k(a + b))
+= \frac{1}{n}\tau\bigl(\iota_k(\operatorname{tr}_k(a)) + \iota_k(\operatorname{tr}_k(b))\bigr)
+= \frac{1}{n}\tau(\iota_k(\operatorname{tr}_k(a))) + \frac{1}{n}\tau(\iota_k(\operatorname{tr}_k(b)))
+= \tau(\iota_k(a)) + \tau(\iota_k(b)).
+\]
+
+We next extend additivity to all self-adjoint elements of $A = \widetilde{I}$. Write each $x \in A$ uniquely as $x = \lambda(x)1_A + \xi(x)$ with $\lambda(x) \in \mathbb{C}$ and $\xi(x) = (\xi_k(x))_{k \ge 1} \in I$, where $\xi_k(x) \in B_k$ and $\lim_{k \to \infty} \|\xi_k(x)\| = 0$. For each integer $M \ge 0$, define the finite-summand truncation
+\[
+x_M := \lambda(x)\Bigl(1_A - \sum_{k=1}^M e_k\Bigr) + \sum_{k=1}^M \iota_k\bigl(\lambda(x) 1_{B_k} + \xi_k(x)\bigr)
+= \lambda(x) 1_A + \sum_{k=1}^M \iota_k(\xi_k(x)).
+\]
+Then $\|x_M - x\| = \sup_{j > M} \|\xi_j(x)\| \to 0$ as $M \to \infty$. If $x \in A$ is self-adjoint, then $\lambda(x) \in \mathbb{R}$ and every $\xi_k(x)$ is self-adjoint; in the first expression for $x_M$, the leading term $\lambda(x)\bigl(1_A - \sum_{k=1}^M e_k\bigr)$ and the summands $\iota_k(\lambda(x) 1_{B_k} + \xi_k(x))$ ($1 \le k \le M$) are pairwise orthogonal (hence pairwise commuting) self-adjoint elements of $A$. By commuting additivity and scalar homogeneity on self-adjoint elements,
+\[
+\tau(x_M) = \lambda(x)\,\tau\Bigl(1_A - \sum_{k=1}^M e_k\Bigr) + \sum_{k=1}^M \tau\bigl(\iota_k(\lambda(x) 1_{B_k} + \xi_k(x))\bigr).
+\]
+For any two self-adjoint elements $x, y \in A$, applying this identity to $x + y$, $x$, and $y$, and using $\lambda(x + y) = \lambda(x) + \lambda(y)$, $\xi_k(x + y) = \xi_k(x) + \xi_k(y)$, and blockwise additivity on each summand $k \le M$, we obtain $\tau((x + y)_M) = \tau(x_M) + \tau(y_M)$ for all $M \ge 0$. Letting $M \to \infty$ and invoking norm-continuity of $\tau$ from Lemma~\ref{lem:qt_mono_cont}\textup{(iii)} yields $\tau(x + y) = \tau(x) + \tau(y)$ for all $x, y \in A_{\mathrm{sa}}$.
+
+To deduce full $\mathbb{C}$-linearity on $A$, decompose each $z \in A$ as $z = \operatorname{Re}(z) + i\operatorname{Im}(z)$ with $\operatorname{Re}(z), \operatorname{Im}(z) \in A_{\mathrm{sa}}$. Additivity on $A_{\mathrm{sa}}$ together with $\tau(a + ib) = \tau(a) + i\tau(b)$ immediately gives $\tau(x + y) = \tau(x) + \tau(y)$ for all $x, y \in A$. For $t \in \mathbb{R}$, real homogeneity on $A_{\mathrm{sa}}$ yields $\tau(tz) = t\tau(z)$, and $iz = -\operatorname{Im}(z) + i\operatorname{Re}(z)$ gives
+\[
+\tau(iz) = -\tau(\operatorname{Im}(z)) + i\tau(\operatorname{Re}(z)) = i\bigl(\tau(\operatorname{Re}(z)) + i\tau(\operatorname{Im}(z))\bigr) = i\tau(z),
+\]
+whence $\tau(cx) = c\,\tau(x)$ for all $c \in \mathbb{C}$ and $x \in A$.
+
+Finally, we verify traciality by polarizing $\tau(w^* w) = \tau(w w^*)$. Expanding $(u + v)^*(u + v)$ and $(u + v)(u + v)^*$ for $u, v \in A$ and cancelling $\tau(u^* u) = \tau(u u^*)$ and $\tau(v^* v) = \tau(v v^*)$ gives
+\[
+\tau(u^* v) + \tau(v^* u) = \tau(u v^*) + \tau(v u^*).
+\]
+Substituting $(u, v) = (x^*, y)$ yields $\tau(xy) + \tau(y^* x^*) = \tau(x^* y^*) + \tau(yx)$, while substituting $(u, v) = (x^*, iy)$ and dividing by $i$ gives $\tau(xy) - \tau(y^* x^*) = -\tau(x^* y^*) + \tau(yx)$. Averaging the two relations produces $\tau(xy) = \tau(yx)$.
+
+In particular, if $\tau \in \mathrm{QT}_1(A)$, then $\tau(1_A) = 1$ and $\tau(x) \ge 0$ for all $x \in A_+$ by Lemma~\ref{lem:qt_mono_cont}; together with $\mathbb{C}$-linearity and traciality, this shows that $\tau$ is a tracial state on $A$.
+\end{proof}
+
+Having shown in Proposition~\ref{prop:qt_tracial} that every normalized $1$-quasitrace on $A = \widetilde{I}$ is a tracial state, we now compute the associated lower-semicontinuous dimension function $d_\tau$ on the damped positive contractions $a_N \in I_+ \subset A_+$. Evaluating $\tau$ on the tautological projections $q_k$ through the blockwise trace identity and computing the fractional powers $a_N^{1/(n+1)}$ in the $c_0$-direct sum yields a series formula for $d_\tau(a_N)$ and a uniform upper bound independent of $\tau$.
+
+\begin{proposition}\label{prop:qt_dim_formula}
+Let $r : \mathbb{N}_+ \to \mathbb{N}_+$ be any sequence of positive integers, and let $A = \widetilde{I}$ be the associated unital $C^*$-algebra. For every $\tau \in \mathrm{QT}_1(A)$ and every $N \in \mathbb{N}_+$, the series
+\[
+\sum_{k \ge N} \frac{\operatorname{Re}\tau(1_{B_k})}{r_k + 1}
+\]
+converges unconditionally to $d_\tau(a_N)$, and
+\[
+d_\tau(a_N) \le \sup_{k \ge N} \frac{1}{r_k + 1}.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $\tau \in \mathrm{QT}_1(A)$ and $N \in \mathbb{N}_+$. By Proposition~\ref{prop:qt_tracial}, $\tau$ is a tracial state on $A$; in particular, $\tau$ is $\mathbb{C}$-linear with $\tau(1_A) = 1$, norm-continuous, and satisfies $\operatorname{Re}\tau(x) \ge 0$ for every $x \in A_+$ (Lemma~\ref{lem:qt_mono_cont}). As in the proof of Proposition~\ref{prop:qt_tracial}, write $n_k = (r_k + 1)k$, $X_k = \mathrm{Gr}(k, n_k)$, and $\iota_k : B_k \hookrightarrow I \subset A$ for the canonical $*$-embedding of $B_k = C(X_k, M_{n_k}(\mathbb{C}))$, identifying $1_{B_k} = \iota_k(1_{B_k})$ and $q_k = \iota_k(q_k)$ inside $A$.
+
+We first compute $\tau(q_k)$ for every $k \in \mathbb{N}_+$. Each point $V \in X_k$ is an orthogonal projection in $M_{n_k}(\mathbb{C})$ with unnormalized matrix trace $\operatorname{Tr}(V) = k$, so the central trace map $\operatorname{tr}_k : B_k \to B_k$ satisfies $\operatorname{tr}_k(q_k) = k \cdot 1_{B_k}$. Applying the central trace identity $\tau(\iota_k(a)) = \frac{1}{n_k}\tau(\iota_k(\operatorname{tr}_k(a)))$ from the proof of Proposition~\ref{prop:qt_tracial} to the self-adjoint projection $q_k \in B_k$ gives
+\[
+\tau(q_k)
+= \frac{1}{(r_k + 1)k}\,\tau(k \cdot 1_{B_k})
+= \frac{\tau(1_{B_k})}{r_k + 1}.
+\]
+
+Next, we identify the fractional powers $a_N^{1/(n+1)}$ in $I \subset A$. Fix an integer $n \ge 0$ and set $p = \frac{1}{n+1} > 0$. Since every $V \in X_k$ is an orthogonal projection, $\|c q_k\|_{B_k} = \sup_{V \in X_k} \|c V\| \le c$ for any $c \ge 0$. Define $b_{N,n} = ((b_{N,n})_k)_{k \ge 1}$ with $(b_{N,n})_k \in B_k$ by
+\[
+(b_{N,n})_k :=
+\begin{cases}
+k^{-p} q_k & \text{if } k \ge N, \\
+0 & \text{if } k < N.
+\end{cases}
+\]
+Since $\|(b_{N,n})_k\|_{B_k} \le k^{-p} \to 0$ as $k \to \infty$, we have $b_{N,n} \in I \subset A$. Moreover, $b_{N,n} = b_{N, 2n+1}^* b_{N, 2n+1} \ge 0$ because $q_k^* = q_k$, $q_k^2 = q_k$, and $\frac{1}{2n+2} + \frac{1}{2n+2} = p$. Similarly, coordinatewise induction on $m \ge 1$ using $q_k^2 = q_k$ shows that $(b_{N,n}^m)_k = k^{-mp} q_k$ for $k \ge N$ and $0$ for $k < N$; taking $m = n + 1$ yields $b_{N,n}^{n+1} = a_N$. Let $f_n(z) = \max(\operatorname{Re} z, 0)^{1/(n+1)}$ and $h_n(z) = z^{n+1}$. Because $b_{N,n} \ge 0$ has spectrum $\sigma_A(b_{N,n}) \subseteq [0, \infty)$ and $(f_n \circ h_n)(z) = z$ on $[0, \infty)$, the composition property of the continuous functional calculus yields
+\[
+f_n(a_N) = f_n(h_n(b_{N,n})) = (f_n \circ h_n)(b_{N,n}) = b_{N,n}.
+\]
+
+We next observe that the nonnegative weights $\operatorname{Re}\tau(1_{B_k})$ ($k \in \mathbb{N}_+$) satisfy
+\[
+\sum_{k=1}^\infty \operatorname{Re}\tau(1_{B_k}) \le 1.
+\]
+Indeed, for any finite subset $F \subset \mathbb{N}_+$, the projections $\{1_{B_k} : k \in F\}$ are pairwise orthogonal, so $p_F := \sum_{k \in F} 1_{B_k}$ and $1_A - p_F$ are orthogonal projections. Positivity and $\mathbb{C}$-linearity of $\tau$ with $\tau(1_A) = 1$ therefore give
+\[
+0 \le \operatorname{Re}\tau(1_A - p_F) = 1 - \sum_{k \in F} \operatorname{Re}\tau(1_{B_k}),
+\]
+so $\sum_{k \in F} \operatorname{Re}\tau(1_{B_k}) \le 1$ for every finite $F \subset \mathbb{N}_+$, proving unconditional convergence with sum at most $1$.
+
+For each $n \ge 0$, define $g_n : \mathbb{N}_+ \to \mathbb{R}$ by
+\[
+g_n(k) :=
+\begin{cases}
+k^{-1/(n+1)} \dfrac{\operatorname{Re}\tau(1_{B_k})}{r_k + 1} & \text{if } k \ge N, \\[2ex]
+0 & \text{if } k < N.
+\end{cases}
+\]
+Since $0 \le g_n(k) \le \operatorname{Re}\tau(1_{B_k})$, the series $\sum_{k=1}^\infty g_n(k)$ converges unconditionally. For each integer $M \ge 0$, the finite-summand truncation $(b_{N,n})_M := \sum_{k=1}^M \iota_k((b_{N,n})_k) \in A$ satisfies $\|(b_{N,n})_M - b_{N,n}\| = \sup_{k > M} \|(b_{N,n})_k\|_{B_k} \to 0$ as $M \to \infty$, while linearity of $\tau$ and $\tau(q_k) = \tau(1_{B_k})/(r_k + 1)$ give $\operatorname{Re}\tau((b_{N,n})_M) = \sum_{k=1}^M g_n(k)$. Norm-continuity of $\tau$ (Lemma~\ref{lem:qt_mono_cont}\textup{(iii)}) therefore yields
+\[
+\operatorname{Re}\tau(b_{N,n}) = \sum_{k=1}^\infty g_n(k) = \sum_{k \ge N} k^{-1/(n+1)} \frac{\operatorname{Re}\tau(1_{B_k})}{r_k + 1}.
+\]
+
+Now define $f : \mathbb{N}_+ \to \mathbb{R}$ by $f(k) := \operatorname{Re}\tau(1_{B_k})/(r_k + 1)$ for $k \ge N$ and $f(k) := 0$ for $k < N$. Since $0 \le g_n(k) \le f(k) \le \operatorname{Re}\tau(1_{B_k})$, the series $\sum_{k=1}^\infty f(k)$ converges unconditionally. Under the canonical unital $*$-isomorphism $\varepsilon_1 : A \to M_1(A)$ identifying $a_N$ with $[a_N] \in M_1(A)_+$, we have $f_n([a_N]) = \varepsilon_1(f_n(a_N)) = \varepsilon_1(b_{N,n})$, so the unnormalized matrix trace $\tau_1([x]) = \tau(x)$ satisfies $\operatorname{Re}\tau_1(f_n([a_N])) = \operatorname{Re}\tau(b_{N,n}) = \sum_{k=1}^\infty g_n(k)$. Given $\varepsilon > 0$, choose a finite subset $F \subset \mathbb{N}_+$ with $\sum_{k \notin F} f(k) < \varepsilon/3$; then $\sum_{k \notin F} g_n(k) \le \sum_{k \notin F} f(k) < \varepsilon/3$ for all $n \ge 0$. Since $k^{-1/(n+1)} \to 1$ as $n \to \infty$ for each $k \in F$, there exists $M \in \mathbb{N}$ such that $\bigl|\sum_{k \in F} (g_n(k) - f(k))\bigr| < \varepsilon/3$ for all $n \ge M$, whence
+\[
+\left|\sum_{k=1}^\infty g_n(k) - \sum_{k=1}^\infty f(k)\right|
+\le \sum_{k \notin F} g_n(k) + \sum_{k \notin F} f(k) + \left|\sum_{k \in F} \bigl(g_n(k) - f(k)\bigr)\right|
+< \varepsilon.
+\]
+Therefore
+\[
+d_\tau(a_N)
+= \lim_{n \to \infty} \operatorname{Re}\tau_1\bigl(f_n([a_N])\bigr)
+= \sum_{k=1}^\infty f(k)
+= \sum_{k \ge N} \frac{\operatorname{Re}\tau(1_{B_k})}{r_k + 1}.
+\]
+
+Finally, set $S := \sup_{k \ge N} \frac{1}{r_k + 1} \in [0, 1]$. For every $k \in \mathbb{N}_+$ we have $f(k) \le S\,\operatorname{Re}\tau(1_{B_k})$, and summing over $k$ yields
+\[
+d_\tau(a_N)
+= \sum_{k=1}^\infty f(k)
+\le S \sum_{k=1}^\infty \operatorname{Re}\tau(1_{B_k})
+\le S
+= \sup_{k \ge N} \frac{1}{r_k + 1}. \qedhere
+\]
+\end{proof}
+
+\section{The Grassmannian Cuntz-subequivalence obstruction}\label{sec:grassmannian}
+
+The Cuntz-subequivalence obstruction on complex Grassmannians rests on a classical Chern-class phenomenon: over $\mathrm{Gr}(k, k+m)$ (with $n = k + m$), the nonvanishing of the top cohomology class $c_m(Q)^{\wedge k} \neq 0$ in $H^{2mk}(\mathrm{Gr}(k, k+m); \mathbb{Z})$---where $Q$ denotes the rank-$m$ complementary tautological bundle---prevents $k$ copies of the tautological bundle from embedding into fewer than $k$ copies of the trivial rank-$n$ bundle (equivalently, into a trivial bundle whose complementary subbundle has rank $< mk$). This parallels the characteristic-class mechanism behind the perforated and non-$\mathcal{Z}$-stable examples of Villadsen~\cite{Villadsen1998} and Toms~\cite{Toms2008}, which we realize here through a differential-geometric Chern--Weil argument following Milnor and Stasheff~\cite[Appendix~C]{MilnorStasheff1974}. To carry out this argument directly in coordinates, we first equip $\mathrm{Gr}(k, n)$ with a holomorphic (and hence real $C^\infty$) atlas and establish a lifting procedure that promotes approximate continuous partial isometries into smooth partial isometries with complementary smooth projections on an ambient open neighborhood in $M_n(\mathbb{C})$.
+
+Throughout, we realize the complex Grassmannian $\mathrm{Gr}(k, n)$ as the compact subspace of self-adjoint projections $P \in M_n(\mathbb{C})$ satisfying $P^2 = P = P^*$ and $\operatorname{tr}(P) = k$, endowed with the operator norm $\|\cdot\|$ on $M_n(\mathbb{C})$. We denote by $\Delta_k : M_n(\mathbb{C}) \to M_{kn}(\mathbb{C})$ the unital $*$-homomorphism sending $A$ to the $k$-fold block-diagonal matrix $\operatorname{diag}(A, \dots, A)$, and write $P_{\mathrm{diag}}(V) = \Delta_k(V)$ for $V \in \mathrm{Gr}(k, n)$. For $n = k + m$ and a permutation $\sigma \in S_{k+m}$, let $\Pi_\sigma \in U(k+m)$ be the permutation matrix with $(\Pi_\sigma)_{ij} = \delta_{i, \sigma(j)}$.
+
+\begin{proposition}[Smooth atlas on $\mathrm{Gr}(k, n)$ and smooth projection lifting]\label{prop:smooth_atlas_lift}
+Let $k, m, D$ be nonnegative integers and set $n = k + m$.
+\begin{enumerate}
+    \item[\textup{(i)}] \textup{(Holomorphic and real $C^\infty$ atlas on $\mathrm{Gr}(k, n)$.)} For $Z \in M_{m \times k}(\mathbb{C})$, define
+    \[
+        V_0(Z) = \begin{pmatrix} I_k \\ Z \end{pmatrix} \in M_{n \times k}(\mathbb{C}), \qquad G(Z) = I_k + Z^* Z \in M_k(\mathbb{C}),
+    \]
+    and
+    \[
+        \varphi_0(Z) = V_0(Z) G(Z)^{-1} V_0(Z)^* \in M_n(\mathbb{C}).
+    \]
+    Then $G(Z)$ is invertible for every $Z \in M_{m \times k}(\mathbb{C})$, $\varphi_0$ defines a real $C^\infty$ map into $\mathrm{Gr}(k, n)$ whose Fr\'echet derivative at $0$ is
+    \[
+        D\varphi_0(0)[H] = \begin{pmatrix} 0 & H^* \\ H & 0 \end{pmatrix} \qquad (H \in M_{m \times k}(\mathbb{C})),
+    \]
+    and the conjugation action $(U, P) \mapsto U P U^*$ of $U(n)$ on $\mathrm{Gr}(k, n)$ is transitive. For each $\sigma \in S_n$, let
+    \[
+        \varphi_\sigma(Z) = \Pi_\sigma \varphi_0(Z) \Pi_\sigma^*, \qquad U_\sigma = \bigl\{\, P \in \mathrm{Gr}(k, n) : (\Pi_\sigma^* P \Pi_\sigma)_{11} \in \mathrm{GL}_k(\mathbb{C}) \,\bigr\},
+    \]
+    where $(\cdot)_{11}$ denotes the top-left $k \times k$ block, and define $\psi_\sigma : U_\sigma \to M_{m \times k}(\mathbb{C})$ by $\psi_\sigma(P) = B A^{-1}$ for $\Pi_\sigma^* P \Pi_\sigma = \left(\begin{smallmatrix} A & C \\ B & D \end{smallmatrix}\right)$. Then $\{U_\sigma\}_{\sigma \in S_n}$ is an open cover of $\mathrm{Gr}(k, n)$, $\varphi_\sigma$ maps $M_{m \times k}(\mathbb{C})$ bijectively onto $U_\sigma$ with inverse $\psi_\sigma$, and for all $\sigma, \tau \in S_n$ the transition map
+    \[
+        \psi_\tau \circ \varphi_\sigma : \bigl\{\, Z \in M_{m \times k}(\mathbb{C}) : \varphi_\sigma(Z) \in U_\tau \,\bigr\} \longrightarrow M_{m \times k}(\mathbb{C})
+    \]
+    is complex-analytic (in particular, holomorphic and real $C^\infty$).
+
+    \item[\textup{(ii)}] \textup{(Continuous isometry lifting.)} Let $x : \mathrm{Gr}(k, n) \to M_{Dn \times kn}(\mathbb{C})$ be a continuous map satisfying
+    \[
+        \|x(V)^* x(V) - P_{\mathrm{diag}}(V)\| < \tfrac{1}{4} \qquad \text{for all } V \in \mathrm{Gr}(k, n).
+    \]
+    Then there exists a continuous map $W : \mathrm{Gr}(k, n) \to M_{Dn \times kn}(\mathbb{C})$ such that
+    \[
+        W(V)^* W(V) = P_{\mathrm{diag}}(V) \qquad \text{for all } V \in \mathrm{Gr}(k, n).
+    \]
+
+    \item[\textup{(iii)}] \textup{(Smooth isometry approximation.)} Given any continuous map $W : \mathrm{Gr}(k, n) \to M_{Dn \times kn}(\mathbb{C})$ with $W(V)^* W(V) = P_{\mathrm{diag}}(V)$ for all $V \in \mathrm{Gr}(k, n)$, there exist an open neighborhood $\Omega \subset M_n(\mathbb{C})$ of $\mathrm{Gr}(k, n)$ and a real $C^\infty$ map $U : \Omega \to M_{Dn \times kn}(\mathbb{C})$ such that
+    \[
+        U(V)^* U(V) = P_{\mathrm{diag}}(V) \qquad \text{and} \qquad U(V) P_{\mathrm{diag}}(V) = U(V)
+    \]
+    for every $V \in \mathrm{Gr}(k, n)$.
+
+    \item[\textup{(iv)}] \textup{(Smooth complementary projection.)} For $\Omega$ and $U$ as in \textup{(iii)}, the map $R : \Omega \to M_{Dn}(\mathbb{C})$ defined by $R(A) = I_{Dn} - U(A) U(A)^*$ is real $C^\infty$ on $\Omega$, and for every $V \in \mathrm{Gr}(k, n)$, $R(V)$ is a self-adjoint projection of trace $\operatorname{tr}(R(V)) = Dn - k^2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We establish the four assertions in order.
+
+For \textup{(i)}, let $Z \in M_{m \times k}(\mathbb{C})$. Since $G(Z) = V_0(Z)^* V_0(Z) = I_k + Z^* Z$ is self-adjoint and satisfies $\langle G(Z)v, v \rangle = \|v\|_2^2 + \|Zv\|_2^2$ for all $v \in \mathbb{C}^k$, we have $G(Z) \in \mathrm{GL}_k(\mathbb{C})$ with $(G(Z)^{-1})^* = G(Z)^{-1}$. Setting $\varphi_0(Z) = V_0(Z) G(Z)^{-1} V_0(Z)^*$, we verify $\varphi_0(Z)^* = \varphi_0(Z)$,
+\[
+    \varphi_0(Z)^2 = V_0(Z) G(Z)^{-1} \bigl(V_0(Z)^* V_0(Z)\bigr) G(Z)^{-1} V_0(Z)^* = \varphi_0(Z),
+\]
+and $\operatorname{tr}(\varphi_0(Z)) = \operatorname{tr}(V_0(Z)^* V_0(Z) G(Z)^{-1}) = \operatorname{tr}(I_k) = k$, so $\varphi_0(Z) \in \mathrm{Gr}(k, n)$. Because $Z \mapsto V_0(Z)$ is affine, $Z \mapsto Z^*$ is real-linear, and matrix inversion is real $C^\infty$ on $\mathrm{GL}_k(\mathbb{C})$, the map $\varphi_0$ is real $C^\infty$. At $Z = 0$ we have $G(0) = I_k$, $DV_0(0)[H] = \left(\begin{smallmatrix} 0 \\ H \end{smallmatrix}\right)$, and $DG(0)[H] = 0$, hence $D(G^{-1})(0)[H] = 0$, and the product rule gives
+\[
+    D\varphi_0(0)[H] = \begin{pmatrix} I_k \\ 0 \end{pmatrix} \begin{pmatrix} 0 & H^* \end{pmatrix} + \begin{pmatrix} 0 \\ H \end{pmatrix} \begin{pmatrix} I_k & 0 \end{pmatrix} = \begin{pmatrix} 0 & H^* \\ H & 0 \end{pmatrix}.
+\]
+
+Conjugation by $U \in U(n)$ preserves self-adjoint projections and trace, hence acts on $\mathrm{Gr}(k, n)$. By the spectral theorem, any $P \in \mathrm{Gr}(k, n)$ is unitarily conjugate to a diagonal projection $\Lambda$ with $k$ entries equal to $1$ and $m$ entries equal to $0$; choosing $\pi \in S_n$ mapping $\{1, \dots, k\}$ onto the support of $\Lambda$ gives $\Pi_\pi \varphi_0(0) \Pi_\pi^* = \Lambda$, so the $U(n)$-action is transitive.
+
+Each $U_\sigma$ is open in $\mathrm{Gr}(k, n)$ as the preimage of $\mathrm{GL}_k(\mathbb{C})$ under $P \mapsto (\Pi_\sigma^* P \Pi_\sigma)_{11}$. Given $P \in \mathrm{Gr}(k, n)$, choose $U \in U(n)$ with $P = U \varphi_0(0) U^*$ and set $W = U V_0(0) \in M_{n \times k}(\mathbb{C})$, so $W^* W = I_k$ and $P = W W^*$. Since $W$ has rank $k$, there is a $k$-element subset $S \subset \{1, \dots, n\}$ on which the rows of $W$ are linearly independent; choosing $\sigma \in S_n$ mapping $\{1, \dots, k\}$ onto $S$, the top $k \times k$ block $W_1$ of $\Pi_\sigma^* W$ is invertible, so $(\Pi_\sigma^* P \Pi_\sigma)_{11} = W_1 W_1^* \in \mathrm{GL}_k(\mathbb{C})$ and $P \in U_\sigma$. Thus $\{U_\sigma\}_{\sigma \in S_n}$ covers $\mathrm{Gr}(k, n)$.
+
+In block form,
+\[
+    \varphi_0(Z) = \begin{pmatrix} G(Z)^{-1} & G(Z)^{-1} Z^* \\ Z G(Z)^{-1} & Z G(Z)^{-1} Z^* \end{pmatrix},
+\]
+so $\varphi_\sigma(Z) \in U_\sigma$ and $\psi_\sigma(\varphi_\sigma(Z)) = (Z G(Z)^{-1})(G(Z)^{-1})^{-1} = Z$. Conversely, if $P \in U_\sigma$ and $Q = \Pi_\sigma^* P \Pi_\sigma = \left(\begin{smallmatrix} A & B^* \\ B & D \end{smallmatrix}\right)$ with $A \in \mathrm{GL}_k(\mathbb{C})$, then $Q^2 = Q$ gives $A^2 + B^* B = A$ and $BA + DB = B$. Setting $Z = B A^{-1} = \psi_\sigma(P)$, we have
+\[
+    A G(Z) = A + A (A^{-1} B^* B A^{-1}) = (A^2 + B^* B) A^{-1} = I_k,
+\]
+so $G(Z)^{-1} = A$ and $P_0 := \varphi_0(Z) = \left(\begin{smallmatrix} A & B^* \\ B & B A^{-1} B^* \end{smallmatrix}\right)$. Block multiplication using $A^2 + B^* B = A$ and $DB = B - BA$ yields $Q P_0 = P_0$ and hence $P_0 Q = P_0$. Thus $E = Q - P_0$ is a self-adjoint projection with $\operatorname{tr}(E) = k - k = 0$, forcing $E = 0$, i.e.\ $\varphi_\sigma(\psi_\sigma(P)) = P$.
+
+To compute $\psi_\tau \circ \varphi_\sigma$ on $\{Z \in M_{m \times k}(\mathbb{C}) : \varphi_\sigma(Z) \in U_\tau\}$, partition $\Pi_\tau^* \Pi_\sigma V_0(Z) = \binom{T_1(Z)}{T_2(Z)}$ with $T_1(Z) \in M_k(\mathbb{C})$ and $T_2(Z) \in M_{m \times k}(\mathbb{C})$. Then
+\[
+    \Pi_\tau^* \varphi_\sigma(Z) \Pi_\tau = \begin{pmatrix} T_1(Z) \\ T_2(Z) \end{pmatrix} G(Z)^{-1} \begin{pmatrix} T_1(Z)^* & T_2(Z)^* \end{pmatrix}.
+\]
+Whenever $\varphi_\sigma(Z) \in U_\tau$, the top-left block $T_1(Z) G(Z)^{-1} T_1(Z)^*$ is invertible, forcing $T_1(Z) \in \mathrm{GL}_k(\mathbb{C})$, and therefore
+\[
+    \psi_\tau(\varphi_\sigma(Z)) = \bigl(T_2(Z) G(Z)^{-1} T_1(Z)^*\bigr)\bigl(T_1(Z) G(Z)^{-1} T_1(Z)^*\bigr)^{-1} = T_2(Z) T_1(Z)^{-1}.
+\]
+Since $T_1$ and $T_2$ are complex-affine and matrix inversion is complex-analytic on $\mathrm{GL}_k(\mathbb{C})$, $\psi_\tau \circ \varphi_\sigma$ is complex-analytic (hence holomorphic and real $C^\infty$). This proves \textup{(i)}.
+
+For \textup{(ii)} and \textup{(iii)}, we use the analytic inverse square root $\Phi(Y) = \sum_{j=0}^\infty (-1)^j \binom{-1/2}{j} (I_N - Y)^j$ on the open ball $B_N = \{Y \in M_N(\mathbb{C}) : \|I_N - Y\| < 1\}$. Since $0 \le (-1)^j \binom{-1/2}{j} \le 1$, the series converges absolutely on $B_N$, defines a complex-analytic (hence real $C^\infty$) map, and satisfies $\Phi(Y)^2 Y = I_N$, $\Phi(Y)^* = \Phi(Y)$ whenever $Y^* = Y$, and $P \Phi(Y) = \Phi(Y) P$ whenever $P Y = Y P$. If $P \in M_q(\mathbb{C})$ is a self-adjoint projection and $X \in M_{p \times q}(\mathbb{C})$ satisfies $\|I_q - S\| < 1$ for $X_1 = X P$ and $S = X_1^* X_1 + (I_q - P)$, then $S$ is self-adjoint and commutes with $P$, so $W = X_1 \Phi(S) P$ obeys $W P = W$ and
+\[
+    W^* W = P \Phi(S) (X_1^* X_1) \Phi(S) P = P \Phi(S) P S \Phi(S) P = P^2 \bigl(\Phi(S)^2 S\bigr) P = P.
+\]
+
+For \textup{(ii)}, note that $\Delta_k : M_n(\mathbb{C}) \to M_{kn}(\mathbb{C})$ is a unital $*$-homomorphism (hence linear and real $C^\infty$) and $P_{\mathrm{diag}}(V) = \Delta_k(V)$ is a self-adjoint projection of trace $k^2$. Setting $x_1(V) = x(V) P_{\mathrm{diag}}(V)$ and $S(V) = x_1(V)^* x_1(V) + (I_{kn} - P_{\mathrm{diag}}(V))$, we have $I_{kn} - S(V) = P_{\mathrm{diag}}(V) (P_{\mathrm{diag}}(V) - x(V)^* x(V)) P_{\mathrm{diag}}(V)$, whence
+\[
+    \|I_{kn} - S(V)\| \le \|P_{\mathrm{diag}}(V)\|^2 \|x(V)^* x(V) - P_{\mathrm{diag}}(V)\| < \tfrac{1}{4} < 1.
+\]
+By the polar normalization identity above, $W(V) = x_1(V) \Phi(S(V)) P_{\mathrm{diag}}(V)$ is continuous and satisfies $W(V)^* W(V) = P_{\mathrm{diag}}(V)$, proving \textup{(ii)}.
+
+For \textup{(iii)}, the real unital subalgebra $\mathcal{A} \subset C(\mathrm{Gr}(k, n), \mathbb{R})$ of restrictions of real $C^\infty$ functions $M_n(\mathbb{C}) \to \mathbb{R}$ contains the coordinate functionals $\operatorname{Re}(A_{ij})$ and $\operatorname{Im}(A_{ij})$, hence separates points on the compact space $\mathrm{Gr}(k, n)$. By the Stone--Weierstrass theorem, $\mathcal{A}$ is uniformly dense in $C(\mathrm{Gr}(k, n), \mathbb{R})$.
+
+Write $p = Dn$ and $q = kn$, and let $W : \mathrm{Gr}(k, n) \to M_{p \times q}(\mathbb{C})$ be continuous with $W(V)^* W(V) = P_{\mathrm{diag}}(V)$. Approximating the real and imaginary parts of each entry $V \mapsto W(V)_{ij}$ uniformly within $\delta = \frac{1}{40(pq+1)}$ by real $C^\infty$ functions $F^{\mathrm{re}}_{ij}, F^{\mathrm{im}}_{ij} : M_n(\mathbb{C}) \to \mathbb{R}$, we obtain a real $C^\infty$ map $W_0 : M_n(\mathbb{C}) \to M_{p \times q}(\mathbb{C})$ satisfying $\|W_0(V) - W(V)\| \le 2pq\delta < \frac{1}{20}$ for all $V \in \mathrm{Gr}(k, n)$ (since each matrix unit $E_{ij}$ has $\|E_{ij}\| = 1$). Define real $C^\infty$ maps on $M_n(\mathbb{C})$ by $W_1(A) = W_0(A) \Delta_k(A)$ and $S(A) = W_1(A)^* W_1(A) + (I_q - \Delta_k(A))$, and set
+\[
+    \Omega = \bigl\{\, A \in M_n(\mathbb{C}) : \|I_q - S(A)\| < \tfrac{1}{2} \,\bigr\}, \qquad U(A) = W_1(A) \Phi(S(A)) \Delta_k(A).
+\]
+Then $\Omega$ is open in $M_n(\mathbb{C})$ and $U$ is real $C^\infty$ on $\Omega$. For any $V \in \mathrm{Gr}(k, n)$ with $P = P_{\mathrm{diag}}(V)$, the $C^*$-identity gives $\|W(V)\|^2 = \|W(V)^* W(V)\| = \|P\| \le 1$, and $(W(V) - W(V)P)^*(W(V) - W(V)P) = 0$ gives $W(V)P = W(V)$. Hence $\|W_1(V) - W(V)\| = \|(W_0(V) - W(V))P\| < \frac{1}{20}$, $\|W_1(V)\| \le \frac{21}{20}$, and
+\begin{align*}
+    \|I_q - S(V)\| &= \|(W_1(V) - W(V))^* W_1(V) + W(V)^* (W_1(V) - W(V))\| \\
+    &\le \tfrac{1}{20} \cdot \tfrac{21}{20} + 1 \cdot \tfrac{1}{20} = \tfrac{41}{400} < \tfrac{1}{2}.
+\end{align*}
+Thus $\mathrm{Gr}(k, n) \subset \Omega$, and the polar normalization identity yields $U(V)^* U(V) = P_{\mathrm{diag}}(V)$ and $U(V) P_{\mathrm{diag}}(V) = U(V)$ for all $V \in \mathrm{Gr}(k, n)$, proving \textup{(iii)}.
+
+Finally, for \textup{(iv)}, $R(A) = I_{Dn} - U(A) U(A)^*$ is real $C^\infty$ on $\Omega$. For every $V \in \mathrm{Gr}(k, n)$, $Q(V) = U(V) U(V)^*$ is self-adjoint with $Q(V)^2 = U(V) P_{\mathrm{diag}}(V) U(V)^* = Q(V)$, so $R(V) = I_{Dn} - Q(V)$ is a self-adjoint projection of trace
+\[
+    \operatorname{tr}(R(V)) = \operatorname{tr}(I_{Dn}) - \operatorname{tr}\bigl(U(V)^* U(V)\bigr) = Dn - \operatorname{tr}(P_{\mathrm{diag}}(V)) = Dn - k^2. \qedhere
+\]
+\end{proof}
+
+To convert the smooth projection-valued charts and partial isometries of Proposition~\ref{prop:smooth_atlas_lift} into de~Rham cohomological obstructions on coordinate domains, we record the Chern--Weil calculus for smooth matrix-valued projections on open subsets of finite-dimensional real normed spaces, together with a canonical, pullback-natural transgression form $\eta^{\mathrm{obs}}_{mk}(q, U)$ witnessing exactness of $c_m(Q)^{\wedge k}$.
+
+\begin{proposition}[Chern--Weil calculus and exactness of obstruction forms]\label{prop:chern_weil}
+Let $E$ and $E'$ be finite-dimensional real normed spaces, and let $\Omega \subseteq E$ and $\Omega' \subseteq E'$ be open subsets.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{Exterior calculus.} Smooth $\mathbb{C}$-valued differential forms on $\Omega$ form a graded-commutative, associative differential algebra under $\wedge$ and $d$, satisfying $\alpha \wedge \beta = (-1)^{pq} \beta \wedge \alpha$, $d^2 = 0$, the graded Leibniz rule
+\[
+d(\omega \wedge \eta) = d\omega \wedge \eta + (-1)^p \omega \wedge d\eta
+\]
+for a $p$-form $\omega$ and a $q$-form $\eta$, and pullback naturality $f^*(\omega \wedge \eta) = f^*\omega \wedge f^*\eta$ and $d(f^*\omega) = f^*(d\omega)$ for every smooth map $f : \Omega' \to \Omega$. For a smooth closed $(k+1)$-form $\omega$ on $I_{\mathrm{open}} \times \Omega$, where $I_{\mathrm{open}} \subseteq \mathbb{R}$ is an open set containing $[0,1]$, the fiber integral $I(\omega)_x = \int_0^1 \iota_{\partial/\partial t}\omega_{(t,x)}\,dt$ defines a smooth $k$-form on $\Omega$ satisfying $f^*(I(\omega)) = I((\mathrm{id} \times f)^*\omega)$ and Cartan's homotopy formula $d(I(\omega)) = i_1^*\omega - i_0^*\omega$, where $i_s(x) = (s, x)$.
+
+\item[\textup{(b)}] \emph{Chern forms of smooth projections.} For a smooth projection-valued map $P : \Omega \to M_N(\mathbb{C})$ (meaning $P(x)^2 = P(x)$ for all $x \in \Omega$), define its curvature $2$-form $\Omega_P = P\, dP \wedge dP$, its scaled curvature $\widetilde{\Omega}_P = \frac{i}{2\pi}\Omega_P$, and its $r$-th Chern form $c_r(P)$ (a smooth complex-valued $2r$-form on $\Omega$) as the degree-$2r$ component of the total Chern form
+\[
+c(P) = \det\bigl(I_N + \widetilde{\Omega}_P\bigr)
+\]
+evaluated in the commutative algebra of even-degree alternating forms. Then $c_0(P) = 1$, and for every $r \ge 0$:
+\begin{enumerate}
+\item[\textup{(i)}] \emph{Naturality:} $f^* c_r(P) = c_r(P \circ f)$ on $\Omega'$ for every smooth map $f : \Omega' \to \Omega$.
+\item[\textup{(ii)}] \emph{Closedness:} $d c_r(P) = 0$ on $\Omega$.
+\item[\textup{(iii)}] \emph{Vanishing above rank:} if $P(x)$ is Hermitian at $x \in \Omega$ and $\operatorname{Tr}(P(x)) = \rho \in \mathbb{N}$ with $\rho < r$, then $c_r(P)_x = 0$.
+\item[\textup{(iv)}] \emph{Whitney block-diagonal product:} for smooth maps $P : \Omega \to M_{N_1}(\mathbb{C})$ and $Q : \Omega \to M_{N_2}(\mathbb{C})$,
+\[
+c_r(P \oplus Q) = \sum_{a+b=r} c_a(P) \wedge c_b(Q).
+\]
+\item[\textup{(v)}] \emph{Homotopy exactness:} for a smooth homotopy of projections $H : I_{\mathrm{open}} \times \Omega \to M_N(\mathbb{C})$ with $[0,1] \subseteq I_{\mathrm{open}}$ and any $r \ge 1$, the transgression $(2r-1)$-form $T_r(H) = I(c_r(H))$ is smooth on $\Omega$, satisfies $f^* T_r(H) = T_r(H \circ (\mathrm{id} \times f))$, and obeys $c_r(H_1) - c_r(H_0) = d T_r(H)$ on $\Omega$, where $H_s(x) = H(s,x)$.
+\end{enumerate}
+
+\item[\textup{(c)}] \emph{Exactness of the obstruction form.} Let $n, D, m, k \in \mathbb{N}$ with $mk \ge 1$. Suppose $q : \Omega \to M_n(\mathbb{C})$ is a smooth Hermitian projection-valued map whose complement $Q = I_n - q$ satisfies $\operatorname{Tr}(Q(x)) \le m$ for all $x \in \Omega$, and suppose $U : \Omega \to M_{Dn, kn}(\mathbb{C})$ is a smooth partial isometry satisfying $U(x)^* U(x) = q(x)^{\oplus k}$ and $\operatorname{Tr}(I_{Dn} - U(x)U(x)^*) < mk$ for all $x \in \Omega$. Then there exists a smooth $(2mk - 1)$-form $\eta^{\mathrm{obs}}_{mk}(q, U)$ on $\Omega$, depending canonically on $(q, U)$, such that
+\[
+c_m(Q)^{\wedge k} = d\eta^{\mathrm{obs}}_{mk}(q, U) \qquad \text{on } \Omega,
+\]
+and for every smooth map $f : \Omega' \to \Omega$,
+\[
+f^*\eta^{\mathrm{obs}}_{mk}(q, U) = \eta^{\mathrm{obs}}_{mk}(q \circ f, U \circ f) \qquad \text{on } \Omega'.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Parts~\textup{(a)} and~\textup{(b)} are standard results of exterior calculus and Chern--Weil theory for the Grassmannian (Levi-Civita) connection $\nabla = P \circ d$ on the image bundle of $P$, whose curvature is $\Omega_P = P\, dP \wedge dP$; see Milnor and Stasheff~\cite[Appendix~C]{MilnorStasheff1974}. Specifically, graded commutativity, associativity, $d^2 = 0$, the graded Leibniz rule, pullback naturality, and Cartan's homotopy formula for the fiber integral $I(\omega)$ on $I_{\mathrm{open}} \times \Omega$ are standard exterior calculus. Viewing $c(P)_x = \det(I_N + \widetilde{\Omega}_P(x))$ in the commutative $\mathbb{C}$-algebra $\mathcal{A}_{\mathrm{even}}(E) = \prod_{j \ge 0} \Lambda^{2j}(E; \mathbb{C})$ of even-degree alternating forms gives $c_0(P) = 1$, pullback naturality~\textup{(i)}, closedness~\textup{(ii)} via the Bianchi identity $d\operatorname{Tr}(\widetilde{\Omega}_P^j) = 0$ and Newton's identities~\cite[Appendix~C]{MilnorStasheff1974}, vanishing above rank~\textup{(iii)} upon unitarily diagonalizing $P(x)$ (which makes $\widetilde{\Omega}_P(x)$ supported in at most $\rho$ rows), and the Whitney block-diagonal formula~\textup{(iv)} from $\widetilde{\Omega}_{P \oplus Q} = \widetilde{\Omega}_P \oplus \widetilde{\Omega}_Q$. For~\textup{(v)}, applying Cartan's homotopy formula from~\textup{(a)} to the closed form $c_r(H)$ yields $d T_r(H) = i_1^* c_r(H) - i_0^* c_r(H) = c_r(H_1) - c_r(H_0)$, and naturality of $I$ and $c_r$ gives $f^* T_r(H) = T_r(H \circ (\mathrm{id} \times f))$.
+
+We now prove part~\textup{(c)} via two canonical transgression constructions. First, if $P, Q : \Omega \to M_N(\mathbb{C})$ are smooth projections with $P + Q = I_N$ on $\Omega$ (hence $PQ = QP = 0$), define the smooth rotation homotopy $H_{\mathrm{comp}}(P,Q) : \mathbb{R} \times \Omega \to M_{2N}(\mathbb{C})$ by
+\[
+H_{\mathrm{comp}}(P,Q)(t, x) = \begin{pmatrix} P(x) + s^2 Q(x) & cs\, Q(x) \\ cs\, Q(x) & c^2 Q(x) \end{pmatrix}, \qquad c = \cos\Bigl(\frac{\pi t}{2}\Bigr),\quad s = \sin\Bigl(\frac{\pi t}{2}\Bigr).
+\]
+Using $P^2 = P$, $Q^2 = Q$, $PQ = QP = 0$, and $c^2 + s^2 = 1$, direct block multiplication verifies that $H_{\mathrm{comp}}(P,Q)$ is projection-valued on $\mathbb{R} \times \Omega$, with $H_{\mathrm{comp}}(P,Q)(0,x) = P(x) \oplus Q(x)$ and $H_{\mathrm{comp}}(P,Q)(1,x) = I_N \oplus 0$. Since the constant projection $I_N \oplus 0$ has zero curvature, $c_r(I_N \oplus 0) = 0$ for all $r \ge 1$. Defining $\eta^{\mathrm{comp}}_r(P,Q) = -T_r(H_{\mathrm{comp}}(P,Q))$, parts~\textup{(b)(iv)} and~\textup{(b)(v)} yield a smooth, pullback-natural $(2r-1)$-form on $\Omega$ such that
+\[
+\sum_{a+b=r} c_a(P) \wedge c_b(Q) = c_r(P \oplus Q) = d\eta^{\mathrm{comp}}_r(P,Q) \qquad (r \ge 1).
+\]
+
+Second, if $U : \Omega \to M_{N_2, N_1}(\mathbb{C})$ is smooth and $U(x)^* U(x)$ is a projection for all $x \in \Omega$, then setting $A = U(x)$ and $P = A^* A$, we have $(A(I - P))^*(A(I - P)) = (I - P) P (I - P) = 0$, which forces $A(I - P) = 0$, i.e.\ $A A^* A = A$. Taking adjoints gives $A^* A A^* = A^*$, and multiplying on the right by $A^*$ gives $(AA^*)^2 = AA^*$. Thus the smooth homotopy $H_{\mathrm{iso}}(U) : \mathbb{R} \times \Omega \to M_{N_1+N_2}(\mathbb{C})$ given by
+\[
+H_{\mathrm{iso}}(U)(t, x) = \begin{pmatrix} c^2 U(x)^* U(x) & cs\, U(x)^* \\ cs\, U(x) & s^2 U(x) U(x)^* \end{pmatrix}, \qquad c = \cos\Bigl(\frac{\pi t}{2}\Bigr),\quad s = \sin\Bigl(\frac{\pi t}{2}\Bigr),
+\]
+is projection-valued on $\mathbb{R} \times \Omega$, connecting $(U^* U) \oplus 0$ at $t = 0$ to $0 \oplus (U U^*)$ at $t = 1$. Since $c_0(0) = 1$ and $c_a(0) = 0$ for $a \ge 1$, part~\textup{(b)(iv)} gives $c_r((U^* U) \oplus 0) = c_r(U^* U)$ and $c_r(0 \oplus (U U^*)) = c_r(U U^*)$. Setting $\eta^{\mathrm{iso}}_r(U) = T_r(H_{\mathrm{iso}}(U))$ yields a smooth, pullback-natural $(2r-1)$-form on $\Omega$ satisfying
+\[
+c_r(U U^*) - c_r(U^* U) = d\eta^{\mathrm{iso}}_r(U) \qquad (r \ge 1).
+\]
+
+Now let $q : \Omega \to M_n(\mathbb{C})$ and $U : \Omega \to M_{Dn, kn}(\mathbb{C})$ satisfy the hypotheses of part~\textup{(c)}, and set
+\[
+P_1 = q^{\oplus k}, \qquad Q_1 = Q^{\oplus k} = (I_n - q)^{\oplus k}, \qquad P_2 = U U^*, \qquad R = I_{Dn} - U U^*.
+\]
+On $\Omega$, each of $P_1, Q_1, P_2, R$ is a smooth projection, with $P_1 + Q_1 = I_{kn}$, $P_2 + R = I_{Dn}$, and $U^* U = P_1$. For any $r \ge 1$, define the smooth $(2r-1)$-form $\eta^{\mathrm{obs}}_r(q, U) = -S_1 + S_2 + S_3$ on $\Omega$, where
+\begin{align*}
+S_1 &= \sum_{b=0}^{r-1} c_{r-1-b}(Q_1) \wedge \eta^{\mathrm{comp}}_{b+1}(P_2, R), \\
+S_2 &= \sum_{a=0}^{r-1} \sum_{b=0}^{r-1-a} \eta^{\mathrm{iso}}_{a+1}(U) \wedge c_b(Q_1) \wedge c_{r-1-a-b}(R), \\
+S_3 &= \sum_{a=0}^{r-1} \eta^{\mathrm{comp}}_{a+1}(P_1, Q_1) \wedge c_{r-1-a}(R).
+\end{align*}
+Because $c_d$, $\eta^{\mathrm{comp}}_d$, $\eta^{\mathrm{iso}}_d$, and $\wedge$ are all smooth and pullback-natural, $\eta^{\mathrm{obs}}_r(q, U)$ is smooth on $\Omega$ and obeys $f^*\eta^{\mathrm{obs}}_r(q, U) = \eta^{\mathrm{obs}}_r(q \circ f, U \circ f)$ on $\Omega'$ for every smooth $f : \Omega' \to \Omega$. To compute $d\eta^{\mathrm{obs}}_r(q, U)$ at $x \in \Omega$, write $p_1 = c(P_1)_x$, $q_1 = c(Q_1)_x$, $p_2 = c(P_2)_x$, and $r_0 = c(R)_x$ in the commutative ring $\mathcal{A}_{\mathrm{even}}(E)$, noting that each has degree-$0$ component $1$. Since all Chern forms are closed and of even degree, the graded Leibniz rule together with the transgression identities for $\eta^{\mathrm{comp}}$ and $\eta^{\mathrm{iso}}$ gives:
+\begin{align*}
+(d S_1)_x &= \sum_{b=0}^{r-1} (q_1)_{r-1-b} \wedge (p_2 r_0)_{b+1} = (q_1 p_2 r_0)_r - (q_1)_r, \\
+(d S_2)_x &= \sum_{a=0}^{r-1} (p_2 - p_1)_{a+1} \wedge (q_1 r_0)_{r-1-a} = \bigl((p_2 - p_1) q_1 r_0\bigr)_r, \\
+(d S_3)_x &= \sum_{a=0}^{r-1} (p_1 q_1)_{a+1} \wedge (r_0)_{r-1-a} = (p_1 q_1 r_0)_r - (r_0)_r,
+\end{align*}
+where the missing degree-$0$ term in $dS_2$ vanishes because $(p_2 - p_1)_0 = 1 - 1 = 0$, while the missing degree-$0$ terms in $dS_1$ and $dS_3$ account for $-(q_1)_r$ and $-(r_0)_r$. Combining the three expressions in $\mathcal{A}_{\mathrm{even}}(E)$, the algebraic identity
+\[
+-(q_1 p_2 r_0 - q_1) + (p_2 - p_1) q_1 r_0 + (p_1 q_1 r_0 - r_0) = q_1 - r_0
+\]
+yields $c_r(Q^{\oplus k}) - c_r(R) = d\eta^{\mathrm{obs}}_r(q, U)$ on $\Omega$.
+
+Specializing to $r = mk \ge 1$, the projection $R(x) = I_{Dn} - U(x)U(x)^*$ is Hermitian with $\operatorname{Tr}(R(x)) < mk$ at every $x \in \Omega$, so part~\textup{(b)(iii)} implies $c_{mk}(R) = 0$ on $\Omega$. Likewise, $Q(x) = I_n - q(x)$ is Hermitian with $\operatorname{Tr}(Q(x)) \le m$, so part~\textup{(b)(iii)} implies $c_a(Q) = 0$ on $\Omega$ for every $a > m$. By induction on $k$ using part~\textup{(b)(iv)}, $c(Q^{\oplus k})_x = (c(Q)_x)^k$ has vanishing components in all degrees strictly above $2mk$, and its top degree-$2mk$ component is the single surviving product $c_m(Q)_x^{\wedge k}$. Consequently,
+\[
+c_m(Q)^{\wedge k} = c_{mk}(Q^{\oplus k}) - c_{mk}(R) = d\eta^{\mathrm{obs}}_{mk}(q, U) \qquad \text{on } \Omega,
+\]
+completing the proof.
+\end{proof}
+
+With the holomorphic atlas of permutation charts and smooth lifting framework from Proposition~\ref{prop:smooth_atlas_lift} and the Chern--Weil differential-form calculus from Proposition~\ref{prop:chern_weil} in place, we turn to the analytic obstruction that prevents the top Chern form $c_m(Q)^{\wedge k}$ of the complementary tautological bundle on $\mathrm{Gr}(k, k+m)$ from being exact. We first compute $c_m(Q)^{\wedge k}$ at the origin of the standard affine chart, transfer its strict positivity to every point of every permutation chart via unitary invariance, and then establish Stokes' theorem on $\mathrm{Gr}(k, k+m)$ via a smooth partition of unity to rule out exact positive top-degree forms.
+
+\begin{proposition}[Pointwise positivity of $c_m(Q)^{\wedge k}$ and Stokes' theorem on $\mathrm{Gr}(k, k+m)$]\label{prop:positivity_stokes}
+Let $k, m \ge 1$ be integers, and let $\{\varphi_\sigma : M_{m,k}(\mathbb{C}) \to U_\sigma \subset \mathrm{Gr}(k, k+m)\}_{\sigma \in S_{k+m}}$ be the atlas of permutation charts from Proposition~\ref{prop:smooth_atlas_lift}, with complementary projection maps $Q_\sigma(Z) = I_{k+m} - \varphi_\sigma(Z)$ and $Q_0 = Q_{\mathrm{id}}$. Equip $M_{m,k}(\mathbb{C}) \cong \mathbb{R}^{2mk}$ with the standard real orientation basis
+\[
+\mathcal{B}_{\mathrm{std}} = (E_{1,1}, iE_{1,1}, \dots, E_{m,k}, iE_{m,k}),
+\]
+ordered lexicographically in $(a,j) \in \{1,\dots,m\} \times \{1,\dots,k\}$, where $E_{a,j}$ denotes the $(a,j)$-matrix unit. Then:
+\begin{enumerate}
+\item[\textup{(i)}] At the origin $Z = 0$ of the standard chart, the $m$-th Chern form of $Q_0$ is given by
+\[
+c_m(Q_0)\big|_0 = \left(\frac{i}{2\pi}\right)^m \sum_{\pi \in S_m} \operatorname{sgn}(\pi) \bigwedge_{a=1}^m \left(\sum_{j=1}^k dZ_{\pi(a), j} \wedge d\bar{Z}_{a, j}\right),
+\]
+and its $k$-th exterior power satisfies
+\[
+c_m(Q_0)^{\wedge k}\big|_0(\mathcal{B}_{\mathrm{std}}) = \frac{1}{(m!)^k \pi^{mk}} \sum_{\mathbf{J}} N(\mathbf{J})^2 > 0,
+\]
+where the sum runs over all $k$-tuples $\mathbf{J} = (J_1, \dots, J_k)$ of maps $J_r : \{1,\dots,m\} \to \{1,\dots,k\}$ and each $N(\mathbf{J}) \in \mathbb{Z}$ is the sum of $\operatorname{sgn}(f_{\mathbf{J},\boldsymbol{\pi}})$ over all $\boldsymbol{\pi} = (\pi_1,\dots,\pi_k) \in (S_m)^k$ for which $f_{\mathbf{J},\boldsymbol{\pi}} : (r,a) \mapsto (a, J_r(\pi_r(a)))$ is a bijection $\{1,\dots,k\} \times \{1,\dots,m\} \to \{1,\dots,m\} \times \{1,\dots,k\}$ (with sign taken relative to the lexicographic orders).
+\item[\textup{(ii)}] For every permutation $\sigma \in S_{k+m}$ and every $Z_0 \in M_{m,k}(\mathbb{C})$,
+\[
+\operatorname{Re}\!\left(c_m(Q_\sigma)^{\wedge k}\big|_{Z_0}(\mathcal{B}_{\mathrm{std}})\right) > 0.
+\]
+\item[\textup{(iii)}] For every smooth, compactly supported $(2mk-1)$-form $\alpha$ on $\mathbb{R}^{2mk}$,
+\[
+\int_{\mathbb{R}^{2mk}} (d\alpha)_x(e_1, \dots, e_{2mk})\,dx = 0,
+\]
+where $(e_1, \dots, e_{2mk})$ denotes the standard basis of $\mathbb{R}^{2mk}$.
+\item[\textup{(iv)}] Let $\mathcal{B} = (b_1, \dots, b_{2mk})$ be any $\mathbb{R}$-basis of $M_{m,k}(\mathbb{C})$. There does not exist a family of smooth $(2mk-1)$-forms $\{\eta_\sigma\}_{\sigma \in S_{k+m}}$ on $M_{m,k}(\mathbb{C})$ satisfying the overlap compatibility $\eta_\tau(Z) = (T_{\tau,\sigma}^*\eta_\sigma)(Z)$ whenever $\varphi_\tau(Z) \in U_\sigma$ (where $T_{\tau,\sigma} = \varphi_\sigma^{-1} \circ \varphi_\tau$) and the pointwise positivity condition
+\[
+\operatorname{Re}\!\left((d\eta_\sigma)_Z(b_1, \dots, b_{2mk})\right) > 0
+\]
+for all $\sigma \in S_{k+m}$ and all $Z \in M_{m,k}(\mathbb{C})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We establish parts~\textup{(i)}--\textup{(iv)} in order.
+
+For~\textup{(i)}, recall from Proposition~\ref{prop:smooth_atlas_lift} that $\varphi_{\mathrm{id}}(0) = \operatorname{diag}(I_k, 0_m)$ and that the Fr\'echet derivative of $\varphi_{\mathrm{id}}$ at $Z = 0$ acts on $H \in M_{m,k}(\mathbb{C})$ by
+\[
+D\varphi_{\mathrm{id}}(0)(H) = \begin{pmatrix} 0 & H^* \\ H & 0 \end{pmatrix}.
+\]
+Consequently, $Q_0(0) = \operatorname{diag}(0_k, I_m)$ and
+\[
+dQ_0\big|_0(H) = -\begin{pmatrix} 0 & H^* \\ H & 0 \end{pmatrix},
+\]
+so the matrix-valued $1$-form $dQ_0|_0$ vanishes on the diagonal $k \times k$ and $m \times m$ blocks, has entry $-dZ_{a,j}$ in position $(k+a, j)$, and has entry $-d\bar{Z}_{b,j}$ in position $(j, k+b)$ for $1 \le a, b \le m$ and $1 \le j \le k$. Computing the projection curvature $\Omega_{Q_0} = Q_0 \, dQ_0 \wedge dQ_0$ at $Z = 0$, the first $k$ rows vanish because the first $k$ rows of $Q_0(0)$ are zero, and the bottom-left $m \times k$ block vanishes because $(dQ_0|_0)_{11} = 0$ and $(dQ_0|_0)_{22} = 0$. In the bottom-right $m \times m$ block, the $(k+a, k+b)$ entry is
+\[
+(\Omega_{Q_0}\big|_0)_{k+a, k+b} = \sum_{j=1}^k (-dZ_{a,j}) \wedge (-d\bar{Z}_{b,j}) = \sum_{j=1}^k dZ_{a,j} \wedge d\bar{Z}_{b,j} =: \alpha_{a,b}.
+\]
+Set $c := i/(2\pi)$ and let $A$ be the $m \times m$ matrix with entries $A_{a,b} = c\,\alpha_{a,b}$ in the commutative algebra of even-degree differential forms. Since $\frac{i}{2\pi}\Omega_{Q_0}|_0 = \operatorname{diag}(0_k, A)$, the total Chern form at $Z = 0$ is
+\[
+\det\!\left(I_{k+m} + \frac{i}{2\pi}\Omega_{Q_0}\Big|_0\right) = \det(I_m + A) = \sum_{\pi \in S_m} \operatorname{sgn}(\pi) \prod_{a=1}^m (\delta_{\pi(a), a} + c\,\alpha_{\pi(a), a}).
+\]
+Because every factor $\delta_{\pi(a), a} + c\,\alpha_{\pi(a), a}$ has degree at most $2$, the homogeneous component of degree $2m$ arises exclusively by selecting the $2$-form term $c\,\alpha_{\pi(a), a}$ from every factor. Extracting this top component yields
+\[
+c_m(Q_0)\big|_0 = c^m D, \qquad D := \sum_{\pi \in S_m} \operatorname{sgn}(\pi) \bigwedge_{a=1}^m \alpha_{\pi(a), a}.
+\]
+
+To evaluate $c_m(Q_0)^{\wedge k}|_0 = c^{mk} D^{\wedge k}$, we use the interleaving identity: for any $d$-forms $u_1,\dots,u_n$ and $w_1,\dots,w_n$,
+\[
+\bigwedge_{r=1}^n (u_r \wedge w_r) = (-1)^{d^2 \binom{n}{2}} \left(\bigwedge_{r=1}^n u_r\right) \wedge \left(\bigwedge_{r=1}^n w_r\right),
+\]
+which follows by induction on $n$, as moving $u_{n+1}$ past $w_1 \wedge \dots \wedge w_n$ (of degree $nd$) introduces the sign $(-1)^{nd^2}$ and $\binom{n}{2} + n = \binom{n+1}{2}$. For each map $J : \{1,\dots,m\} \to \{1,\dots,k\}$, define
+\[
+\Phi_J := \sum_{\pi \in S_m} \bigwedge_{a=1}^m dZ_{a, J(\pi(a))}, \qquad \Psi_J := \sum_{\tau \in S_m} \bigwedge_{a=1}^m d\bar{Z}_{a, J(\tau(a))}.
+\]
+Expanding $\alpha_{\pi(a), a} = \sum_{j=1}^k dZ_{\pi(a), j} \wedge d\bar{Z}_{a, j}$ and applying the interleaving identity with $d = 1$ and $n = m$, we obtain
+\begin{align*}
+\operatorname{sgn}(\pi) \bigwedge_{a=1}^m \alpha_{\pi(a), a}
+&= \operatorname{sgn}(\pi) (-1)^{\binom{m}{2}} \sum_{J} \left(\bigwedge_{a=1}^m dZ_{\pi(a), J(a)}\right) \wedge \left(\bigwedge_{a=1}^m d\bar{Z}_{a, J(a)}\right) \\
+&= (-1)^{\binom{m}{2}} \sum_{J} \left(\bigwedge_{a=1}^m dZ_{a, J(\pi^{-1}(a))}\right) \wedge \left(\bigwedge_{a=1}^m d\bar{Z}_{a, J(a)}\right),
+\end{align*}
+where reordering the first wedge product by $\pi^{-1}$ produces a second factor $\operatorname{sgn}(\pi)$ that cancels with $\operatorname{sgn}(\pi)$ via $\operatorname{sgn}(\pi)^2 = 1$. Summing over $\pi \in S_m$ and reindexing $\pi \mapsto \pi^{-1}$ gives
+\[
+D = (-1)^{\binom{m}{2}} \sum_{J} \sum_{\pi \in S_m} \left(\bigwedge_{a=1}^m dZ_{a, J(\pi(a))}\right) \wedge \left(\bigwedge_{a=1}^m d\bar{Z}_{a, J(a)}\right).
+\]
+For any fixed $\tau \in S_m$, the simultaneous reindexing $J \mapsto J \circ \tau$ and $\pi \mapsto \tau^{-1} \circ \pi$ leaves this double sum unchanged while replacing $J(a)$ by $J(\tau(a))$ in the second wedge product. Summing over all $m!$ permutations $\tau \in S_m$ yields the symmetrization identity
+\[
+m!\, D = (-1)^{\binom{m}{2}} \sum_{J} \Phi_J \wedge \Psi_J.
+\]
+Taking the $k$-th exterior power and applying the interleaving identity with $d = m$ and $n = k$ gives
+\[
+(m!)^k c_m(Q_0)^{\wedge k}\big|_0 = c^{mk} (-1)^{k\binom{m}{2} + m^2\binom{k}{2}} \sum_{\mathbf{J}} \left(\bigwedge_{r=1}^k \Phi_{J_r}\right) \wedge \left(\bigwedge_{r=1}^k \Psi_{J_r}\right),
+\]
+where $\mathbf{J} = (J_1,\dots,J_k)$ ranges over all $k$-tuples of maps $\{1,\dots,m\} \to \{1,\dots,k\}$. Observe that
+\[
+k\binom{m}{2} + m^2\binom{k}{2} = \frac{km(m-1) + m^2k(k-1)}{2} = \frac{mk(mk-1)}{2} = \binom{mk}{2}.
+\]
+Let $\Omega_{\mathrm{hol}} := \bigwedge_{(a,j)} dZ_{a,j}$ and $\Omega_{\overline{\mathrm{hol}}} := \bigwedge_{(a,j)} d\bar{Z}_{a,j}$ be the lexicographically ordered top holomorphic and antiholomorphic forms of degree $mk$. Expanding $\bigwedge_{r=1}^k \Phi_{J_r}$ over $\boldsymbol{\pi} = (\pi_1,\dots,\pi_k) \in (S_m)^k$, each summand is the wedge product of the $mk$ elementary $1$-forms $dZ_{a, J_r(\pi_r(a))}$ ordered by $(r,a)$. If the map $f_{\mathbf{J}, \boldsymbol{\pi}} : (r,a) \mapsto (a, J_r(\pi_r(a)))$ is not injective, two factors coincide and the wedge product vanishes; if $f_{\mathbf{J}, \boldsymbol{\pi}}$ is bijective, the wedge product equals $\operatorname{sgn}(f_{\mathbf{J}, \boldsymbol{\pi}})\,\Omega_{\mathrm{hol}}$. Letting $N(\mathbf{J}) \in \mathbb{Z}$ be the sum of $\operatorname{sgn}(f_{\mathbf{J}, \boldsymbol{\pi}})$ over all $\boldsymbol{\pi} \in (S_m)^k$ for which $f_{\mathbf{J}, \boldsymbol{\pi}}$ is bijective, the identical expansion for $\Psi_{J_r}$ gives
+\[
+\bigwedge_{r=1}^k \Phi_{J_r} = N(\mathbf{J})\,\Omega_{\mathrm{hol}}, \qquad \bigwedge_{r=1}^k \Psi_{J_r} = N(\mathbf{J})\,\Omega_{\overline{\mathrm{hol}}}.
+\]
+Hence
+\[
+(m!)^k c_m(Q_0)^{\wedge k}\big|_0 = c^{mk} (-1)^{\binom{mk}{2}} \left(\sum_{\mathbf{J}} N(\mathbf{J})^2\right) \Omega_{\mathrm{hol}} \wedge \Omega_{\overline{\mathrm{hol}}}.
+\]
+For the tuple $\mathbf{J}^0$ defined by $J^0_r(a) = r$, the map $f_{\mathbf{J}^0, \boldsymbol{\pi}}(r,a) = (a,r)$ is independent of $\boldsymbol{\pi}$ and is a bijection of fixed sign $\varepsilon_0 \in \{\pm 1\}$, so $N(\mathbf{J}^0) = (m!)^k \varepsilon_0 \neq 0$ and therefore $\sum_{\mathbf{J}} N(\mathbf{J})^2 \ge N(\mathbf{J}^0)^2 > 0$.
+
+By the interleaving identity with $d = 1$ and $n = mk$,
+\[
+(-1)^{\binom{mk}{2}} \Omega_{\mathrm{hol}} \wedge \Omega_{\overline{\mathrm{hol}}} = \bigwedge_{(a,j)} (dZ_{a,j} \wedge d\bar{Z}_{a,j}).
+\]
+Evaluating this $2mk$-form on $\mathcal{B}_{\mathrm{std}}$ produces the determinant of the $2mk \times 2mk$ block-diagonal matrix consisting of $mk$ identical $2 \times 2$ blocks
+\[
+\begin{pmatrix} dZ_{a,j}(E_{a,j}) & dZ_{a,j}(iE_{a,j}) \\ d\bar{Z}_{a,j}(E_{a,j}) & d\bar{Z}_{a,j}(iE_{a,j}) \end{pmatrix} = \begin{pmatrix} 1 & i \\ 1 & -i \end{pmatrix},
+\]
+each having determinant $-2i$. Therefore
+\[
+c^{mk} (-1)^{\binom{mk}{2}} (\Omega_{\mathrm{hol}} \wedge \Omega_{\overline{\mathrm{hol}}})(\mathcal{B}_{\mathrm{std}}) = \left(\frac{i}{2\pi}\right)^{mk} (-2i)^{mk} = \pi^{-mk}.
+\]
+Dividing by $(m!)^k > 0$ completes the proof of~\textup{(i)}.
+
+For~\textup{(ii)}, we first establish unitary invariance of Chern forms: if $U \in U(k+m)$ is a constant unitary matrix and $P$ is a differentiable matrix-valued map, then $d(UPU^*) = U(dP)U^*$ by linearity of differentiation, and hence the curvature transforms as
+\[
+\Omega_{UPU^*} = (UPU^*)\, d(UPU^*) \wedge d(UPU^*) = U (P\, dP \wedge dP) U^* = U \Omega_P U^*.
+\]
+Viewing $U$ and $U^*$ as scalar-entry matrices over the commutative algebra of even-degree forms, we have
+\begin{align*}
+\det\!\left(I_{k+m} + \frac{i}{2\pi}\Omega_{UPU^*}\right)
+&= \det\!\left(U\left(I_{k+m} + \frac{i}{2\pi}\Omega_P\right)U^*\right) \\
+&= \det(U)\det(U^*) \det\!\left(I_{k+m} + \frac{i}{2\pi}\Omega_P\right)
+ = \det\!\left(I_{k+m} + \frac{i}{2\pi}\Omega_P\right),
+\end{align*}
+so $c_r(UPU^*) = c_r(P)$ for every $r \ge 0$.
+
+Now fix $\sigma \in S_{k+m}$ and $Z_0 \in M_{m,k}(\mathbb{C})$. By transitivity of the unitary conjugation action on $\mathrm{Gr}(k, k+m)$ (Proposition~\ref{prop:smooth_atlas_lift}), there exists $U \in U(k+m)$ such that $U \varphi_{\mathrm{id}}(0) U^* = \varphi_\sigma(Z_0)$. Put $U' := U^*$, so $U' \varphi_\sigma(Z_0) (U')^* = \varphi_{\mathrm{id}}(0)$. Consider the open neighborhoods $\Omega = \{W \in M_{m,k}(\mathbb{C}) : U' \varphi_\sigma(W) (U')^* \in U_{\mathrm{id}}\}$ of $Z_0$ and $\Omega' = \{Y \in M_{m,k}(\mathbb{C}) : U \varphi_{\mathrm{id}}(Y) U^* \in U_\sigma\}$ of $0$, and define
+\[
+g(W) := \varphi_{\mathrm{id}}^{-1}\bigl(U' \varphi_\sigma(W) (U')^*\bigr) \quad (W \in \Omega), \qquad h(Y) := \varphi_\sigma^{-1}\bigl(U \varphi_{\mathrm{id}}(Y) U^*\bigr) \quad (Y \in \Omega').
+\]
+Let $\Pi_\sigma$ be the permutation matrix of $\sigma$, and decompose $U' \Pi_\sigma \binom{I_k}{W} = \binom{A(W)}{B(W)}$ into blocks $A(W) \in M_k(\mathbb{C})$ and $B(W) \in M_{m,k}(\mathbb{C})$, both affine $\mathbb{C}$-linear in $W$. Writing $G(W) = I_k + W^*W$, we have
+\[
+U' \varphi_\sigma(W) (U')^* = \begin{pmatrix} A(W) \\ B(W) \end{pmatrix} G(W)^{-1} \begin{pmatrix} A(W)^* & B(W)^* \end{pmatrix}.
+\]
+For $W \in \Omega$, the top-left $k \times k$ block $A(W) G(W)^{-1} A(W)^*$ is invertible, which forces $A(W)$ to be invertible, and therefore
+\[
+g(W) = \bigl(B(W) G(W)^{-1} A(W)^*\bigr) \bigl(A(W) G(W)^{-1} A(W)^*\bigr)^{-1} = B(W) A(W)^{-1}.
+\]
+Hence $g$ is holomorphic on $\Omega$, and by the same calculation $h$ is holomorphic on $\Omega'$. Moreover, $g(Z_0) = 0$ and $h(g(W)) = W$ for all $W$ in a neighborhood of $Z_0$, so the $\mathbb{C}$-linear derivative $D_{\mathbb{C}} g(Z_0)$ is invertible with inverse $D_{\mathbb{C}} h(0)$. Viewing $D_{\mathbb{C}} g(Z_0)$ as an $\mathbb{R}$-linear endomorphism of $M_{m,k}(\mathbb{C})$, its real determinant satisfies
+\[
+\det_{\mathbb{R}}\bigl(D_{\mathbb{R}} g(Z_0)\bigr) = \bigl|\det_{\mathbb{C}}\bigl(D_{\mathbb{C}} g(Z_0)\bigr)\bigr|^2 > 0.
+\]
+On $\Omega$, we have $Q_0(g(W)) = I_{k+m} - U' \varphi_\sigma(W) (U')^* = U' Q_\sigma(W) (U')^*$. By naturality of Chern forms under pullback (Proposition~\ref{prop:chern_weil}) and unitary invariance,
+\[
+c_m(Q_\sigma)\big|_{Z_0} = c_m(U' Q_\sigma (U')^*)\big|_{Z_0} = c_m(Q_0 \circ g)\big|_{Z_0} = \bigl(g^* c_m(Q_0)\bigr)\big|_{Z_0}.
+\]
+Since pullback commutes with exterior products, $c_m(Q_\sigma)^{\wedge k}|_{Z_0} = (g^*(c_m(Q_0)^{\wedge k}))|_{Z_0}$. For any top-degree alternating form $\omega$ on a finite-dimensional real vector space with basis $\mathcal{B}$ and any $\mathbb{R}$-linear endomorphism $L$, one has $\omega(L(\mathcal{B})) = (\det_{\mathbb{R}} L)\,\omega(\mathcal{B})$. Applying this with $L = D_{\mathbb{R}} g(Z_0)$ and $\mathcal{B} = \mathcal{B}_{\mathrm{std}}$ gives
+\[
+c_m(Q_\sigma)^{\wedge k}\big|_{Z_0}(\mathcal{B}_{\mathrm{std}}) = \det_{\mathbb{R}}\bigl(D_{\mathbb{R}} g(Z_0)\bigr) \cdot c_m(Q_0)^{\wedge k}\big|_0(\mathcal{B}_{\mathrm{std}}).
+\]
+Since $\det_{\mathbb{R}}(D_{\mathbb{R}} g(Z_0)) > 0$ and $c_m(Q_0)^{\wedge k}|_0(\mathcal{B}_{\mathrm{std}}) > 0$ by~\textup{(i)}, taking real parts proves~\textup{(ii)}.
+
+Part~\textup{(iii)} is Stokes' theorem on $\mathbb{R}^{2mk}$ for a smooth compactly supported $(2mk-1)$-form $\alpha$: expressing $(d\alpha)_x(e_1, \dots, e_{2mk}) = \sum_{i=1}^{2mk} (-1)^{i-1} \partial_i g_i(x)$ where $g_i(x) = \alpha_x(e_1, \dots, \widehat{e_i}, \dots, e_{2mk}) \in C_c^\infty(\mathbb{R}^{2mk}, \mathbb{C})$, each term integrates to zero by Fubini's theorem and the fundamental theorem of calculus on a box containing $\operatorname{supp}(\alpha)$.
+
+For~\textup{(iv)}, suppose for contradiction that such a family $\{\eta_\sigma\}_{\sigma \in S_{k+m}}$ exists for an $\mathbb{R}$-basis $\mathcal{B} = (b_1,\dots,b_N)$ of $M_{m,k}(\mathbb{C})$, where $N = 2mk$. Let $e : \mathbb{R}^N \xrightarrow{\sim} M_{m,k}(\mathbb{C})$ be the $\mathbb{R}$-linear isomorphism sending $e_i$ to $b_i$, and set $\tilde{\eta}_\sigma := e^* \eta_\sigma$. By naturality of the exterior derivative under pullback (Proposition~\ref{prop:chern_weil}),
+\[
+\operatorname{Re}\!\left((d\tilde{\eta}_\sigma)_x(e_1,\dots,e_N)\right) = \operatorname{Re}\!\left((d\eta_\sigma)_{e(x)}(b_1,\dots,b_N)\right) > 0
+\]
+for every $\sigma \in S_{k+m}$ and $x \in \mathbb{R}^N$.
+
+We next construct a smooth partition of unity on $\mathrm{Gr}(k, k+m)$ subordinate to the open cover $\{U_\sigma\}_{\sigma \in S_{k+m}}$. For each $\sigma \in S_{k+m}$ and $r \in \mathbb{N}$, the set $\{P \in U_\sigma : \|e^{-1}(\varphi_\sigma^{-1}(P))\| < r\}$ is open in $\mathrm{Gr}(k, k+m)$, and their union over all $(\sigma, r)$ is all of $\mathrm{Gr}(k, k+m)$. By compactness of $\mathrm{Gr}(k, k+m)$ (Proposition~\ref{prop:schubert_cw}), a finite subcover exists, yielding a radius $R > 0$ such that every $P \in \mathrm{Gr}(k, k+m)$ belongs to $U_\sigma$ with $\|e^{-1}(\varphi_\sigma^{-1}(P))\| < R$ for at least one $\sigma \in S_{k+m}$. Choose a smooth bump function $\chi \in C_c^\infty(\mathbb{R}^N, [0, \infty))$ satisfying $\chi(x) = 1$ for $\|x\| \le R$ and $\operatorname{supp}(\chi) \subset B(0, R+1)$. Define $\tilde{\chi}_\sigma : \mathrm{Gr}(k, k+m) \to [0, \infty)$ by $\tilde{\chi}_\sigma(P) = \chi(e^{-1}(\varphi_\sigma^{-1}(P)))$ for $P \in U_\sigma$ and $\tilde{\chi}_\sigma(P) = 0$ for $P \notin U_\sigma$. For each $\sigma, \tau \in S_{k+m}$, the set $K_\sigma := (\varphi_\sigma \circ e)(\overline{B}(0, R+1))$ is compact and therefore closed in $\mathrm{Gr}(k, k+m)$ with $K_\sigma \subset U_\sigma$; on $(\varphi_\tau \circ e)^{-1}(U_\sigma)$ the composition $\tilde{\chi}_\sigma \circ \varphi_\tau \circ e$ agrees with $\chi \circ e^{-1} \circ T_{\tau,\sigma} \circ e$, which is smooth by Proposition~\ref{prop:smooth_atlas_lift}, while on the open set $(\varphi_\tau \circ e)^{-1}(\mathrm{Gr}(k,k+m) \setminus K_\sigma)$ it vanishes identically. Thus $\tilde{\chi}_\sigma \circ \varphi_\tau \circ e \in C^\infty(\mathbb{R}^N, [0,\infty))$. By choice of $R$, we have $\sum_{\tau \in S_{k+m}} \tilde{\chi}_\tau(P) \ge 1$ for every $P \in \mathrm{Gr}(k,k+m)$, so
+\[
+\rho_\sigma(P) := \frac{\tilde{\chi}_\sigma(P)}{\sum_{\tau \in S_{k+m}} \tilde{\chi}_\tau(P)}
+\]
+defines a smooth partition of unity with $\rho_\sigma \ge 0$ and $\sum_{\sigma \in S_{k+m}} \rho_\sigma = 1$. Writing $\psi_{\sigma,\tau}(x) := \rho_\sigma(\varphi_\tau(e(x)))$, each $\psi_{\sigma,\tau}$ is smooth on $\mathbb{R}^N$ with closure of its support contained in $U_{\tau,\sigma} := \{x \in \mathbb{R}^N : \varphi_\tau(e(x)) \in U_\sigma\}$, and $\psi_{\sigma,\sigma}$ has compact support contained in $\overline{B}(0, R+1)$.
+
+Consider the global integral
+\[
+I := \sum_{\sigma \in S_{k+m}} \int_{\mathbb{R}^N} \psi_{\sigma,\sigma}(x)\, (d\tilde{\eta}_\sigma)_x(e_1,\dots,e_N)\,dx.
+\]
+We first show that $I = 0$. Since $\sum_{\tau \in S_{k+m}} \psi_{\tau,\sigma} = 1$ identically on $\mathbb{R}^N$, linearity of $d$ gives
+\[
+I = \sum_{\sigma \in S_{k+m}} \sum_{\tau \in S_{k+m}} \int_{\mathbb{R}^N} \psi_{\sigma,\sigma}(x)\, \bigl(d(\psi_{\tau,\sigma}\tilde{\eta}_\sigma)\bigr)_x(e_1,\dots,e_N)\,dx.
+\]
+Fix $\sigma, \tau \in S_{k+m}$ and set $T_c := e^{-1} \circ T_{\sigma,\tau} \circ e : U_{\sigma,\tau} \xrightarrow{\sim} U_{\tau,\sigma}$. On $U_{\sigma,\tau}$, the compatibility relation $\eta_\sigma = T_{\sigma,\tau}^* \eta_\tau$ and the identity $\psi_{\tau,\tau} \circ T_c = \psi_{\tau,\sigma}$ imply $\psi_{\tau,\sigma}\tilde{\eta}_\sigma = T_c^*(\psi_{\tau,\tau}\tilde{\eta}_\tau)$. By naturality of $d$ under pullback (Proposition~\ref{prop:chern_weil}),
+\[
+d(\psi_{\tau,\sigma}\tilde{\eta}_\sigma) = T_c^*\bigl(d(\psi_{\tau,\tau}\tilde{\eta}_\tau)\bigr) \quad \text{on } U_{\sigma,\tau}.
+\]
+Because the closure of the support of $\psi_{\tau,\sigma}\tilde{\eta}_\sigma$ lies inside $U_{\sigma,\tau}$, its exterior derivative vanishes outside $U_{\sigma,\tau}$; likewise $\psi_{\sigma,\tau}$ vanishes outside $U_{\tau,\sigma}$. Furthermore, $T_{\sigma,\tau}$ is holomorphic on $\varphi_\sigma^{-1}(U_\tau)$ (Proposition~\ref{prop:smooth_atlas_lift}), and any $\mathbb{C}$-linear endomorphism $L$ of $M_{m,k}(\mathbb{C})$ satisfies $\det_{\mathbb{R}}(L) \ge 0$ (by Schur triangularization, $L$ is conjugate over $\mathbb{C}$ to an upper-triangular $mk \times mk$ complex matrix with diagonal entries $\mu_1,\dots,\mu_{mk}$, whence $\det_{\mathbb{R}}(L) = \prod_{j=1}^{mk} |\mu_j|^2 = |\det_{\mathbb{C}}(L)|^2 \ge 0$). Since $DT_c(x) = e^{-1} \circ DT_{\sigma,\tau}(e(x)) \circ e$, conjugation invariance of the determinant yields $\det_{\mathbb{R}}(DT_c(x)) \ge 0$ for all $x \in U_{\sigma,\tau}$, so $|\det_{\mathbb{R}}(DT_c(x))| = \det_{\mathbb{R}}(DT_c(x))$. Applying the top-degree pullback identity $(T_c^*\omega)_x(e_1,\dots,e_N) = \det_{\mathbb{R}}(DT_c(x))\,\omega_{T_c(x)}(e_1,\dots,e_N)$ together with $\psi_{\sigma,\tau}(T_c(x)) = \psi_{\sigma,\sigma}(x)$ and the change-of-variables formula on $T_c : U_{\sigma,\tau} \xrightarrow{\sim} U_{\tau,\sigma}$ gives
+\[
+\int_{\mathbb{R}^N} \psi_{\sigma,\sigma}(x)\,\bigl(d(\psi_{\tau,\sigma}\tilde{\eta}_\sigma)\bigr)_x(e_1,\dots,e_N)\,dx = \int_{\mathbb{R}^N} \psi_{\sigma,\tau}(y)\,\bigl(d(\psi_{\tau,\tau}\tilde{\eta}_\tau)\bigr)_y(e_1,\dots,e_N)\,dy.
+\]
+Exchanging the finite sums over $\sigma$ and $\tau$ and using $\sum_{\sigma \in S_{k+m}} \psi_{\sigma,\tau} = 1$, we obtain
+\[
+I = \sum_{\tau \in S_{k+m}} \int_{\mathbb{R}^N} \bigl(d(\psi_{\tau,\tau}\tilde{\eta}_\tau)\bigr)_y(e_1,\dots,e_N)\,dy = 0,
+\]
+where each integral vanishes by~\textup{(iii)} because $\psi_{\tau,\tau}\tilde{\eta}_\tau$ is smooth and compactly supported on $\mathbb{R}^N$.
+
+On the other hand, setting $F_\sigma(x) := \psi_{\sigma,\sigma}(x)\,\operatorname{Re}((d\tilde{\eta}_\sigma)_x(e_1,\dots,e_N))$, each $F_\sigma$ is continuous, compactly supported, and non-negative on $\mathbb{R}^N$, with $\operatorname{Re}(I) = \sum_{\sigma \in S_{k+m}} \int_{\mathbb{R}^N} F_\sigma(x)\,dx$. At the basepoint $P_0 := \varphi_{\mathrm{id}}(0) \in \mathrm{Gr}(k, k+m)$, the identity $\sum_\sigma \rho_\sigma(P_0) = 1$ produces some $\sigma_0 \in S_{k+m}$ with $\rho_{\sigma_0}(P_0) > 0$, whence $P_0 \in U_{\sigma_0}$. Setting $x_0 := e^{-1}(\varphi_{\sigma_0}^{-1}(P_0))$, we have $F_{\sigma_0}(x_0) = \rho_{\sigma_0}(P_0)\,\operatorname{Re}((d\tilde{\eta}_{\sigma_0})_{x_0}(e_1,\dots,e_N)) > 0$. By continuity of $F_{\sigma_0}$, there exists $\delta > 0$ such that $F_{\sigma_0}(x) \ge \frac{1}{2} F_{\sigma_0}(x_0)$ for all $x \in B(x_0, \delta)$. Therefore
+\[
+\operatorname{Re}(I) \ge \int_{\mathbb{R}^N} F_{\sigma_0}(x)\,dx \ge \int_{B(x_0, \delta)} \frac{1}{2} F_{\sigma_0}(x_0)\,dx = \frac{1}{2} F_{\sigma_0}(x_0)\,\operatorname{vol}(B(x_0, \delta)) > 0,
+\]
+contradicting $I = 0$. This proves~\textup{(iv)}.
+\end{proof}
+
+We now assemble the smooth lifting procedure of Proposition~\ref{prop:smooth_atlas_lift}, the Chern--Weil transgression calculus of Proposition~\ref{prop:chern_weil}, and the pointwise positivity and Stokes obstruction of Proposition~\ref{prop:positivity_stokes} to establish the quantitative Cuntz-subequivalence obstruction on complex Grassmannians. In terms of the homogeneous building blocks $B_k = C(\mathrm{Gr}(k, n_k), M_{n_k}(\mathbb{C}))$ with $n_k = (r_k + 1)k$, this result shows that $k$ copies of the tautological projection cannot be compressed within norm $1/4$ into fewer than $k$ copies of the unit of $B_k$.
+
+\begin{proposition}[Grassmannian Cuntz-subequivalence obstruction]\label{prop:grassmannian_obstruction}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(i)}] Let $k, m \ge 1$ and $D \ge 0$ be integers, and set $n = k + m$. If there exists a continuous map $x : \mathrm{Gr}(k, n) \to M_{Dn \times kn}(\mathbb{C})$ satisfying
+\[
+\|x(V)^* x(V) - P_{\mathrm{diag}}(V)\| < \frac{1}{4} \qquad \text{for all } V \in \mathrm{Gr}(k, n),
+\]
+where $P_{\mathrm{diag}}(V) = V^{\oplus k} \in M_{kn}(\mathbb{C})$ is the $k$-fold block-diagonal projection and $\|\cdot\|$ denotes the operator norm, then $k \le D$.
+
+\item[\textup{(ii)}] In particular, for every sequence of positive integers $(r_k)_{k \ge 1}$, setting $n_k = (r_k + 1)k$, if for some integers $k \ge 1$ and $D \ge 0$ there exists a continuous map $x : \mathrm{Gr}(k, n_k) \to M_{Dn_k \times kn_k}(\mathbb{C})$ satisfying
+\[
+\|x(V)^* x(V) - P_{\mathrm{diag}}(V)\| < \frac{1}{4} \qquad \text{for all } V \in \mathrm{Gr}(k, n_k),
+\]
+then $k \le D$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We first prove part~\textup{(i)}. Suppose for the sake of contradiction that $D < k$, so that $D + 1 \le k$.
+
+By Proposition~\ref{prop:smooth_atlas_lift}\textup{(ii)}, the continuous approximate partial isometry $x$ lifts to a continuous map $W : \mathrm{Gr}(k, n) \to M_{Dn \times kn}(\mathbb{C})$ satisfying $W(V)^* W(V) = P_{\mathrm{diag}}(V)$ for all $V \in \mathrm{Gr}(k, n)$. Applying Proposition~\ref{prop:smooth_atlas_lift}\textup{(iii)} to $W$ yields an open neighborhood $\Omega \subset M_n(\mathbb{C})$ of $\mathrm{Gr}(k, n)$ and a real $C^\infty$ map $U : \Omega \to M_{Dn \times kn}(\mathbb{C})$ such that
+\[
+U(V)^* U(V) = P_{\mathrm{diag}}(V) \qquad \text{and} \qquad U(V) P_{\mathrm{diag}}(V) = U(V)
+\]
+for every $V \in \mathrm{Gr}(k, n)$. By Proposition~\ref{prop:smooth_atlas_lift}\textup{(iv)}, the complementary map $R : \Omega \to M_{Dn}(\mathbb{C})$ given by $R(A) = I_{Dn} - U(A) U(A)^*$ is real $C^\infty$ on $\Omega$, and for every $V \in \mathrm{Gr}(k, n)$, $R(V)$ is a self-adjoint projection of trace
+\[
+\operatorname{Tr}(R(V)) = Dn - k^2.
+\]
+
+Let $\{\varphi_\sigma : M_{m,k}(\mathbb{C}) \to U_\sigma \subset \mathrm{Gr}(k, n)\}_{\sigma \in S_n}$ be the atlas of permutation charts from Proposition~\ref{prop:smooth_atlas_lift}\textup{(i)}, with inverses $\psi_\sigma = \varphi_\sigma^{-1} : U_\sigma \to M_{m,k}(\mathbb{C})$ and transition maps $T_{\tau,\sigma} = \psi_\sigma \circ \varphi_\tau$ defined on the open overlaps $\Omega_{\tau,\sigma} = \{Z \in M_{m,k}(\mathbb{C}) : \varphi_\tau(Z) \in U_\sigma\}$. Evaluating $R$ at the basepoint $V_0 = \varphi_{\mathrm{id}}(0) \in \mathrm{Gr}(k, n)$, the self-adjoint projection identity $R(V_0) = R(V_0)^* R(V_0)$ gives
+\[
+\operatorname{Re}\operatorname{Tr}(R(V_0)) = \sum_{i=1}^{Dn} \operatorname{Re}\bigl(R(V_0)_{ii}\bigr) = \sum_{i,j=1}^{Dn} |R(V_0)_{ji}|^2 \ge 0.
+\]
+Since $\operatorname{Tr}(R(V_0)) = Dn - k^2$, it follows that $k^2 \le Dn$. On the other hand, from $D + 1 \le k$ and $n = k + m$ we obtain
+\[
+Dn + n = (D + 1)n \le kn = k^2 + mk.
+\]
+Because $n = k + m > 0$, this yields the strict inequality
+\[
+r_R := Dn - k^2 < mk.
+\]
+
+For each $\sigma \in S_n$, since $\varphi_\sigma : M_{m,k}(\mathbb{C}) \to M_n(\mathbb{C})$ is real $C^\infty$ with image contained in $\mathrm{Gr}(k, n) \subset \Omega$ and $U : \Omega \to M_{Dn \times kn}(\mathbb{C})$ is real $C^\infty$ on $\Omega$ (on finite-dimensional matrix spaces, all norms are equivalent, so smoothness with respect to the operator norm coincides with smoothness with respect to the entrywise norm), the compositions
+\[
+q_\sigma := \varphi_\sigma : M_{m,k}(\mathbb{C}) \longrightarrow M_n(\mathbb{C}), \qquad
+\widetilde{U}_\sigma := U \circ \varphi_\sigma : M_{m,k}(\mathbb{C}) \longrightarrow M_{Dn \times kn}(\mathbb{C})
+\]
+are real $C^\infty$ on all of $M_{m,k}(\mathbb{C})$. Since $k, m \ge 1$, we have $mk \ge 1$. We verify that $(q_\sigma, \widetilde{U}_\sigma)$ satisfies the hypotheses of Proposition~\ref{prop:chern_weil}\textup{(c)} on $M_{m,k}(\mathbb{C})$ for every $\sigma \in S_n$. Indeed, for each $W \in M_{m,k}(\mathbb{C})$:
+\begin{enumerate}
+\item[\textup{(a)}] $q_\sigma(W) = \varphi_\sigma(W) \in \mathrm{Gr}(k, n)$ is a self-adjoint projection of trace $k$, so its complement $Q_\sigma(W) := I_n - q_\sigma(W)$ has trace $\operatorname{Tr}(Q_\sigma(W)) = n - k = m$.
+\item[\textup{(b)}] $\widetilde{U}_\sigma(W)^* \widetilde{U}_\sigma(W) = U(\varphi_\sigma(W))^* U(\varphi_\sigma(W)) = P_{\mathrm{diag}}(\varphi_\sigma(W)) = q_\sigma(W)^{\oplus k}$, where the last equality holds entrywise because both sides are the $k$-fold block-diagonal matrix with diagonal blocks $q_\sigma(W)$.
+\item[\textup{(c)}] $\operatorname{Tr}\bigl(I_{Dn} - \widetilde{U}_\sigma(W) \widetilde{U}_\sigma(W)^*\bigr) = \operatorname{Tr}\bigl(R(\varphi_\sigma(W))\bigr) = Dn - k^2 = r_R < mk$.
+\end{enumerate}
+Proposition~\ref{prop:chern_weil}\textup{(c)} therefore produces, for each $\sigma \in S_n$, a smooth $(2mk - 1)$-form
+\[
+\eta_\sigma := \eta^{\mathrm{obs}}_{mk}(q_\sigma, \widetilde{U}_\sigma)
+\]
+on $M_{m,k}(\mathbb{C})$ satisfying
+\[
+d\eta_\sigma = c_m(Q_\sigma)^{\wedge k} \qquad \text{on } M_{m,k}(\mathbb{C}).
+\]
+
+To verify overlap compatibility, fix $\sigma, \tau \in S_n$ and $Z \in \Omega_{\tau,\sigma}$. The set $\Omega_{\tau,\sigma} = \varphi_\tau^{-1}(U_\sigma)$ is open in $M_{m,k}(\mathbb{C})$, and by Proposition~\ref{prop:smooth_atlas_lift}\textup{(i)} the transition map $T_{\tau,\sigma} : \Omega_{\tau,\sigma} \to M_{m,k}(\mathbb{C})$ is smooth. For every $W \in \Omega_{\tau,\sigma}$, we have $(\varphi_\sigma \circ T_{\tau,\sigma})(W) = \varphi_\sigma(\psi_\sigma(\varphi_\tau(W))) = \varphi_\tau(W)$, whence $q_\sigma \circ T_{\tau,\sigma} = q_\tau \circ \iota$ and $\widetilde{U}_\sigma \circ T_{\tau,\sigma} = \widetilde{U}_\tau \circ \iota$ on $\Omega_{\tau,\sigma}$, where $\iota : \Omega_{\tau,\sigma} \hookrightarrow M_{m,k}(\mathbb{C})$ denotes the open inclusion. Applying pullback naturality in Proposition~\ref{prop:chern_weil}\textup{(c)} to both $T_{\tau,\sigma}$ and $\iota$ yields
+\[
+(T_{\tau,\sigma}^* \eta_\sigma)_Z
+= \eta^{\mathrm{obs}}_{mk}(q_\sigma \circ T_{\tau,\sigma}, \widetilde{U}_\sigma \circ T_{\tau,\sigma})_Z
+= \eta^{\mathrm{obs}}_{mk}(q_\tau \circ \iota, \widetilde{U}_\tau \circ \iota)_Z
+= (\iota^* \eta_\tau)_Z
+= (\eta_\tau)_Z.
+\]
+
+Evaluating $d\eta_\sigma = c_m(Q_\sigma)^{\wedge k}$ at any $Z \in M_{m,k}(\mathbb{C})$ on the standard real orientation basis $\mathcal{B}_{\mathrm{std}}$ of $M_{m,k}(\mathbb{C})$ and applying Proposition~\ref{prop:positivity_stokes}\textup{(ii)}, we obtain
+\[
+\operatorname{Re}\bigl((d\eta_\sigma)_Z(\mathcal{B}_{\mathrm{std}})\bigr)
+= \operatorname{Re}\bigl(c_m(Q_\sigma)^{\wedge k}\big|_Z(\mathcal{B}_{\mathrm{std}})\bigr)
+> 0
+\]
+for every $\sigma \in S_n$ and every $Z \in M_{m,k}(\mathbb{C})$.
+
+Thus $\{\eta_\sigma\}_{\sigma \in S_n}$ is a family of smooth $(2mk - 1)$-forms on $M_{m,k}(\mathbb{C})$ satisfying both overlap compatibility and pointwise strict positivity of $\operatorname{Re}((d\eta_\sigma)_Z(\mathcal{B}_{\mathrm{std}}))$, contradicting Proposition~\ref{prop:positivity_stokes}\textup{(iv)}. This proves $k \le D$ and completes part~\textup{(i)}.
+
+For part~\textup{(ii)}, fix a sequence of positive integers $(r_k)_{k \ge 1}$, an integer $k \ge 1$, and an integer $D \ge 0$, and set $m = r_k k$. Then $m \ge 1$ and $k + m = (r_k + 1)k = n_k$. Since $P_{\mathrm{diag}}(V) = V^{\oplus k}$ on $\mathrm{Gr}(k, n_k)$ is the $k$-fold block-diagonal projection, part~\textup{(i)} applied with $n = k + m = n_k$ yields $k \le D$.
+\end{proof}
+
+\section{Singular dimension functions and non-density of \texorpdfstring{$\mathrm{LDF}(A)$}{LDF(A)}}\label{sec:singular}
+
+Having shown in Proposition~\ref{prop:qt_tracial} that every normalized $1$-quasitrace on $A = \widetilde{I}$ is a tracial state, we now bridge from lower-semicontinuous dimension functions to $1$-quasitraces. By the layer-cake integral theorem of Blackadar and Handelman~\cite[Theorem~II.2.2]{BlackadarHandelman1982}, every $d \in \mathrm{LDF}(A)$ on an arbitrary unital $C^*$-algebra $A$ induces a normalized $1$-quasitrace $\tau_d : A \to \mathbb{C}$ agreeing with $d$ on all orthogonal projections. On $A = \widetilde{I}$, Proposition~\ref{prop:qt_tracial} upgrades $\tau_d$ to a tracial state, forcing the proportionality $d(q_k) = d(e_k)/(r_k + 1)$ on each homogeneous summand and yielding the uniform bound $d(a_N) \le 1/2$ for every $d \in \mathrm{LDF}(A)$ and every $N \ge 1$.
+
+\begin{proposition}\label{prop:ldf_quasitrace}
+Let $A$ be a unital $C^*$-algebra and let $d \in \mathrm{LDF}(A)$.
+\begin{enumerate}
+\item[\textnormal{(i)}] For each $a \in A_+$, the function $t \mapsto d((a - t)_+)$ is nonincreasing on $\mathbb{R}$, hence integrable on every compact interval, and the positive-cone layer-cake integral
+\[
+\tau_+(a) := \int_0^{\|a\|} d\bigl((a - t)_+\bigr)\,dt
+\]
+extends to a normalized $1$-quasitrace $\tau_d : A \to \mathbb{C}$ defined by
+\[
+\tau_{\mathrm{sa}}(a) := \tau_+(a + \|a\| 1_A) - \|a\| \quad (a \in A_{\mathrm{sa}}),
+\qquad
+\tau_d(x) := \tau_{\mathrm{sa}}(\operatorname{Re} x) + i\,\tau_{\mathrm{sa}}(\operatorname{Im} x) \quad (x \in A),
+\]
+where $\operatorname{Re} x = \frac{1}{2}(x + x^*)$ and $\operatorname{Im} x = \frac{1}{2i}(x - x^*)$. Moreover, $\tau_d(a) = \tau_+(a)$ for all $a \in A_+$, and $\tau_d(p) = d(p)$ for every orthogonal projection $p \in A$.
+\item[\textnormal{(ii)}] Let $r : \mathbb{N}_+ \to \mathbb{N}_+$ be any sequence of positive integers and let $A = \widetilde{I}$ be the associated unital $C^*$-algebra. For every $d \in \mathrm{LDF}(A)$, the functional $\tau_d$ is a tracial state on $A$, and for every $k \ge 1$,
+\[
+d(q_k) = \frac{d(e_k)}{r_k + 1} = \frac{\tau_d(e_k)}{r_k + 1}.
+\]
+\item[\textnormal{(iii)}] In the setting of \textnormal{(ii)}, every $d \in \mathrm{LDF}(A)$ and every integer $N \ge 1$ satisfy
+\[
+d(a_N) \le \frac{1}{2}.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We establish the three parts in turn.
+
+\smallskip\noindent
+\textup{(i)} Fix a unital $C^*$-algebra $A$ and $d \in \mathrm{LDF}(A)$. By Lemma~\ref{lem:cuntz_basics}\textup{(v)}, $(a - t_2)_+ \precsim (a - t_1)_+$ whenever $t_1 \le t_2$, so $t \mapsto d((a - t)_+)$ is nonincreasing and nonnegative on $\mathbb{R}$, hence integrable on every compact interval, and vanishes for $t \ge \|a\|$. The positive-cone layer-cake integral $\tau_+(a) = \int_0^{\|a\|} d((a - t)_+)\,dt$ is therefore well-defined, nonnegative, and satisfies $\tau_+(ca) = c\,\tau_+(a)$ for $c \ge 0$ (by substitution and $d(c(a - t)_+) = d((a - t)_+)$), shift-equivariance $\tau_+(a + c 1_A) = \tau_+(a) + c$ for $c \ge 0$ (since $(a + c 1_A - t)_+ \sim 1_A$ for $t \in (0, c)$ and $(a + c 1_A - (s + c))_+ = (a - s)_+$), and $\tau_+(p) = d(p)$ for every orthogonal projection $p \in A$ (since $(p - t)_+ = (1 - t)p \sim p$ for $t \in (0, 1)$). For any $x \in A$ and $t > 0$, setting $z = x\,f(x^* x)$ with $f(s) = \sqrt{\max(s - t, 0)/\max(s, t)}$ gives $z^* z = (x^* x - t)_+$ and $z z^* = (x x^* - t)_+$, whence $d((x^* x - t)_+) = d((x x^* - t)_+)$ and $\tau_+(x^* x) = \tau_+(x x^*)$.
+
+By Blackadar and Handelman~\cite[Theorem~II.2.2]{BlackadarHandelman1982}, the restriction of $d$ to any closed commutative unital $*$-subalgebra $S \cong C(X, \mathbb{C})$ of $A$ defines a modular open-set valuation $\mu(U) := \sup\{d(h) : h \in C(X, [0, 1]),\; \operatorname{supp}(h) \subseteq U\}$ satisfying $d((f - t)_+) = \mu(\{f > t\})$ for $f \in C(X, [0, \infty))$ and $t > 0$, from which Riemann-sum approximation of the layer-cake integral yields additivity $\tau_+(x + y) = \tau_+(x) + \tau_+(y)$ on $S \cap A_+$. Shift-equivariance and positive homogeneity of $\tau_+$ then imply that $\tau_{\mathrm{sa}}(a) = \tau_+(a + \|a\|1_A) - \|a\|$ agrees with $\tau_+$ on $A_+$ and is $\mathbb{R}$-linear on $S \cap A_{\mathrm{sa}}$, so $\tau_d(x) = \tau_{\mathrm{sa}}(\operatorname{Re} x) + i\,\tau_{\mathrm{sa}}(\operatorname{Im} x)$ is a normalized $1$-quasitrace on $A$ satisfying $\tau_d(a) = \tau_+(a)$ for all $a \in A_+$ and $\tau_d(p) = d(p)$ for every orthogonal projection $p \in A$.
+
+\smallskip\noindent
+\textup{(ii)} Let $A = \widetilde{I}$ and $d \in \mathrm{LDF}(A)$. By part~\textup{(i)}, $\tau_d$ is a normalized $1$-quasitrace on $A$, so Proposition~\ref{prop:qt_tracial} implies that $\tau_d$ is a tracial state on $A$. Moreover, for each $k \ge 1$, the central-trace formula established in the proof of Proposition~\ref{prop:qt_tracial} gives $\tau_d(\iota_k(a)) = \frac{1}{n_k}\tau_d(\iota_k(\operatorname{tr}_k(a)))$ for every self-adjoint $a \in B_k$. For the tautological rank-$k$ projection $q_k = \iota_k(q_k^{\mathrm{taut}})$, every $V \in \mathrm{Gr}(k, n_k)$ satisfies $\operatorname{Tr}(q_k^{\mathrm{taut}}(V)) = k$, so $\operatorname{tr}_k(q_k^{\mathrm{taut}}) = k\, 1_{B_k}$. Using $n_k = (r_k + 1)k$ and $\iota_k(1_{B_k}) = e_k$, we obtain
+\[
+\tau_d(q_k) = \frac{1}{(r_k + 1)k}\,\tau_d(k e_k) = \frac{\tau_d(e_k)}{r_k + 1}.
+\]
+Since both $q_k$ and $e_k$ are orthogonal projections in $A$, part~\textup{(i)} gives $\tau_d(q_k) = d(q_k)$ and $\tau_d(e_k) = d(e_k)$, yielding $d(q_k) = d(e_k)/(r_k + 1) = \tau_d(e_k)/(r_k + 1)$.
+
+\smallskip\noindent
+\textup{(iii)} Fix $d \in \mathrm{LDF}(A)$ and $N \ge 1$. Because $d$ is lower semicontinuous, $d(a_N) = \sup_{\varepsilon > 0} d((a_N - \varepsilon)_+)$, so it suffices to show that $d((a_N - \varepsilon)_+) \le 1/2$ for every $\varepsilon > 0$.
+
+Fix $\varepsilon > 0$, set $M := \lfloor 1/\varepsilon \rfloor + 1$, and let $S := \{k \in \mathbb{N}_+ : N \le k \le M\}$. We claim that
+\[
+(a_N - \varepsilon)_+ = \sum_{k \in S} \max\!\left(\frac{1}{k} - \varepsilon,\, 0\right) q_k.
+\]
+Applying the character $\chi_\infty : A \to \mathbb{C}$ to the left-hand side gives $\chi_\infty((a_N - \varepsilon)_+) = (\chi_\infty(a_N) - \varepsilon)_+ = (0 - \varepsilon)_+ = 0$, matching the right-hand side since $q_k \in I$. For each $k \ge 1$ and $V \in \mathrm{Gr}(k, n_k)$, let $\mathrm{ev}_{k,V} : A \to M_{n_k}(\mathbb{C})$ be the evaluation $*$-homomorphism at $(k, V)$. If $k < N$, then $\mathrm{ev}_{k,V}(a_N) = 0$, so $\mathrm{ev}_{k,V}((a_N - \varepsilon)_+) = 0$ and $k \notin S$. If $k \ge N$, then $\mathrm{ev}_{k,V}(a_N) = \frac{1}{k} P_V$, where $P_V$ is an orthogonal projection with $\sigma(P_V) \subseteq \{0, 1\}$, so continuous functional calculus gives
+\[
+\mathrm{ev}_{k,V}\bigl((a_N - \varepsilon)_+\bigr) = \left(\frac{1}{k} P_V - \varepsilon\right)_+ = \max\!\left(\frac{1}{k} - \varepsilon,\, 0\right) P_V.
+\]
+For $k > M = \lfloor 1/\varepsilon \rfloor + 1$, we have $k > 1/\varepsilon$, so $1/k < \varepsilon$ and $\max(1/k - \varepsilon, 0) = 0$. Thus both sides agree under $\chi_\infty$ and every $\mathrm{ev}_{k,V}$, proving the claim.
+
+Since $0 \le \max(1/k - \varepsilon, 0) \le 1$ for every $k \in S$, each summand satisfies $\max(1/k - \varepsilon, 0) q_k \le q_k$, and summing over $k \in S$ gives $(a_N - \varepsilon)_+ \le \sum_{k \in S} q_k$. By Lemma~\ref{lem:cuntz_basics}\textup{(i)}, $(a_N - \varepsilon)_+ \precsim \sum_{k \in S} q_k$. Moreover, finite induction using $x + y \precsim x \oplus y$ from Lemma~\ref{lem:cuntz_basics}\textup{(ii)} together with $d(x \oplus y) = d(x) + d(y)$ shows that $d$ is subadditive on finite sums of positive elements, so
+\[
+d\bigl((a_N - \varepsilon)_+\bigr) \le d\Bigl(\sum_{k \in S} q_k\Bigr) \le \sum_{k \in S} d(q_k).
+\]
+By part~\textup{(ii)} and the inequality $r_k + 1 \ge 2$ (as $r_k \ge 1$), together with $d(e_k) \ge 0$,
+\[
+\sum_{k \in S} d(q_k) = \sum_{k \in S} \frac{d(e_k)}{r_k + 1} \le \frac{1}{2} \sum_{k \in S} d(e_k).
+\]
+Finally, the central projections $e_k$ ($k \in S$) are pairwise orthogonal and therefore pairwise commuting, so $e_S := \sum_{k \in S} e_k$ is an orthogonal projection with $e_S \le 1_A$ (as $1_A - e_S$ is also an orthogonal projection). By part~\textup{(i)} and additivity of $\tau_d$ on commuting self-adjoint elements (Lemma~\ref{lem:qt_mono_cont}),
+\[
+\sum_{k \in S} d(e_k) = \sum_{k \in S} \tau_d(e_k) = \tau_d(e_S) = d(e_S) \le d(1_A) = 1.
+\]
+Combining these estimates gives $d((a_N - \varepsilon)_+) \le 1/2$ for every $\varepsilon > 0$, and taking the supremum over $\varepsilon > 0$ yields $d(a_N) \le 1/2$.
+\end{proof}
+
+Having established in Proposition~\ref{prop:ldf_quasitrace} that every lower-semicontinuous normalized dimension function on $A = \widetilde{I}$ satisfies the uniform bound $d'(a_N) \le \frac{1}{2}$, we now combine the Grassmannian obstruction of Proposition~\ref{prop:grassmannian_obstruction} with state extension on the preordered Cuntz semigroup $W(A)$ (following the Goodearl--Handelman~\cite{GoodearlHandelman1976} and Blackadar--R{\o}rdam~\cite{BlackadarRordam1992} framework on the rationalized Grothendieck group) to construct a singular dimension function $d \in \mathrm{DF}(A)$ taking the value $1$ on every $a_N$ while vanishing on the algebraic direct sum. Identifying its lower-semicontinuous regularization $\bar{d}$ with the matrix-rank dimension function $d_{\chi_\infty}$ yields the failure of density of $\mathrm{LDF}(A)$ in $\mathrm{DF}(A)$.
+
+\begin{proposition}\label{prop:singular_dimfunc}
+Let $r : \mathbb{N}_+ \to \mathbb{N}_+$ be any sequence of positive integers, and let $A = \widetilde{I}$ be the minimal unitization of the $c_0$-direct sum $I = c_0\text{-}\bigoplus_{k \ge 1} B_k$, where $B_k = C(\mathrm{Gr}(k, n_k), M_{n_k}(\mathbb{C}))$ and $n_k = (r_k + 1)k$.
+\begin{enumerate}
+\item[\textnormal{(i)}] There exists a normalized dimension function $d \in \mathrm{DF}(A)$ such that
+\begin{align*}
+d(a_N) &= 1 &&\text{for all } N \in \mathbb{N}_+, \\
+d(a) &= 0 &&\text{for all } a \in \bigoplus_{k \ge 1} M_\infty(B_k)_+, \\
+\bar{d}(a) &= d_{\chi_\infty}(a) &&\text{for all } a \in M_\infty(A)_+.
+\end{align*}
+\item[\textnormal{(ii)}] The subset $\mathrm{LDF}(A)$ is not dense in $\mathrm{DF}(A)$ with respect to the topology of pointwise convergence.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We divide the argument into five parts: lifting the Grassmannian obstruction to $M_\infty(A)_+$, identifying the dimension function $d_{\chi_\infty}$ as matrix rank, constructing $d$ via a buffer inequality and state extension on the rationalization of $W(A)$, proving $d(a_N) = 1$ and $\bar{d} = d_{\chi_\infty}$ via cut-down estimates, and deducing the non-density of $\mathrm{LDF}(A)$.
+
+\smallskip\noindent
+\emph{Quotient obstruction on $a_1$.}
+For any $k \in \mathbb{N}_+$ and any $a \in A_+$, let $\mathrm{diag}_k(a) \in M_k(A)_+$ denote the $k \times k$ diagonal matrix with all diagonal entries equal to $a$. We first observe that $\mathrm{diag}_k(a) \precsim a^{\oplus k}$. Indeed, for $k = 1$ we have $\mathrm{diag}_1(a) = a \precsim a \oplus 0 = a^{\oplus 1}$ by Lemma~\ref{lem:cuntz_basics}, and for the inductive step $\mathrm{diag}_{m+1}(a)$ is identical as a matrix to $a \oplus \mathrm{diag}_m(a)$, so $\mathrm{diag}_{m+1}(a) \precsim a \oplus \mathrm{diag}_m(a) \precsim a \oplus a^{\oplus m} = a^{\oplus(m+1)}$ by Lemma~\ref{lem:cuntz_basics}.
+
+For each $k \in \mathbb{N}_+$ and $V \in \mathrm{Gr}(k, n_k)$, let $\pi_{k,V} : A \to M_{n_k}(\mathbb{C})$ be the unital $*$-homomorphism defined by $\pi_{k,V}(\lambda \cdot 1_A + x) = \lambda I_{n_k} + x_k(V)$ for $\lambda \in \mathbb{C}$ and $x = (x_j)_{j \ge 1} \in I$, and write $P_V \in M_{n_k}(\mathbb{C})$ for the rank-$k$ orthogonal projection representing $V$. We claim that if $k \in \mathbb{N}_+$, $D \in \mathbb{N}$, and $w \in M_q(A)_+$ satisfy $\pi_{k,V}(w) = 0$ for all $V \in \mathrm{Gr}(k, n_k)$ and
+\[
+a_1^{\oplus k} \precsim 1_A^{\oplus D} \oplus w,
+\]
+then $k \le D$.
+
+To prove this claim, note that $\mathrm{diag}_k(a_1) \precsim a_1^{\oplus k} \precsim 1_A^{\oplus D} \oplus w$ by Lemma~\ref{lem:cuntz_basics}. Here $1_A^{\oplus D} \in M_{D+1}(A)_+$ has its first $D$ diagonal entries equal to $1_A$ and its $(D+1)$-st diagonal entry equal to $0$, so $B := 1_A^{\oplus D} \oplus w$ has size $s := D + 1 + q$. By definition of Cuntz subequivalence, there exists a rectangular matrix $y \in M_{s,k}(A)$ such that
+\[
+\bigl\| y^* B y - \mathrm{diag}_k(a_1) \bigr\| < \frac{1}{4k}.
+\]
+For each $V \in \mathrm{Gr}(k, n_k)$, define a $D \times k$ block matrix $X(V) \in M_{D,k}(M_{n_k}(\mathbb{C}))$ by
+\[
+X(V)_{ij} := \sqrt{k}\, \pi_{k,V}(y_{ij}) \qquad (1 \le i \le D,\; 1 \le j \le k),
+\]
+and let $\widetilde{X}(V) \in M_{D n_k, k n_k}(\mathbb{C})$ be the complex matrix obtained by flattening the blocks of $X(V)$. Because each $V \mapsto \pi_{k,V}(y_{ij})$ is continuous on $\mathrm{Gr}(k, n_k)$, the map $V \mapsto \widetilde{X}(V)$ is continuous. Since $\pi_{k,V}(w) = 0$, the matrix $\pi_{k,V}(B) \in M_s(M_{n_k}(\mathbb{C}))$ is diagonal with its first $D$ diagonal blocks equal to $I_{n_k}$ and all remaining blocks equal to $0$. Expanding the matrix product therefore gives
+\[
+X(V)^* X(V) = k \, \pi_{k,V}(y)^*\, \pi_{k,V}(B)\, \pi_{k,V}(y).
+\]
+On the other hand, since $\chi_\infty(a_1) = 0$ and the $k$-th component of $a_1$ is $\frac{1}{k} q_k$, the identity $k\,\pi_{k,V}(\mathrm{diag}_k(a_1)) = \mathrm{diag}_k(P_V)$ holds in $M_k(M_{n_k}(\mathbb{C}))$. Both flattening $M_k(M_{n_k}(\mathbb{C})) \to M_{kn_k}(\mathbb{C})$ and entrywise application of $\pi_{k,V}$ are unital $*$-homomorphisms and hence contractive, so for every $V \in \mathrm{Gr}(k, n_k)$,
+\begin{align*}
+\bigl\| \widetilde{X}(V)^* \widetilde{X}(V) - \mathrm{diag}_k(P_V) \bigr\|
+&\le k \, \bigl\| \pi_{k,V}(y)^*\, \pi_{k,V}(B)\, \pi_{k,V}(y) - \pi_{k,V}(\mathrm{diag}_k(a_1)) \bigr\| \\
+&= k \, \bigl\| \pi_{k,V}\bigl(y^* B y - \mathrm{diag}_k(a_1)\bigr) \bigr\| \\
+&\le k \, \bigl\| y^* B y - \mathrm{diag}_k(a_1) \bigr\|
+< k \cdot \frac{1}{4k} = \frac{1}{4}.
+\end{align*}
+Applying Proposition~\ref{prop:grassmannian_obstruction} to the continuous map $\widetilde{X}$ yields $k \le D$, proving the claim.
+
+\smallskip\noindent
+\emph{Rank formula for $d_{\chi_\infty}$.}
+For any $a \in M_p(A)_+$, the matrix $M := \chi_\infty(a) \in M_p(\mathbb{C})$ is positive (since $a = s^* s$ implies $M = \chi_\infty(s)^* \chi_\infty(s)$), hence Hermitian with nonnegative real eigenvalues $\lambda_1, \dots, \lambda_p \ge 0$. Writing $M = U \mathrm{diag}(\lambda_1, \dots, \lambda_p) U^*$ with $U \in U(p)$, the continuous functional calculus commutes with both $\chi_\infty$ and unitary conjugation, and the matrix trace is invariant under unitary conjugation. Hence, for every $n \in \mathbb{N}$,
+\[
+\operatorname{Re}\operatorname{Tr}\bigl(\chi_\infty(a^{1/(n+1)})\bigr)
+= \operatorname{Re}\operatorname{Tr}\bigl(M^{1/(n+1)}\bigr)
+= \sum_{i=1}^p \lambda_i^{1/(n+1)}.
+\]
+As $n \to \infty$, we have $\lambda_i^{1/(n+1)} \to 1$ whenever $\lambda_i > 0$ and $\lambda_i^{1/(n+1)} = 0$ whenever $\lambda_i = 0$. Therefore
+\[
+d_{\chi_\infty}(a) = \#\{i \in \{1,\dots,p\} : \lambda_i > 0\} = \operatorname{rank}(\chi_\infty(a)).
+\]
+We verify that $d_{\chi_\infty} \in \mathrm{DF}(A)$. Nonnegativity, $d_{\chi_\infty}(0) = 0$, $d_{\chi_\infty}(1_A) = 1$, and additivity $d_{\chi_\infty}(a \oplus b) = d_{\chi_\infty}(a) + d_{\chi_\infty}(b)$ follow immediately from the rank formula. For monotonicity, suppose $a \precsim b$ in $M_\infty(A)_+$, with $a \in M_p(A)_+$ and $b \in M_q(A)_+$. By Lemma~\ref{lem:cuntz_basics}, $M_a := \chi_\infty(a) \precsim \chi_\infty(b) =: M_b$ in $M_\infty(\mathbb{C})_+$. If $\operatorname{rank}(M_a) = 0$, then $\operatorname{rank}(M_a) \le \operatorname{rank}(M_b)$ holds immediately. Otherwise, let $S = \{i : \lambda_i(M_a) > 0\} \neq \emptyset$ and set $\lambda_{\min} := \min_{i \in S} \lambda_i(M_a) > 0$. Choose $x \in M_{q,p}(\mathbb{C})$ such that $\|x^* M_b x - M_a\| < \lambda_{\min}/2$. Let $W \subseteq \mathbb{C}^p$ be the span of the eigenvectors of $M_a$ corresponding to $S$, so that $\dim_{\mathbb{C}} W = |S| = \operatorname{rank}(M_a)$. For every nonzero $v \in W$, we have $\operatorname{Re}\langle v, M_a v \rangle \ge \lambda_{\min}\|v\|^2$. If $(x^* M_b x)v = 0$, then $(x^* M_b x - M_a)v = -M_a v$, and Cauchy--Schwarz gives
+\[
+\lambda_{\min}\|v\|^2 \le \operatorname{Re}\langle v, M_a v \rangle \le \|v\|\,\|(x^* M_b x - M_a)v\| \le \|x^* M_b x - M_a\|\,\|v\|^2 < \frac{\lambda_{\min}}{2}\|v\|^2,
+\]
+a contradiction. Thus $x^* M_b x$ is injective on $W$, whence
+\[
+\operatorname{rank}(M_a) = \dim_{\mathbb{C}} W \le \operatorname{rank}(x^* M_b x) \le \operatorname{rank}(M_b).
+\]
+Consequently $d_{\chi_\infty} \in \mathrm{DF}(A)$. Since $\chi_\infty$ vanishes on $I$, we have $d_{\chi_\infty}(a_N) = 0$ for all $N \in \mathbb{N}_+$ and $d_{\chi_\infty}(w) = 0$ for all $w \in \bigoplus_{k \ge 1} M_\infty(B_k)_+$.
+
+\smallskip\noindent
+\emph{Buffer inequality and state-extension construction of $d$.}
+Let $W(A) := M_\infty(A)_+ / {\sim}$ be the Cuntz semigroup of $A$, where $a \sim b$ means $a \precsim b$ and $b \precsim a$. By Lemma~\ref{lem:cuntz_basics}, $W(A)$ is a preordered commutative monoid with addition $[a] + [b] = [a \oplus b]$, zero element $0 = [0]$, and preorder $[a] \le [b]$ iff $a \precsim b$, satisfying $0 \le x$ for all $x \in W(A)$ and $n[a] = [a^{\oplus n}]$ for all $n \in \mathbb{N}$. Moreover, every $a \in M_p(A)_+$ satisfies $[a] \le p[1_A]$, since $a \le (\|a\| + 1)1_p$ implies $a \precsim 1_p = \mathrm{diag}_p(1_A) \precsim 1_A^{\oplus p}$ by Lemma~\ref{lem:cuntz_basics}; thus $[1_A]$ is an order unit in $W(A)$.
+
+We next establish the buffer inequality: if $m_1, m_2, c_1, c_2 \in \mathbb{N}$, $w_1, w_2 \in \bigoplus_{k \ge 1} M_\infty(B_k)_+$, and $z \in M_\infty(A)_+$ satisfy
+\[
+m_1 [1_A] + c_1 [a_1] + [w_1] + [z] \le m_2 [1_A] + c_2 [a_1] + [w_2] + [z]
+\]
+in $W(A)$, then $m_1 + c_1 \le m_2 + c_2$. Applying $d_{\chi_\infty} \in \mathrm{DF}(A)$ to both sides yields $m_1 + d_{\chi_\infty}(z) \le m_2 + d_{\chi_\infty}(z)$, so $m_1 \le m_2$. If $c_1 \le c_2$, the conclusion holds immediately. Assume $c_1 > c_2$, and set $\Delta c := c_1 - c_2 \ge 1$, $\Delta m := m_2 - m_1 \ge 0$, and $z' := 1_A^{\oplus m_1} \oplus a_1^{\oplus c_2} \oplus z \in M_p(A)_+$. Since $[w_1] \ge 0$, the hypothesis rearranges to
+\[
+\Delta c [a_1] + [z'] \le \Delta m [1_A] + [w_2] + [z'].
+\]
+By induction on $L \in \mathbb{N}$, iterating this inequality $L$ times gives
+\[
+(L \Delta c) [a_1] + [z'] \le (L \Delta m) [1_A] + L [w_2] + [z'].
+\]
+Because $w_2 \in \bigoplus_{k \ge 1} M_\infty(B_k)_+$, there exists $M_2 \in \mathbb{N}_+$ such that every entry of $w_2$ lies in $I$ and vanishes in $B_k$ for all $k > M_2$. Choose $L := \max(M_2, p) + 1$ and put $k := L \Delta c \in \mathbb{N}_+$, so that $k > M_2$ and $p < L$. Using $0 \le [z'] \le p[1_A]$, we obtain
+\[
+[a_1^{\oplus k}] = (L \Delta c)[a_1] \le (L \Delta c)[a_1] + [z'] \le (L \Delta m + p)[1_A] + [w_2^{\oplus L}],
+\]
+that is, $a_1^{\oplus k} \precsim 1_A^{\oplus (L \Delta m + p)} \oplus w_2^{\oplus L}$. Since $k > M_2$, we have $\pi_{k,V}(w_2^{\oplus L}) = 0$ for all $V \in \mathrm{Gr}(k, n_k)$. The quotient obstruction proved above therefore yields $L \Delta c = k \le L \Delta m + p$. Because $p < L$, this implies $\Delta c \le \Delta m$, and hence $m_1 + c_1 \le m_2 + c_2$.
+
+We now pass to the rationalized Grothendieck group of $W(A)$ to extend a state from the submonoid generated by $[1_A]$, $[a_1]$, and $\bigoplus_{k \ge 1} M_\infty(B_k)_+$, following the preordered-semigroup state-extension machinery of Goodearl and Handelman~\cite{GoodearlHandelman1976} and Blackadar and R{\o}rdam~\cite{BlackadarRordam1992}. Let $G_{\mathbb{Q}} := \mathbb{Q}^{(W(A))} / R$, where $R$ is the $\mathbb{Q}$-subspace spanned by $e_0$ and $e_{x+y} - e_x - e_y$ ($x, y \in W(A)$), and let $\iota : W(A) \to G_{\mathbb{Q}}$, $\iota(x) := e_x + R$, be the canonical monoid homomorphism. Every $z \in G_{\mathbb{Q}}$ satisfies $N z = \iota(b) - \iota(a)$ for some $N \in \mathbb{N}_+$ and $a, b \in W(A)$, and Grothendieck cancellation holds for $\iota$: if $\iota(X) = \iota(Y)$ in $G_{\mathbb{Q}}$, then there exist $P \in \mathbb{N}_+$ and $s \in W(A)$ such that $P X + s = P Y + s$ in $W(A)$. Define the positive cone
+\[
+C := \bigl\{ z \in G_{\mathbb{Q}} : \exists\, n \in \mathbb{N}_+,\; a, b, c \in W(A) \text{ with } n z = \iota(b) - \iota(a) \text{ and } a + c \le b + c \bigr\},
+\]
+which satisfies $0 \in C$, $C + C \subseteq C$, and $\mathbb{Q}_{\ge 0} C \subseteq C$. Every $d' \in \mathrm{DF}(A)$ factors through a $\mathbb{Q}$-linear functional $\widehat{d'} : G_{\mathbb{Q}} \to \mathbb{R}$ satisfying $\widehat{d'}(\iota([a])) = d'(a)$ that is nonnegative on $C$. Put $u := \iota([1_A])$ and $v_1 := \iota([a_1])$. For any $z \in G_{\mathbb{Q}}$ with $N z = \iota([b_0]) - \iota([a_0])$ and $b_0 \in M_p(A)_+$, we have $[b_0] \le p[1_A] + [a_0]$, whence $(p/N) u - z \in C$. Define the sublinear gauge $\rho : G_{\mathbb{Q}} \to \mathbb{R}$ by
+\[
+\rho(z) := \inf \bigl\{ q \in \mathbb{Q} : q u - z \in C \bigr\}.
+\]
+The set on the right is nonempty for every $z \in G_{\mathbb{Q}}$, and it is bounded below: choosing $q_0 \in \mathbb{Q}$ with $q_0 u + z \in C$, any $q \in \mathbb{Q}$ with $q u - z \in C$ satisfies $(q + q_0) u \in C$, so applying $\widehat{d_{\chi_\infty}}$ (with $\widehat{d_{\chi_\infty}}(u) = 1$) gives $q \ge -q_0$. From $C + C \subseteq C$ and $\mathbb{Q}_{\ge 0} C \subseteq C$, it follows that $\rho(x + y) \le \rho(x) + \rho(y)$ and $\rho(q x) = q \rho(x)$ for all $x, y \in G_{\mathbb{Q}}$ and $q \in \mathbb{Q}_{\ge 0}$.
+
+Let $S_0 \subseteq G_{\mathbb{Q}}$ be the $\mathbb{Q}$-subspace spanned by $u$, $v_1$, and $\{\iota([w]) : w \in \bigoplus_{k \ge 1} M_\infty(B_k)_+\}$. Every $z \in S_0$ admits a representation
+\[
+N z = N(q_1 u + q_2 v_1) + \iota([w_1]) - \iota([w_2])
+\]
+with $q_1, q_2 \in \mathbb{Q}$, $N \in \mathbb{N}_+$, and $w_1, w_2 \in \bigoplus_{k \ge 1} M_\infty(B_k)_+$. We claim that for any such representation and any $t \in \mathbb{Q}$ with $t u - z \in C$, one has $q_1 + q_2 \le t$. Indeed, write $n(t u - z) = \iota(b) - \iota(a)$ with $n \in \mathbb{N}_+$ and $a + c \le b + c$ in $W(A)$. Let $D \in \mathbb{N}_+$ be a common denominator of $q_1, q_2, t$ and set $M := n N D$, so that $K := M(t - q_1) \in \mathbb{Z}$ and $C_0 := M q_2 \in \mathbb{Z}$. Write $K = K_+ - K_-$ and $C_0 = C_+ - C_-$ with $K_\pm, C_\pm \in \mathbb{N}$. Rearranging $N D (\iota(b) - \iota(a)) = M(t u - z)$ in $G_{\mathbb{Q}}$ yields
+\[
+\iota\bigl(N D b + K_- [1_A] + C_+ [a_1] + n D [w_1]\bigr)
+= \iota\bigl(N D a + K_+ [1_A] + C_- [a_1] + n D [w_2]\bigr).
+\]
+By Grothendieck cancellation, there exist $P \in \mathbb{N}_+$ and $s \in W(A)$ such that
+\[
+P N D b + P K_- [1_A] + P C_+ [a_1] + P n D [w_1] + s
+= P N D a + P K_+ [1_A] + P C_- [a_1] + P n D [w_2] + s.
+\]
+Combining this identity with the scaled inequality $P N D a + P N D c \le P N D b + P N D c$ and choosing a representative $z_{\mathrm{buf}} \in M_\infty(A)_+$ of $P N D a + P N D c + s$ gives
+\[
+P K_- [1_A] + P C_+ [a_1] + [w_1^{\oplus P n D}] + [z_{\mathrm{buf}}]
+\le P K_+ [1_A] + P C_- [a_1] + [w_2^{\oplus P n D}] + [z_{\mathrm{buf}}].
+\]
+Since $w_1^{\oplus P n D}, w_2^{\oplus P n D} \in \bigoplus_{k \ge 1} M_\infty(B_k)_+$, the buffer inequality implies $P(K_- + C_+) \le P(K_+ + C_-)$, hence $C_0 \le K$. Dividing by $M > 0$ gives $q_2 \le t - q_1$, i.e., $q_1 + q_2 \le t$.
+
+Applying this inequality to $0 = z - z$ with $t = 0$ in both directions shows that $q_1 + q_2$ is uniquely determined by $z \in S_0$. Hence $g_0(z) := q_1 + q_2$ defines a $\mathbb{Q}$-linear functional $g_0 : S_0 \to \mathbb{R}$ satisfying $g_0(u) = 1$, $g_0(v_1) = 1$, $g_0(\iota([w])) = 0$ for all $w \in \bigoplus_{k \ge 1} M_\infty(B_k)_+$, and $g_0(z) \le \rho(z)$ for all $z \in S_0$. By the Hahn--Banach extension theorem over $\mathbb{Q}$ (cf.~\cite{GoodearlHandelman1976, BlackadarRordam1992}), there exists a $\mathbb{Q}$-linear functional $f : G_{\mathbb{Q}} \to \mathbb{R}$ extending $g_0$ such that $f(z) \le \rho(z)$ for all $z \in G_{\mathbb{Q}}$.
+
+Define $d : M_\infty(A)_+ \to \mathbb{R}$ by $d(a) := f(\iota([a]))$. Then $d(0) = 0$, $d(1_A) = f(u) = 1$, and $d(a \oplus b) = d(a) + d(b)$. If $a \precsim b$ in $M_\infty(A)_+$, then $\iota([b]) - \iota([a]) \in C$, so $\rho(\iota([a]) - \iota([b])) \le 0$ and therefore $d(a) - d(b) = f(\iota([a]) - \iota([b])) \le 0$. In particular, $0 = d(0) \le d(a)$ for all $a \in M_\infty(A)_+$, so $d \in \mathrm{DF}(A)$. By construction, $d(a_1) = f(v_1) = 1$ and $d(w) = 0$ for every $w \in \bigoplus_{k \ge 1} M_\infty(B_k)_+$.
+
+\smallskip\noindent
+\emph{Values on $a_N$ and identification of $\bar{d}$.}
+Fix $N \in \mathbb{N}_+$, and write $a_1 = a_N + t_N$, where $t_N := \sum_{1 \le k < N} \frac{1}{k} q_k \in \bigoplus_{k \ge 1} B_k$. Then $t_N \ge 0$ and $t_N \in \bigoplus_{k \ge 1} M_\infty(B_k)_+$, so $d(t_N) = 0$. Since $0 \le a_N \le a_1$ and $a_1 = a_N + t_N \precsim a_N \oplus t_N$ by Lemma~\ref{lem:cuntz_basics}, we obtain
+\[
+d(a_N) \le d(a_1) = 1 = d(a_1) \le d(a_N) + d(t_N) = d(a_N),
+\]
+whence $d(a_N) = 1$.
+
+To show that $\bar{d}(a) = d_{\chi_\infty}(a)$ for all $a \in M_\infty(A)_+$, we first record two auxiliary facts. First, if $x, y \in M_p(A)_+$ satisfy $x \le y + \delta 1_p$ with $\delta \le \varepsilon$, then $(x - \varepsilon)_+ \precsim y$. Indeed, $x - \varepsilon 1_p \le y$; setting $w := ((x - \varepsilon)_+)^{1/2} = w^*$, continuous functional calculus gives $w^*(x - \varepsilon 1_p)w = ((x - \varepsilon)_+)^2$, and conjugating $x - \varepsilon 1_p \le y$ by $w$ yields $((x - \varepsilon)_+)^2 \le w^* y w$. Moreover, for any $z \in M_p(A)_+$ and $\eta > 0$, setting $v := (z + (\eta/2)1_p)^{-1/2} = v^*$ gives $\|v^* z^2 v - z\| \le \eta/2 < \eta$, so $z \precsim z^2$. Combining $(x - \varepsilon)_+ \precsim ((x - \varepsilon)_+)^2 \precsim w^* y w \precsim y$ via Lemma~\ref{lem:cuntz_basics} yields $(x - \varepsilon)_+ \precsim y$.
+
+Second, for any $K \in \mathbb{N}_+$, let $P_K := \sum_{k=1}^K e_k \in I \subset A$ be the central projection onto the first $K$ summands, set $Q_K := 1_A - P_K$, and lift them diagonally to central projections $\widehat{P}_K := P_K \cdot 1_p$ and $\widehat{Q}_K := Q_K \cdot 1_p$ in $M_p(A)$. For any central projection $P$ in a unital $C^*$-algebra, any $X \ge 0$, and any continuous $f : \mathbb{R} \to \mathbb{R}$ with $f(0) = 0$, polynomial approximation gives $P f(X) = f(PX)$; in particular, $\widehat{Q}_K (a - \varepsilon)_+ = (\widehat{Q}_K a - \varepsilon)_+$ for every $\varepsilon > 0$. Furthermore, for any $b \in M_p(I)$ and any $\delta > 0$, since each entry $b_{ij}$ belongs to $I = c_0\text{-}\bigoplus_{k \ge 1} B_k$, there exists $K \in \mathbb{N}_+$ such that $\|(b_{ij})_k\| \le \delta / p^2$ for all $1 \le i, j \le p$ and all $k > K$, whence $\|\widehat{Q}_K b \widehat{Q}_K\| \le \sum_{i,j=1}^p \|Q_K b_{ij}\| \le \delta$.
+
+Now fix $a \in M_p(A)_+$, and set $M := \chi_\infty(a) \in M_p(\mathbb{C})_+$. Diagonalize $M = U \mathrm{diag}(\lambda_1, \dots, \lambda_p) U^*$ with $U \in U(p)$ and $\lambda_i \ge 0$, and let $S := \{i : \lambda_i > 0\}$, so that $|S| = \operatorname{rank}(M) = d_{\chi_\infty}(a)$. Let $E_S^{\mathbb{C}} := U \mathrm{diag}(\mathbf{1}_{i \in S}) U^* \in M_p(\mathbb{C})$ be the spectral projection of $M$ onto its positive eigenspace, and let $M_A, E_S \in M_p(A)$ be the images of $M, E_S^{\mathbb{C}}$ under the unital scalar embedding $\mathbb{C} \hookrightarrow A$, $\lambda \mapsto \lambda 1_A$. Then $E_S$ is unitarily equivalent in $M_p(A)$ to $\mathrm{diag}(\mathbf{1}_{i \in S}) \cdot 1_A$, which is Cuntz equivalent to $1_A^{\oplus |S|}$; by Lemma~\ref{lem:cuntz_basics}, $d(E_S) = |S| = d_{\chi_\infty}(a)$. Write $b := a - M_A$, which is self-adjoint and belongs to $M_p(I)$.
+
+To prove $\bar{d}(a) \le d_{\chi_\infty}(a)$, fix $\varepsilon > 0$ and choose $K \in \mathbb{N}_+$ such that $\|\widehat{Q}_K b \widehat{Q}_K\| \le \varepsilon / 2$. Since $(a - \varepsilon)_+ = \widehat{P}_K (a - \varepsilon)_+ + \widehat{Q}_K (a - \varepsilon)_+ \precsim \widehat{P}_K (a - \varepsilon)_+ \oplus \widehat{Q}_K (a - \varepsilon)_+$ and $\widehat{P}_K (a - \varepsilon)_+ \in \bigoplus_{k \ge 1} M_\infty(B_k)_+$ satisfies $d(\widehat{P}_K (a - \varepsilon)_+) = 0$, we have $d((a - \varepsilon)_+) \le d(\widehat{Q}_K (a - \varepsilon)_+)$. Because $M \le (\|M\| + 1) E_S^{\mathbb{C}}$ in $M_p(\mathbb{C})$, we have $M_A \le (\|M\| + 1) E_S$, and conjugating by $\widehat{Q}_K$ gives
+\[
+\widehat{Q}_K M_A \widehat{Q}_K \le (\|M\| + 1)\widehat{Q}_K E_S \widehat{Q}_K \le (\|M\| + 1) E_S,
+\]
+using $E_S - \widehat{Q}_K E_S \widehat{Q}_K = \widehat{P}_K E_S \widehat{P}_K \ge 0$. Adding $\widehat{Q}_K b \widehat{Q}_K \le (\varepsilon / 2) 1_p$ yields
+\[
+\widehat{Q}_K a = \widehat{Q}_K M_A \widehat{Q}_K + \widehat{Q}_K b \widehat{Q}_K \le (\|M\| + 1) E_S + \frac{\varepsilon}{2} 1_p.
+\]
+By the cut-down lemma (with $\delta = \varepsilon / 2 \le \varepsilon$) and Lemma~\ref{lem:cuntz_basics},
+\[
+\widehat{Q}_K (a - \varepsilon)_+ = (\widehat{Q}_K a - \varepsilon)_+ \precsim (\|M\| + 1) E_S \precsim E_S.
+\]
+Therefore $d((a - \varepsilon)_+) \le d(\widehat{Q}_K (a - \varepsilon)_+) \le d(E_S) = d_{\chi_\infty}(a)$. Taking the supremum over $\varepsilon > 0$ gives $\bar{d}(a) \le d_{\chi_\infty}(a)$.
+
+To prove $d_{\chi_\infty}(a) \le \bar{d}(a)$, note that if $S = \emptyset$ then $d_{\chi_\infty}(a) = 0 \le \bar{d}(a)$ by Lemma~\ref{lem:cuntz_basics}. Assume $S \neq \emptyset$, set $\lambda_{\min} := \min_{i \in S} \lambda_i > 0$, and put $\varepsilon := \lambda_{\min} / 4 > 0$. Choose $K \in \mathbb{N}_+$ with $\|\widehat{Q}_K b \widehat{Q}_K\| \le \varepsilon$. Then $\lambda_{\min} E_S^{\mathbb{C}} \le M$ in $M_p(\mathbb{C})$, so $\lambda_{\min} E_S \le M_A$, and conjugating by $\widehat{Q}_K$ gives
+\[
+\lambda_{\min} \widehat{Q}_K E_S \le \widehat{Q}_K M_A \widehat{Q}_K = \widehat{Q}_K a - \widehat{Q}_K b \widehat{Q}_K \le \widehat{Q}_K a + \varepsilon 1_p,
+\]
+since $-\varepsilon 1_p \le \widehat{Q}_K b \widehat{Q}_K$. Moreover, because $t \le \max(t - \varepsilon, 0) + \varepsilon$ for all $t \in \mathbb{R}$, continuous functional calculus yields $\widehat{Q}_K a \le (\widehat{Q}_K a - \varepsilon)_+ + \varepsilon 1_p = \widehat{Q}_K (a - \varepsilon)_+ + \varepsilon 1_p$, and hence
+\[
+\lambda_{\min} \widehat{Q}_K E_S \le \widehat{Q}_K (a - \varepsilon)_+ + 2\varepsilon 1_p.
+\]
+Applying the cut-down lemma with $\delta = 2\varepsilon \le 3\varepsilon$ gives $(\lambda_{\min} \widehat{Q}_K E_S - 3\varepsilon)_+ \precsim \widehat{Q}_K (a - \varepsilon)_+$. Since $\widehat{Q}_K E_S$ is a projection, $(\lambda_{\min} \widehat{Q}_K E_S - 3\varepsilon)_+ = (\lambda_{\min} - 3\varepsilon)\widehat{Q}_K E_S = \varepsilon \widehat{Q}_K E_S$. Using Lemma~\ref{lem:cuntz_basics} and $\widehat{Q}_K (a - \varepsilon)_+ = \widehat{Q}_K^* (a - \varepsilon)_+ \widehat{Q}_K \precsim (a - \varepsilon)_+$, we obtain
+\[
+\widehat{Q}_K E_S \precsim \varepsilon \widehat{Q}_K E_S \precsim \widehat{Q}_K (a - \varepsilon)_+ \precsim (a - \varepsilon)_+.
+\]
+Finally, $E_S = \widehat{P}_K E_S + \widehat{Q}_K E_S \precsim \widehat{P}_K E_S \oplus \widehat{Q}_K E_S$ with $\widehat{P}_K E_S \in \bigoplus_{k \ge 1} M_\infty(B_k)_+$ (so $d(\widehat{P}_K E_S) = 0$), and therefore
+\[
+d_{\chi_\infty}(a) = d(E_S) \le d(\widehat{P}_K E_S) + d(\widehat{Q}_K E_S) = d(\widehat{Q}_K E_S) \le d\bigl((a - \varepsilon)_+\bigr) \le \bar{d}(a).
+\]
+Combining the two bounds yields $\bar{d}(a) = d_{\chi_\infty}(a)$ for all $a \in M_\infty(A)_+$, completing the proof of~\textup{(i)}.
+
+\smallskip\noindent
+\emph{Non-density of $\mathrm{LDF}(A)$.}
+Consider the set
+\[
+U := \bigl\{ d' \in \mathrm{DF}(A) : d'(a_1) > \tfrac{3}{4} \bigr\}.
+\]
+Since the evaluation map $d' \mapsto d'(a_1)$ is continuous in the topology of pointwise convergence on $\mathrm{DF}(A)$, the set $U$ is open. By~\textup{(i)}, the singular dimension function $d$ satisfies $d(a_1) = 1 > \frac{3}{4}$, so $U$ is nonempty. On the other hand, Proposition~\ref{prop:ldf_quasitrace}\textup{(iii)} shows that every $d' \in \mathrm{LDF}(A)$ satisfies $d'(a_1) \le \frac{1}{2} < \frac{3}{4}$, whence $U \cap \mathrm{LDF}(A) = \emptyset$. Thus $\mathrm{LDF}(A)$ is not dense in $\mathrm{DF}(A)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Part~\textup{(i)} is obtained by combining the structural results of Section~\ref{sec:structure}: Proposition~\ref{prop:structure_basic_ah} establishes that $A$ is separable, residually finite-dimensional, stably finite, and approximately homogeneous over finite CW complexes; Proposition~\ref{prop:structure_nuclear} establishes that $A$ is nuclear; and Proposition~\ref{prop:structure_ccr} establishes that $A$ is CCR.
+
+For~\textup{(ii)}, let $\tau \in \mathrm{QT}_1(A)$. By Proposition~\ref{prop:qt_tracial}, $\tau$ is a tracial state on $A$, so in particular $\tau(e_k) \ge 0$ for every $k \ge 1$. Proposition~\ref{prop:qt_dim_formula} then shows that for every integer $N \ge 1$, the series $\sum_{k=N}^{\infty} \tau(e_k)/(r_k + 1)$ converges to $d_\tau(a_N)$ and satisfies $d_\tau(a_N) \le \sup_{k \ge N} (r_k + 1)^{-1}$.
+
+For~\textup{(iii)} and~\textup{(iv)}, Proposition~\ref{prop:grassmannian_obstruction} establishes the Grassmannian Cuntz-subequivalence obstruction for the sequence $r = (r_k)_{k \ge 1}$. Applying Proposition~\ref{prop:singular_dimfunc}\textup{(i)} yields a normalized dimension function $d \in \mathrm{DF}(A)$ satisfying $d(a_N) = 1$ for all $N \ge 1$, $d(a) = 0$ for all $a \in \bigoplus_{k \ge 1} M_\infty(B_k)_+$, and $\bar{d}(a) = d_{\chi_\infty}(a)$ for all $a \in M_\infty(A)_+$, while Proposition~\ref{prop:singular_dimfunc}\textup{(ii)} shows that $\mathrm{LDF}(A)$ is not dense in $\mathrm{DF}(A)$ in the topology of pointwise convergence on $M_\infty(A)_+$.
+\end{proof}
+
+\section*{Use of Artificial Intelligence}
+This research was conducted by the author in collaboration with Gemini 4 for proof development, algebraic and numerical verification, literature search, and LaTeX manuscript preparation.
+
+\begin{thebibliography}{99}
+
+\bibitem{AntoinePereraRobertThiel2024}
+R.~Antoine, F.~Perera, L.~Robert, and H.~Thiel, \emph{Traces on ultrapowers of $C^*$-algebras}, J.~Funct.\ Anal.\ \textbf{286} (2024), no.~8, Paper No.~110341.
+
+\bibitem{Blackadar2006}
+B.~Blackadar, \emph{Operator Algebras: Theory of $C^*$-Algebras and von Neumann Algebras}, Encyclopaedia of Mathematical Sciences, vol.~122, Springer-Verlag, Berlin, 2006.
+
+\bibitem{BlackadarHandelman1982}
+B.~Blackadar and D.~Handelman, \emph{Dimension functions and traces on $C^*$-algebras}, J.~Funct.\ Anal.\ \textbf{45} (1982), no.~3, 297--340.
+
+\bibitem{BlackadarRordam1992}
+B.~Blackadar and M.~R{\o}rdam, \emph{Extending states on preordered semigroups and the existence of quasitraces on $C^*$-algebras}, J.~Algebra \textbf{152} (1992), no.~1, 240--247.
+
+\bibitem{BrownOzawa2008}
+N.~P.~Brown and N.~Ozawa, \emph{$C^*$-Algebras and Finite-Dimensional Approximations}, Graduate Studies in Mathematics, vol.~88, American Mathematical Society, Providence, RI, 2008.
+
+\bibitem{BrownPereraToms2008}
+N.~P.~Brown, F.~Perera, and A.~S.~Toms, \emph{The Cuntz semigroup, the Elliott conjecture, and dimension functions on $C^*$-algebras}, J.~Reine Angew.\ Math.\ \textbf{621} (2008), 191--211.
+
+\bibitem{ChoiEffros1978}
+M.-D.~Choi and E.~G.~Effros, \emph{Nuclear $C^*$-algebras and the approximation property}, Amer.\ J.~Math.\ \textbf{100} (1978), no.~1, 61--79.
+
+\bibitem{Cuntz1978}
+J.~Cuntz, \emph{Dimension functions on simple $C^*$-algebras}, Math.\ Ann.\ \textbf{233} (1978), no.~2, 145--153.
+
+\bibitem{DeSilva2016}
+K.~De Silva, \emph{A note on two conjectures on dimension functions of $C^*$-algebras}, preprint, arXiv:1601.03475 (2016).
+
+\bibitem{Dixmier1977}
+J.~Dixmier, \emph{$C^*$-Algebras}, North-Holland Mathematical Library, vol.~15, North-Holland Publishing Co., Amsterdam, 1977.
+
+\bibitem{GardellaPerera2026}
+E.~Gardella and F.~Perera, \emph{The modern theory of Cuntz semigroups of $C^*$-algebras}, EMS Surv.\ Math.\ Sci.\ \textbf{13} (2026), no.~1, 133--214.
+
+\bibitem{GoodearlHandelman1976}
+K.~R.~Goodearl and D.~Handelman, \emph{Rank functions and $K_0$ of regular rings}, J.~Pure Appl.\ Algebra \textbf{7} (1976), no.~2, 195--216.
+
+\bibitem{Haagerup2014}
+U.~Haagerup, \emph{Quasitraces on exact $C^*$-algebras are traces}, C.~R.~Math.\ Acad.\ Sci.\ Soc.\ R.~Can.\ \textbf{36} (2014), no.~2--3, 67--92.
+
+\bibitem{Kirchberg1977}
+E.~Kirchberg, \emph{$C^*$-nuclearity implies CPAP}, Math.\ Nachr.\ \textbf{76} (1977), 203--212.
+
+\bibitem{MilnorStasheff1974}
+J.~W.~Milnor and J.~D.~Stasheff, \emph{Characteristic Classes}, Annals of Mathematics Studies, vol.~76, Princeton University Press, Princeton, NJ, 1974.
+
+\bibitem{Rordam1992}
+M.~R{\o}rdam, \emph{On the structure of simple $C^*$-algebras tensored with a UHF-algebra, II}, J.~Funct.\ Anal.\ \textbf{107} (1992), no.~2, 255--269.
+
+\bibitem{Toms2008}
+A.~S.~Toms, \emph{On the classification problem for nuclear $C^*$-algebras}, Ann.\ of Math.\ (2) \textbf{167} (2008), no.~3, 1029--1044.
+
+\bibitem{Villadsen1998}
+J.~Villadsen, \emph{Simple $C^*$-algebras with perforation}, J.~Funct.\ Anal.\ \textbf{154} (1998), no.~1, 110--116.
+
+\end{thebibliography}
+
+\vspace{1.5em}
+\noindent\textsc{Prince Anand}\\
+\emph{E-mail address:} \texttt{princeanand123pc@gmail.com}
+
+\end{document}
